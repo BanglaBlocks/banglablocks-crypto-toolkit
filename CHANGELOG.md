@@ -5,7 +5,9 @@
 - Removed the GitHub entry points from the website (hero
   "View on GitHub" button and nav GitHub link) at the owner's
   request — repository links will be shared in his X post instead.
-  "Try the tools" stays centered; footer docs links unchanged.
+  Footer docs links replaced with plain language text. In place
+  of the hero button, a premium TapeOut button with an inline
+  chip/circuit SVG logo opens the TapeOut view.
 
 ## 2.1.1
 
