@@ -14,13 +14,13 @@
   <img src="assets/social-preview.png" alt="Redwanul Crypto Beginner Toolkit" width="100%">
 </p>
 
-<p align="center"><a href="README.md">English</a> &middot; <strong>中文</strong> &middot; <a href="https://banglablocks.github.io/redwanul-crypto-toolkit/">网页演示</a> &middot; <a href="docs/faq.md">FAQ</a> &middot; <a href="docs/examples.md">示例</a></p>
+<p align="center"><a href="README.md">English</a> &middot; <a href="README.bn.md">বাংলা</a> &middot; <strong>中文</strong> &middot; <a href="https://banglablocks.github.io/redwanul-crypto-toolkit/">网页演示</a> &middot; <a href="docs/faq.md">FAQ</a> &middot; <a href="docs/examples.md">示例</a></p>
 
 许多新手亏钱，并不是因为加密本身太难，而是因为语言晦涩难懂、骗局又做得像模像样。这个工具包教你看懂术语、识别骗局，并讲清 TapeOut 的「设计证明」（Proof of Design）挖矿等新概念——**没有炒作，没有收益承诺，也不是投资建议**。
 
 ## 功能
 
-- 📖 **术语表（EN + 中文）** — 44 个术语，每个一句话讲清——基础、安全，以及 TapeOut 词汇（NAND、LATCH、Circuit NFT、Proof of Design）
+- 📖 **术语表（EN / বাংলা / 中文）** — 44 个术语，每个一句话讲清；[网页演示](https://banglablocks.github.io/redwanul-crypto-toolkit/)有醒目的 **EN | বাংলা | 中文** 语言切换器（一次只显示一种语言，按浏览器语言自动选择，并记住你的选择）——基础、安全，以及 TapeOut 词汇（NAND、LATCH、Circuit NFT、Proof of Design）
 - 🛡️ **骗局检测器** — 粘贴任何「机会/邀约」的文字；9 条危险信号规则，给出 0–100 风险分数和通俗易懂的解释
 - 🔗 **诈骗链接检测器** — 粘贴任何链接；只检查地址本身（离线，绝不访问该链接），识别仿冒品牌域名、隐藏目的地和诱饵词，并用中文解释
 - 🎓 **小测验** — 由术语表生成的可复现新手测验——分享同一个种子，朋友拿到的是同一套题
