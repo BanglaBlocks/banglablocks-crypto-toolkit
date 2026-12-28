@@ -63,6 +63,23 @@ small{color:var(--muted)}a{color:var(--accent2)}
 .meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--warn),var(--bad));transition:width .7s cubic-bezier(.22,.8,.3,1)}
 .result{white-space:pre-line;min-height:3.2rem;border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:.9rem 1rem;margin:.6rem 0}
 .hint{color:var(--accent);font-weight:600;font-size:.93rem;margin:.45rem 0 0}
+.status{display:flex;gap:1rem;align-items:center;border:2px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:.8rem 0;background:var(--panel2)}
+.status[hidden]{display:none}
+.status .bigicon{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.1rem;font-weight:800;line-height:1}
+.status .statustitle{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.status .statussub{color:var(--muted);font-size:.95rem}
+.status.good{border-color:var(--accent);background:rgba(0,200,140,.12);box-shadow:0 0 24px rgba(0,200,140,.35)}
+.status.good .bigicon{background:var(--accent);color:#03231a;box-shadow:0 0 22px rgba(0,200,140,.8)}
+.status.good .statustitle{color:var(--accent)}
+.status.warn{border-color:var(--warn);background:rgba(251,191,36,.10);box-shadow:0 0 20px rgba(251,191,36,.30)}
+.status.warn .bigicon{background:var(--warn);color:#3a2a00;box-shadow:0 0 20px rgba(251,191,36,.75);animation:pulseWarn 1.2s ease-in-out infinite}
+.status.warn .statustitle{color:var(--warn)}
+.status.bad{border-color:var(--bad);background:rgba(248,113,113,.13);animation:glowRed 1s ease-in-out infinite}
+.status.bad .bigicon{background:var(--bad);color:#3d0606;font-size:1.9rem;animation:pulseRed .7s ease-in-out infinite}
+.status.bad .statustitle{color:var(--bad)}
+@keyframes glowRed{0%,100%{box-shadow:0 0 12px rgba(248,113,113,.45)}50%{box-shadow:0 0 38px rgba(248,113,113,.95)}}
+@keyframes pulseRed{0%,100%{box-shadow:0 0 10px rgba(248,113,113,.6);transform:scale(1)}50%{box-shadow:0 0 34px rgba(248,113,113,1);transform:scale(1.09)}}
+@keyframes pulseWarn{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.shown{opacity:1;transform:none}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0 0}
@@ -109,6 +126,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0 0}
 <textarea id="offer" rows="3" placeholder="Paste an offer here, e.g. Send 10 USDT, get 100 back in 1 hour!"></textarea>
 <p class="hint">👆 Paste korlei result automatic asbe — button chapte hobe na. (Paste and the result appears automatically.)</p>
 <p><button class="action" onclick="check(true)">Check red flags</button></p>
+<div class="status" id="scamStatus" hidden aria-live="polite"></div>
 <div class="meter"><i id="scamMeter"></i></div>
 <p class="result" id="result" aria-live="polite">Result ekhane dekhabe. Uporer box-e offer paste koro — risk score automatic chole asbe.
 (Your result will appear here automatically when you paste.)</p>
@@ -124,6 +142,7 @@ brand domains, hidden destinations, lure words. This page never visits the link.
 <p><button class="action" onclick="checkLink(true)">Check this link</button>
 <button class="action" onclick="document.getElementById('linkInput').value='http://binance-login-verify.xyz/claim';checkLink(true)">Try a fake one</button>
 <button class="action" onclick="document.getElementById('linkInput').value='https://www.binance.com/en';checkLink(true)">Try a real one</button></p>
+<div class="status" id="linkStatus" hidden aria-live="polite"></div>
 <div class="meter"><i id="linkMeter"></i></div>
 <p class="result" id="linkResult" aria-live="polite">Result ekhane dekhabe. Uporer box-e link paste koro — risk score automatic chole asbe.
 (Your result will appear here automatically when you paste a link.)</p>
@@ -206,6 +225,25 @@ function filterTerms(){
 }
 renderTerms(terms);
 
+/* Big clear status banner: green tick = looks OK, yellow = careful,
+   glowing red = danger. Shown for every result, including score 0. */
+function setStatus(id,score,noun){
+  const el=document.getElementById(id);if(!el)return;
+  if(score===null){el.hidden=true;el.innerHTML='';return;}
+  let cls,icon,title,sub;
+  if(score===0){cls='good';icon='✓';
+    title='Looks OK — Bhalo '+noun+' mone hocche ✓ 看起来没问题';
+    sub='Risk score 0/100. Tobu 100% guarantee na — official address nije type korai safest. (No warning signs found, but never a guarantee.)';}
+  else if(score<50){cls='warn';icon='⚠';
+    title='Be careful — Sabdhane! ⚠ 小心';
+    sub='Risk score '+score+'/100. Kichu warning sign ache — niche dekho, wallet connect koro na. (Some warning signs — check below.)';}
+  else{cls='bad';icon='🚨';
+    title='DANGER — Bipod! 🚨 危险';
+    sub='Risk score '+score+'/100. Ei '+noun+'-e jeyo na, wallet connect koro na, password dio na! (Do not open it, connect a wallet, or type a password.)';}
+  el.className='status '+cls;el.hidden=false;
+  el.innerHTML='<div class="bigicon">'+icon+'</div><div><div class="statustitle">'+title+'</div><div class="statussub">'+sub+'</div></div>';
+}
+
 /* Scam-offer checker */
 const rules=[["guaranteed profit",35,"Guaranteed profit"],["double your",35,"Guaranteed profit"],
 ["act now",15,"Urgency"],["in 1 hour",15,"Urgency"],["seed phrase",50,"Seed phrase request"],
@@ -213,7 +251,7 @@ const rules=[["guaranteed profit",35,"Guaranteed profit"],["double your",35,"Gua
 ["claim free",20,"Free claim pressure"],["admin will dm",25,"Fake admin DM"],
 ["unlock fee",35,"Unlock fee"]];
 function check(scroll){const raw=document.getElementById('offer').value.trim();
-if(!raw){document.getElementById('scamMeter').style.width='0%';
+if(!raw){setStatus('scamStatus',null);document.getElementById('scamMeter').style.width='0%';
 document.getElementById('result').textContent='Result ekhane dekhabe. Uporer box-e offer paste koro — risk score automatic chole asbe.\n(Your result will appear here automatically when you paste.)';return;}
 const t=raw.toLowerCase();
 let score=0,names=[];for(const[p,s,n]of rules){if(t.includes(p)&&!names.includes(n)){names.push(n);score+=s;}}
@@ -222,7 +260,7 @@ document.getElementById('scamMeter').style.width=score+'%';
 document.getElementById('result').textContent=names.length?
 ("WARNING: "+names.join(", ")+" - risk score "+score+"/100. Do not send money or connect your wallet."):
 "No known red flags found. That is not a guarantee of safety.";
-if(scroll)showResult('result');}
+setStatus('scamStatus',score,'offer');if(scroll)showResult('scamStatus');}
 
 /* Scam-link checker — mirrors redwanul_toolkit/linkcheck.py, offline only */
 const OFFICIAL={binance:["binance.com"],coinbase:["coinbase.com"],metamask:["metamask.io"],
@@ -243,11 +281,11 @@ for(let j=1;j<=b.length;j++){const cur=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]
 return row[b.length];}
 function checkLink(scroll){
   const raw=document.getElementById('linkInput').value.trim();
-  if(!raw){document.getElementById('linkMeter').style.width='0%';
+  if(!raw){setStatus('linkStatus',null);document.getElementById('linkMeter').style.width='0%';
     document.getElementById('linkResult').textContent='Result ekhane dekhabe. Uporer box-e link paste koro — risk score automatic chole asbe.\n(Your result will appear here automatically when you paste a link.)';return;}
   const out=document.getElementById('linkResult'),meter=document.getElementById('linkMeter');
   let u;try{u=new URL(raw.includes('://')?raw:'https://'+raw);}catch(e){
-    meter.style.width='0%';out.textContent='That does not look like a link. Paste the full address.';if(scroll)showResult('linkResult');return;}
+    meter.style.width='0%';setStatus('linkStatus',25,'link');out.textContent='That does not look like a link. Paste the full address.';if(scroll)showResult('linkStatus');return;}
   const host=u.hostname.toLowerCase(),path=u.pathname.toLowerCase();
   const labels=host.split('.');
   let registrable=labels.slice(-2).join('.'),main=labels[labels.length-2]||labels[0];
@@ -285,7 +323,7 @@ function checkLink(scroll){
     flags.map(f=>'• '+f[1]).join('\n')+
     '\nDo not connect your wallet or type a password here. Verify the address letter by letter.':
     'No known warning signs in this address — risk score 0/100.\nThat is not a guarantee of safety. Type official addresses yourself.';
-  if(scroll)showResult('linkResult');
+  setStatus('linkStatus',score,'link');if(scroll)showResult('linkStatus');
 }
 
 /* Foolproof checking: run automatically on paste/typing (debounced),
