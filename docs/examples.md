@@ -10,6 +10,10 @@ python -m redwanul_toolkit glossary --category safety
 # Check a suspicious offer (note the risk score)
 python -m redwanul_toolkit scam-check "Admin will DM you - claim free tokens, act now!"
 
+# Check a suspicious link before opening it (offline, never visits it)
+python -m redwanul_toolkit link-check "http://binance-login-verify.xyz/claim"
+python -m redwanul_toolkit link-check "https://www.binance.com/en"
+
 # What is my coin worth, after a 0.1% fee?
 python -m redwanul_toolkit convert 0.0063 466 --fee 0.1
 

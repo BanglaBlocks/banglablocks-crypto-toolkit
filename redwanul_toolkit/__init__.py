@@ -1,10 +1,11 @@
 """Redwanul Crypto Beginner Toolkit.
 
 Free, open-source tools that explain crypto in simple English and Bangla:
-a searchable glossary, a scam-offer checker, a coin converter, and a
+a searchable glossary, scam-offer and scam-link checkers, a coin
+converter, and a
 TapeOut / $BEM (Proof of Design) explainer. Education only, no hype,
 no profit promises, no financial advice.
 """
 
-__version__ = "1.4.2"
+__version__ = "1.5.0"
 __all__ = ["__version__"]

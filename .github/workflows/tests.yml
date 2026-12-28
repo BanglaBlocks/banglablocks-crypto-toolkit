@@ -18,4 +18,4 @@ jobs:
       - name: Run unit tests and doctests
         run: |
           python -m unittest discover -s tests -v
-          python -c "import doctest, redwanul_toolkit.converter, redwanul_toolkit.glossary, redwanul_toolkit.scam, redwanul_toolkit.tapeout, redwanul_toolkit.circuit, redwanul_toolkit.quiz; [doctest.testmod(m, raise_on_error=True) for m in (redwanul_toolkit.converter, redwanul_toolkit.glossary, redwanul_toolkit.scam, redwanul_toolkit.tapeout, redwanul_toolkit.circuit, redwanul_toolkit.quiz)]"
+          python -c "import doctest, redwanul_toolkit.converter, redwanul_toolkit.glossary, redwanul_toolkit.scam, redwanul_toolkit.tapeout, redwanul_toolkit.circuit, redwanul_toolkit.quiz, redwanul_toolkit.linkcheck; [doctest.testmod(m, raise_on_error=True) for m in (redwanul_toolkit.converter, redwanul_toolkit.glossary, redwanul_toolkit.scam, redwanul_toolkit.tapeout, redwanul_toolkit.circuit, redwanul_toolkit.quiz, redwanul_toolkit.linkcheck)]"

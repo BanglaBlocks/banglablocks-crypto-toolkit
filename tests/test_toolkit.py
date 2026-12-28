@@ -185,3 +185,50 @@ class ChineseLocalizationTests(unittest.TestCase):
         for term in TERMS:
             self.assertIn(term.name, glossary)
             self.assertIn(term.chinese, glossary)
+
+
+class LinkCheckTests(unittest.TestCase):
+    def test_official_sites_score_zero(self):
+        from redwanul_toolkit.linkcheck import check_link, link_risk_score
+        for url in ("https://www.binance.com/en",
+                    "https://github.com/BanglaBlocks/redwanul-crypto-toolkit",
+                    "https://metamask.io", "binance.com"):
+            self.assertEqual(check_link(url), [], url)
+            self.assertEqual(link_risk_score(url), 0, url)
+
+    def test_fake_brand_site_is_high_risk(self):
+        from redwanul_toolkit.linkcheck import check_link, link_risk_score
+        url = "http://binance-login-verify.xyz/claim"
+        names = {f.name for f in check_link(url)}
+        self.assertIn("Lookalike brand domain", names)
+        self.assertIn("Not HTTPS", names)
+        self.assertGreaterEqual(link_risk_score(url), 80)
+
+    def test_tricks_are_flagged(self):
+        from redwanul_toolkit.linkcheck import check_link
+        cases = {
+            "https://bit.ly/3abc": "Shortened link (destination hidden)",
+            "https://metarnask.io": "Lookalike brand domain",
+            "https://binance.com.evil-site.com/login":
+                "Brand name hidden in an unrelated site",
+            "http://185.220.1.5/wallet": "Raw IP address",
+            "https://xn--bnance-9we.com": "Punycode (hidden characters)",
+            "https://banglablocks.github.io/redwanul-crypto-toolkit/":
+                "Free-hosting page (anyone can publish)",
+        }
+        for url, expected in cases.items():
+            self.assertIn(expected, {f.name for f in check_link(url)}, url)
+
+    def test_every_flag_is_trilingual_and_cli_works(self):
+        from redwanul_toolkit.linkcheck import check_link
+        for flag in check_link("http://binance-login-verify.xyz/claim"):
+            self.assertTrue(flag.explanation and flag.bangla and flag.chinese)
+        self.assertEqual(
+            main(["link-check", "http://binance-login-verify.xyz/claim"]), 0)
+        self.assertEqual(main(["link-check", "https://www.binance.com"]), 0)
+        self.assertEqual(main(["link-check", "not a link"]), 2)
+        root = pathlib.Path(__file__).resolve().parent.parent
+        html = (root / "docs" / "index.html").read_text(encoding="utf-8")
+        self.assertIn("checkLink", html)
+        self.assertIn("link-check", (root / "README.md").read_text(
+            encoding="utf-8"))

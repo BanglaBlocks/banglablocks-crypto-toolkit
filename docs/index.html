@@ -2,67 +2,136 @@
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Redwanul Crypto Beginner Toolkit — Crypto, explained simply</title>
-<meta name="description" content="Free open-source crypto beginner toolkit in English, Bangla and Chinese: 44-term glossary, scam checker, TapeOut / $BEM explainer and an interactive NAND + LATCH circuit simulator.">
+<meta name="description" content="Free open-source crypto beginner toolkit in English, Bangla and Chinese: 44-term glossary, scam checker, scam-link checker, TapeOut / $BEM explainer and an interactive NAND + LATCH circuit simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#070b16;--panel:#10172a;--line:#24314f;--text:#f2f5fc;--muted:#a7b4cc;--accent:#00c88c;--accent2:#38bdf8}
+:root{--bg:#070b16;--panel:#10172a;--panel2:#0c1326;--line:#24314f;--text:#f2f5fc;--muted:#a7b4cc;--accent:#00c88c;--accent2:#38bdf8;--warn:#fbbf24;--bad:#f87171}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Bengali','Noto Sans SC','Noto Sans CJK SC',sans-serif;background:radial-gradient(900px 480px at 50% -120px,rgba(0,200,140,.16),transparent 60%),radial-gradient(700px 420px at 85% 0,rgba(56,189,248,.10),transparent 55%),var(--bg);color:var(--text);margin:0;line-height:1.6;-webkit-font-smoothing:antialiased}
-main{max-width:860px;margin:auto;padding:0 1.25rem 3rem}
+main{max-width:920px;margin:auto;padding:0 1.25rem 3rem}
 nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;font-size:.92rem}
-.brand{font-weight:800;letter-spacing:-.02em}.brand span{color:var(--accent)}
-nav .links a{color:var(--muted);text-decoration:none;margin-left:1rem}nav .links a:hover{color:var(--text)}
-.hero{text-align:center;padding:3.2rem 0 2.4rem}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}.brand span{color:var(--accent)}
+nav .links a{color:var(--muted);text-decoration:none;margin-left:1rem;transition:color .2s}nav .links a:hover{color:var(--text)}
+.hero{text-align:center;padding:3.2rem 0 2.2rem}
 .eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,200,140,.45);border-radius:999px;padding:.32rem .85rem;margin-bottom:1.4rem;background:rgba(0,200,140,.07)}
 h1{font-size:clamp(2.4rem,1.6rem + 4.5vw,4.3rem);font-weight:800;line-height:1.04;letter-spacing:-.033em;text-wrap:balance;margin:0 auto 1.15rem;max-width:16ch}
 h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
 .subtitle{font-size:clamp(1.05rem,1rem + .5vw,1.3rem);color:var(--muted);max-width:54ch;margin:0 auto 1.8rem;text-wrap:pretty}
 .cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
-.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:10px;font-weight:600;font-size:.98rem;text-decoration:none;letter-spacing:.01em}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:10px;font-weight:600;font-size:.98rem;text-decoration:none;letter-spacing:.01em;transition:transform .18s,background .18s,border-color .18s}
+.btn:hover{transform:translateY(-2px)}
 .btn.primary{background:var(--accent);color:#03231a}.btn.primary:hover{background:#00dd9c}
 .btn.ghost{border:1px solid var(--line);color:var(--text)}.btn.ghost:hover{border-color:var(--accent)}
 .stats{display:flex;gap:2.2rem;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
 .stats b{display:block;font-size:1.35rem;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .langs{margin-top:1.6rem;font-size:.92rem;color:var(--muted)}.langs a{color:var(--accent2);text-decoration:none}.langs a:hover{text-decoration:underline}
+/* Feature cards */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem;margin:1.6rem 0 .4rem}
+.feature{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.2rem;cursor:pointer;text-align:left;color:var(--text);font:inherit;transition:transform .2s,border-color .2s,box-shadow .2s}
+.feature:hover{transform:translateY(-4px);border-color:rgba(0,200,140,.6);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.feature .icon{font-size:1.5rem;line-height:1}
+.feature h3{margin:.55rem 0 .3rem;font-size:1.02rem;letter-spacing:-.01em}
+.feature p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+/* Tabs */
+.tabs{margin-top:1.8rem}
+.tabbar{position:relative;display:flex;gap:.25rem;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:.35rem;overflow-x:auto;scrollbar-width:none}
+.tabbar::-webkit-scrollbar{display:none}
+.tab{position:relative;z-index:1;flex:1 0 auto;background:transparent;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:.95rem;padding:.65rem 1rem;border-radius:10px;cursor:pointer;transition:color .25s;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:#03231a}
+.tab-indicator{position:absolute;top:.35rem;bottom:.35rem;border-radius:10px;background:linear-gradient(92deg,var(--accent),#00dd9c);transition:left .35s cubic-bezier(.4,0,.2,1),width .35s cubic-bezier(.4,0,.2,1)}
+.panel{display:none}
+.panel.active{display:block;animation:panelIn .45s cubic-bezier(.22,.8,.3,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.5rem;margin:1.1rem 0}
 h2{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;margin:.1rem 0 .7rem}
 h3{font-size:1.08rem;font-weight:600;letter-spacing:-.01em;margin:1.2rem 0 .5rem}
-input,textarea{width:100%;padding:.75rem .9rem;border-radius:10px;border:1px solid var(--line);background:#0a0f1f;color:var(--text);font:inherit}
-button{background:var(--accent);color:#03231a;border:0;padding:.65rem 1.15rem;border-radius:9px;font-weight:600;cursor:pointer;font:inherit;font-size:.95rem;margin:.2rem .3rem .2rem 0}
-button:hover{background:#00dd9c}
-table{border-collapse:collapse;margin:.6rem 0}th,td{border:1px solid var(--line);padding:.45rem .9rem;text-align:center}
+input,textarea{width:100%;padding:.75rem .9rem;border-radius:10px;border:1px solid var(--line);background:#0a0f1f;color:var(--text);font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,200,140,.18)}
+button.action{background:var(--accent);color:#03231a;border:0;padding:.65rem 1.15rem;border-radius:9px;font-weight:600;cursor:pointer;font:inherit;font-size:.95rem;margin:.2rem .3rem .2rem 0;transition:transform .15s,background .15s}
+button.action:hover{background:#00dd9c;transform:translateY(-1px)}
+button.action:active{transform:translateY(0) scale(.98)}
+table{border-collapse:collapse;margin:.6rem 0}th,td{border:1px solid var(--line);padding:.45rem .9rem;text-align:center;transition:background .3s}
 small{color:var(--muted)}a{color:var(--accent2)}
+.term{border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin:.6rem 0;background:var(--panel2);transition:border-color .2s,transform .2s}
+.term:hover{border-color:rgba(56,189,248,.55);transform:translateX(4px)}
+.term b{letter-spacing:-.01em}.term p{margin:.25rem 0;color:var(--muted);font-size:.93rem}
+.meter{height:10px;border-radius:99px;background:#0a0f1f;border:1px solid var(--line);overflow:hidden;margin:.6rem 0}
+.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--warn),var(--bad));transition:width .7s cubic-bezier(.22,.8,.3,1)}
+.result{white-space:pre-line}
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
+.reveal.shown{opacity:1;transform:none}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0 0}
-@media(max-width:600px){.hero{padding:2rem 0 1.6rem}nav .links a{margin-left:.7rem}.stats{gap:1.3rem}.card{padding:1.15rem}}
+@media(max-width:600px){.hero{padding:2rem 0 1.6rem}nav .links a{margin-left:.7rem}.stats{gap:1.3rem}.card{padding:1.15rem}.tab{padding:.6rem .7rem;font-size:.9rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 </style></head><body><main>
 <nav><div class="brand">Redwanul<span>.</span></div>
-<div class="links"><a href="#simulator">Simulator</a><a href="#scam">Scam checker</a><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></div></nav>
+<div class="links"><a href="#tools">Tools</a><a href="#tapeout">TapeOut</a><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></div></nav>
 <header class="hero">
 <div class="eyebrow">Free &middot; Open Source &middot; English + বাংলা + 中文</div>
 <h1>Crypto, explained <span class="grad">simply.</span></h1>
 <p class="subtitle">The Redwanul Crypto Beginner Toolkit teaches the words, flags the scams, and explains TapeOut&rsquo;s Proof of Design mining &mdash; in English, Bangla, and Chinese. No hype, no profit promises.</p>
-<div class="cta"><a class="btn primary" href="#simulator">Try the circuit simulator</a><a class="btn ghost" href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">View on GitHub</a></div>
-<div class="stats"><div><b>44</b>glossary terms</div><div><b>3</b>languages</div><div><b>23</b>tests passing</div><div><b>MIT</b>licensed</div></div>
+<div class="cta"><a class="btn primary" href="#tools">Try the tools</a><a class="btn ghost" href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">View on GitHub</a></div>
+<div class="stats"><div><b>44</b>glossary terms</div><div><b>3</b>languages</div><div><b>27</b>tests passing</div><div><b>MIT</b>licensed</div></div>
 <p class="langs">By <a href="https://x.com/RedwanulWeb3">Redwanul (@RedwanulWeb3)</a> &middot; Docs: <a href="../README.md">English</a> &middot; <a href="../README.bn.md">বাংলা</a> &middot; <a href="../README.zh.md">中文 README</a> &middot; <a href="tapeout-guide.zh.md">TapeOut 中文指南</a> &middot; <a href="glossary.zh.md">中文术语表</a></p>
 </header>
-<div class="card" id="scam"><h2>Scam checker (demo)</h2>
+
+<section class="features reveal" aria-label="Features">
+<button class="feature" onclick="showTab('glossary',true)"><div class="icon">📖</div><h3>Glossary</h3><p>44 terms in English, Bangla and Chinese — tap to explore.</p></button>
+<button class="feature" onclick="showTab('scam',true)"><div class="icon">🛡️</div><h3>Scam checker</h3><p>Paste an offer, see its red flags and risk score.</p></button>
+<button class="feature" onclick="showTab('link',true)"><div class="icon">🔗</div><h3>Scam-link checker</h3><p>Check a link&rsquo;s address before you trust it.</p></button>
+<button class="feature" onclick="showTab('circuit',true)"><div class="icon">🔌</div><h3>Circuit simulator</h3><p>Play with NAND gates and a LATCH, TapeOut&rsquo;s building blocks.</p></button>
+</section>
+
+<section class="tabs reveal" id="tools">
+<div class="tabbar" role="tablist" aria-label="Toolkit tools">
+<div class="tab-indicator" id="tabIndicator"></div>
+<button class="tab" role="tab" id="tab-glossary" aria-selected="true" onclick="showTab('glossary')">📖 Glossary</button>
+<button class="tab" role="tab" id="tab-scam" aria-selected="false" onclick="showTab('scam')">🛡️ Scam checker</button>
+<button class="tab" role="tab" id="tab-link" aria-selected="false" onclick="showTab('link')">🔗 Link checker</button>
+<button class="tab" role="tab" id="tab-circuit" aria-selected="false" onclick="showTab('circuit')">🔌 Circuit simulator</button>
+</div>
+
+<div class="panel active" id="panel-glossary" role="tabpanel">
+<div class="card"><h2>Glossary — English + বাংলা + 中文</h2>
+<input id="termSearch" type="search" placeholder="Search a word, e.g. nand, seed, bem…" oninput="filterTerms()">
+<div id="termList"></div>
+<small>Showing a few terms here. The full 44-term glossary is in the toolkit:
+<code>python -m redwanul_toolkit glossary</code></small></div>
+</div>
+
+<div class="panel" id="panel-scam" role="tabpanel">
+<div class="card" id="scam"><h2>Scam checker</h2>
 <textarea id="offer" rows="3" placeholder="Paste an offer, e.g. Send 10 USDT, get 100 back in 1 hour!"></textarea>
-<p><button onclick="check()">Check red flags</button></p><p id="result"></p>
+<p><button class="action" onclick="check()">Check red flags</button></p>
+<div class="meter"><i id="scamMeter"></i></div>
+<p class="result" id="result"></p>
 <small>A clean result never means "safe". Always verify at official sources.</small></div>
-<div class="card"><h2>TapeOut in 5 steps</h2><ol>
-<li>Get NAND + LATCH transistors</li><li>Design a circuit on the canvas</li>
-<li>Simulate and test</li><li>Tape out: Circuit NFT is minted</li>
-<li>The Circuit NFT mines $BEM under Proof of Design</li></ol>
-<p>$BEM: 21M max supply, ~7,200/day at first, halving roughly every 4 years.</p></div>
+</div>
+
+<div class="panel" id="panel-link" role="tabpanel">
+<div class="card" id="linkcheck"><h2>Scam-link checker</h2>
+<p>Paste a link and check its <em>address</em> for fake-site tricks — lookalike
+brand domains, hidden destinations, lure words. This page never visits the link.</p>
+<input id="linkInput" type="text" placeholder="e.g. http://binance-login-verify.xyz/claim">
+<p><button class="action" onclick="checkLink()">Check this link</button>
+<button class="action" onclick="document.getElementById('linkInput').value='https://www.binance.com/en';checkLink()">Try a real one</button></p>
+<div class="meter"><i id="linkMeter"></i></div>
+<p class="result" id="linkResult"></p>
+<small>A clean result never means "safe". Safest habit: type the official
+address yourself instead of following links from messages.</small></div>
+</div>
+
+<div class="panel" id="panel-circuit" role="tabpanel">
 <div class="card" id="simulator"><h2>Circuit simulator — NAND + LATCH</h2>
 <p>TapeOut designs are built from NAND gates (thinking) and LATCHes
 (remembering). Try them here — no install needed.</p>
 <h3>NAND gate</h3>
-<p><button id="na" onclick="toggleNand('a')">A = 0</button>
-<button id="nb" onclick="toggleNand('b')">B = 0</button>
+<p><button class="action" id="na" onclick="toggleNand('a')">A = 0</button>
+<button class="action" id="nb" onclick="toggleNand('b')">B = 0</button>
 <strong id="nout">NAND(A,B) = 1</strong></p>
 <table id="ntable" border="1" cellspacing="0" cellpadding="6">
 <tr><th>A</th><th>B</th><th>NAND</th></tr>
@@ -73,16 +142,65 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0 0}
 <small>NAND is 0 only when both inputs are 1. NAND alone can build every
 other logic gate.</small>
 <h3>SR latch (1 bit of memory)</h3>
-<p><button onclick="latch(1,0)">SET = 1 (store 1)</button>
-<button onclick="latch(0,1)">RESET = 1 (store 0)</button>
-<button onclick="latch(0,0)">Hold (keep bit)</button>
+<p><button class="action" onclick="latch(1,0)">SET = 1 (store 1)</button>
+<button class="action" onclick="latch(0,1)">RESET = 1 (store 0)</button>
+<button class="action" onclick="latch(0,0)">Hold (keep bit)</button>
 <strong id="qout">Q = 0</strong></p>
 <small id="latchmsg">SET stores 1, RESET stores 0, holding keeps the
 previous bit — that holding is the memory.</small></div>
-<p><small>Full toolkit (44-term EN/BN/ZH glossary, quiz, converter, scam checker, TapeOut explainer):
+</div>
+</section>
+
+<div class="card reveal" id="tapeout"><h2>TapeOut in 5 steps</h2><ol>
+<li>Get NAND + LATCH transistors</li><li>Design a circuit on the canvas</li>
+<li>Simulate and test</li><li>Tape out: Circuit NFT is minted</li>
+<li>The Circuit NFT mines $BEM under Proof of Design</li></ol>
+<p>$BEM: 21M max supply, ~7,200/day at first, halving roughly every 4 years.</p></div>
+
+<p><small>Full toolkit (44-term EN/BN/ZH glossary, quiz, converter, scam checker, link checker, TapeOut explainer):
 <a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></small></p>
 <footer>Education only &mdash; not financial advice. Built by Redwanul, from Bangladesh to the blockchain.</footer>
 <script>
+/* Tabs: clicking a tab (or a feature card) slides the indicator and
+   fades the matching tool panel in. */
+function showTab(name,scroll){
+  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.id==='tab-'+name?'true':'false'));
+  document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
+  moveIndicator();
+  if(scroll)document.getElementById('tools').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function moveIndicator(){
+  const tab=document.querySelector('.tab[aria-selected="true"]');
+  const ind=document.getElementById('tabIndicator');
+  if(tab&&ind){ind.style.left=tab.offsetLeft+'px';ind.style.width=tab.offsetWidth+'px';}
+}
+window.addEventListener('resize',moveIndicator);
+moveIndicator();
+
+/* Scroll reveal */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('shown');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+/* Glossary (sample of the full 44 terms) */
+const terms=[
+["NAND","A basic logic gate and one of TapeOut's two on-chain transistor building blocks.","মৌলিক logic gate; TapeOut-এর দুই ধরনের on-chain transistor-এর একটি।","一种基本逻辑门，也是 TapeOut 两种链上晶体管积木之一。"],
+["LATCH","A memory element that holds a bit; TapeOut's second on-chain transistor building block.","এক bit ধরে রাখে এমন memory element; TapeOut-এর দ্বিতীয় transistor।","锁存器：能保存一个比特的存储元件，也是 TapeOut 的第二种链上晶体管积木。"],
+["Proof of Design (PoD)","TapeOut mining where better circuit design, not more machines, earns more $BEM.","TapeOut-এর mining পদ্ধতি: বেশি মেশিন নয়, ভালো design-ই বেশি $BEM আনে।","设计证明（PoD）：TapeOut 的挖矿方式——电路设计越好，而不是机器越多，获得的 $BEM 越多。"],
+["Seed phrase","12-24 secret words that control a wallet. Whoever has them owns the wallet.","১২-২৪টি গোপন শব্দ। এগুলো যার কাছে, wallet তার। কাউকে কখনো দিও না।","助记词：12–24 个秘密单词，掌握它的人就掌握钱包，绝不能告诉任何人。"],
+["$BEM","TapeOut's reward token: 21M max supply, about 7,200 emitted per day at first, halving roughly every 4 years.","TapeOut-এর reward token: সর্বোচ্চ ২১ মিলিয়ন, শুরুতে দিনে প্রায় ৭,২০০, প্রায় ৪ বছরে halving।","TapeOut 的奖励代币：最大供应量 2100 万，初期每天约发行 7,200 枚，约每 4 年减半一次。"],
+["Circuit NFT","The on-chain NFT minted when you tape out; it acts as your miner.","Tape out করলে যে NFT তৈরি হয়; সেটাই তোমার miner হিসেবে কাজ করে।","电路 NFT：流片时铸造的链上 NFT，它就是你的矿机。"]];
+function renderTerms(list){
+  document.getElementById('termList').innerHTML=list.length?list.map(t=>
+  '<div class="term"><b>'+t[0]+'</b><p>EN: '+t[1]+'</p><p>BN: '+t[2]+'</p><p>ZH: '+t[3]+'</p></div>').join('')
+  :'<p><small>No matching term in this demo sample — try nand, seed, bem…</small></p>';
+}
+function filterTerms(){
+  const q=document.getElementById('termSearch').value.toLowerCase();
+  renderTerms(terms.filter(t=>t.join(' ').toLowerCase().includes(q)));
+}
+renderTerms(terms);
+
+/* Scam-offer checker */
 const rules=[["guaranteed profit",35,"Guaranteed profit"],["double your",35,"Guaranteed profit"],
 ["act now",15,"Urgency"],["in 1 hour",15,"Urgency"],["seed phrase",50,"Seed phrase request"],
 ["send usdt",40,"Send-to-receive"],["send 10",40,"Send-to-receive"],
@@ -91,9 +209,73 @@ const rules=[["guaranteed profit",35,"Guaranteed profit"],["double your",35,"Gua
 function check(){const t=document.getElementById('offer').value.toLowerCase();
 let score=0,names=[];for(const[p,s,n]of rules){if(t.includes(p)&&!names.includes(n)){names.push(n);score+=s;}}
 score=Math.min(100,score);
+document.getElementById('scamMeter').style.width=score+'%';
 document.getElementById('result').textContent=names.length?
 ("WARNING: "+names.join(", ")+" - risk score "+score+"/100. Do not send money or connect your wallet."):
 "No known red flags found. That is not a guarantee of safety.";}
+
+/* Scam-link checker — mirrors redwanul_toolkit/linkcheck.py, offline only */
+const OFFICIAL={binance:["binance.com"],coinbase:["coinbase.com"],metamask:["metamask.io"],
+trustwallet:["trustwallet.com"],ledger:["ledger.com"],trezor:["trezor.io"],
+pancakeswap:["pancakeswap.finance"],uniswap:["uniswap.org"],opensea:["opensea.io"],
+phantom:["phantom.app"],okx:["okx.com"],bybit:["bybit.com"],kucoin:["kucoin.com"],
+kraken:["kraken.com"],bnbchain:["bnbchain.org"],ethereum:["ethereum.org"],
+bitcoin:["bitcoin.org"],solana:["solana.com"],github:["github.com"],
+telegram:["telegram.org","t.me"],twitter:["twitter.com","x.com"]};
+const SHORTENERS=["bit.ly","tinyurl.com","t.co","goo.gl","rb.gy","cutt.ly","is.gd","s.id","rebrand.ly","shorturl.at"];
+const BAD_TLDS=["xyz","top","click","buzz","work","live","online","site","fun","icu","rest","loan","win","zip","mov","quest","cfd"];
+const FREE_HOST=["github.io","netlify.app","vercel.app","pages.dev","web.app","firebaseapp.com","blogspot.com","wordpress.com","weebly.com","wixsite.com","repl.co","glitch.me","herokuapp.com","surge.sh"];
+const LURE=["claim","airdrop","free","bonus","giveaway","login","verify","wallet","connect","secure","update","reward","gift","prize"];
+function editDist(a,b){if(Math.abs(a.length-b.length)>2)return 99;
+let row=[...Array(b.length+1).keys()];
+for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;
+for(let j=1;j<=b.length;j++){const cur=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]!==b[j-1]?1:0));prev=row[j];row[j]=cur;}}
+return row[b.length];}
+function checkLink(){
+  const raw=document.getElementById('linkInput').value.trim();
+  const out=document.getElementById('linkResult'),meter=document.getElementById('linkMeter');
+  let u;try{u=new URL(raw.includes('://')?raw:'https://'+raw);}catch(e){
+    meter.style.width='0%';out.textContent='That does not look like a link. Paste the full address.';return;}
+  const host=u.hostname.toLowerCase(),path=u.pathname.toLowerCase();
+  const labels=host.split('.');
+  let registrable=labels.slice(-2).join('.'),main=labels[labels.length-2]||labels[0];
+  for(const f of FREE_HOST){if(host.endsWith('.'+f)){main=host.slice(0,-(f.length+1)).split('.').pop();registrable=main+'.'+f;break;}}
+  const official=Object.values(OFFICIAL).flat(),isOfficial=official.includes(registrable);
+  const flags=[];const add=(s,n)=>flags.push([s,n]);
+  if(u.protocol==='http:')add(20,'Not HTTPS — real exchanges and wallets use https');
+  else if(u.protocol!=='https:')add(40,'Unusual link type ('+u.protocol+')');
+  if(/^\d+\.\d+\.\d+\.\d+$/.test(host))add(35,'Raw IP address instead of a domain name');
+  if(labels.some(l=>l.startsWith('xn--')))add(35,'Punycode (xn--) — hidden characters disguised as a familiar name');
+  else if(/[^\x00-\x7F]/.test(host))add(40,'Lookalike non-English characters in the domain');
+  if(u.username)add(35,'Hidden real destination (@ trick)');
+  if(SHORTENERS.includes(registrable))add(25,'Shortened link — destination hidden');
+  if(BAD_TLDS.includes(labels[labels.length-1])&&!isOfficial)add(15,'Suspicious domain ending (.'+labels[labels.length-1]+')');
+  if(labels.length>=5)add(20,'Too many subdomains — the real site is only the last part');
+  if(!isOfficial){
+    const cleaned=main.replace(/-/g,'').replace(/0/g,'o').replace(/1/g,'l').replace(/3/g,'e').replace(/5/g,'s').replace(/rn/g,'m');
+    let lookalike=null;
+    for(const brand in OFFICIAL){
+      if(main.replace(/-/g,'').includes(brand)||cleaned===brand||(brand.length>=5&&editDist(cleaned,brand)===1)){lookalike=brand;break;}}
+    if(lookalike)add(45,'Lookalike brand domain — imitates "'+lookalike+'" but is not '+OFFICIAL[lookalike].join(' or '));
+    else if(Object.keys(OFFICIAL).some(b=>labels.slice(0,-2).join('.').includes(b)||path.includes(b)))
+      add(40,'Brand name hidden in an unrelated site');
+  }
+  if(FREE_HOST.some(f=>host===f||host.endsWith('.'+f)))add(20,'Free-hosting page — anyone can publish one in minutes');
+  const lure=LURE.filter(w=>host.includes(w)||path.includes(w));
+  if(lure.length&&!isOfficial)add(15,'Lure words in the address: '+[...new Set(lure)].slice(0,3).join(', '));
+  if((main.match(/\d/g)||[]).length>=3||(main.match(/-/g)||[]).length>=3)add(15,'Messy domain name — many digits or hyphens');
+  if(raw.length>120||/\/[a-z0-9]{24,}/.test(path))add(10,'Very long / random-looking address');
+  if(u.port&&!['80','443'].includes(u.port))add(20,'Unusual port number ('+u.port+')');
+  const score=Math.min(100,flags.reduce((a,f)=>a+f[0],0));
+  meter.style.width=score+'%';
+  out.textContent=flags.length?
+    'WARNING: '+flags.length+' warning sign(s) — risk score '+score+'/100\n'+
+    flags.map(f=>'• '+f[1]).join('\n')+
+    '\nDo not connect your wallet or type a password here. Verify the address letter by letter.':
+    'No known warning signs in this address — risk score 0/100.\nThat is not a guarantee of safety. Type official addresses yourself.';
+}
+
+/* Circuit simulator */
 let nandA=0,nandB=0,q=0;
 function toggleNand(which){if(which==='a')nandA^=1;else nandB^=1;
 document.getElementById('na').textContent='A = '+nandA;

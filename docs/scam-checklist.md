@@ -19,4 +19,16 @@ python -m redwanul_toolkit scam-check "Send 10 USDT, get 100 back in 1 hour!"
 The checker flags known red-flag phrases and explains each one.
 A clean result means no *known* red flags — it is never a guarantee of safety.
 
+## Check a link before opening it
+
+```bash
+python -m redwanul_toolkit link-check "http://binance-login-verify.xyz/claim"
+```
+
+The link checker reads only the address (it never visits the site) and
+flags lookalike brand domains, hidden destinations, shorteners, lure
+words and other fake-site tricks, explained in English, Bangla and
+Chinese. A low score is never a safety guarantee — type official
+addresses yourself.
+
 **Rule:** if something feels too good to be true, stop and verify first.

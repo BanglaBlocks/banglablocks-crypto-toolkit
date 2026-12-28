@@ -25,6 +25,7 @@ scam-কে আসল মনে করে। এই toolkit শব্দগু�
 
 - **📖 Glossary** — ৪৪টি term, English + বাংলা + 中文, basics / safety / TapeOut
 - **🛡️ Scam checker** — Offer-এর লেখা দিলে red flag আর risk score বলবে
+- **🔗 Scam-link checker** — Link দিলে address দেখেই fake site-এর লক্ষণ বলবে (link খুলবে না), বাংলা ব্যাখ্যাসহ
 - **🧮 Converter** — Coin ↔ USDT হিসাব, fee সহ, ভুল input-এ সুন্দর error
 - **⚡ TapeOut explainer** — ৫ ধাপে Proof of Design + $BEM emission calculator
 - **🎓 Quiz** — Glossary থেকেই প্রশ্ন, seed share করে বন্ধুদের সাথে খেলো
@@ -36,6 +37,7 @@ scam-কে আসল মনে করে। এই toolkit শব্দগু�
 git clone https://github.com/BanglaBlocks/redwanul-crypto-toolkit.git
 cd redwanul-crypto-toolkit
 python -m redwanul_toolkit glossary nand
+python -m redwanul_toolkit link-check "http://binance-login-verify.xyz/claim"
 python -m redwanul_toolkit tapeout
 ```
 
@@ -46,7 +48,7 @@ python -m redwanul_toolkit tapeout
 - [TapeOut ও $BEM beginner guide (বাংলা)](docs/tapeout-guide.bn.md)
 - [বাংলা glossary](docs/bangla-glossary.md) · [中文术语表](docs/glossary.zh.md) · [Scam checklist](docs/scam-checklist.md)
 - [TapeOut guide (中文)](docs/tapeout-guide.zh.md) · [中文 README](README.zh.md)
-- [Web demo + interactive NAND/LATCH circuit simulator](docs/index.html)
+- [Web demo: glossary, scam checker, link checker, NAND/LATCH simulator](docs/index.html)
 - Printable safety poster: [PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
 - English README: [README.md](README.md)
 

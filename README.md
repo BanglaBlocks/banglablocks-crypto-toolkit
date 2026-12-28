@@ -22,6 +22,7 @@ Many beginners lose money not because crypto is hard, but because the language i
 
 - 📖 **Glossary (EN + বাংলা + 中文)** — 44 terms explained in one line each — basics, safety, and TapeOut vocabulary (NAND, LATCH, Circuit NFT, Proof of Design)
 - 🛡️ **Scam checker** — Paste any offer's text; 9 red-flag rules with a 0–100 risk score and plain-language explanations
+- 🔗 **Scam-link checker** — Paste any link; checks the address itself (offline, never visits it) for lookalike brand domains, hidden destinations and lure words, explained in EN + বাংলা + 中文
 - 🎓 **Quiz** — Reproducible beginner quiz generated from the glossary — share a seed, same quiz for friends
 - 🔌 **Circuit basics** — NAND truth table + LATCH memory, the two blocks TapeOut designs are built from
 - 🧮 **Coin converter** — Offline coin → USDT arithmetic with strict input validation (no fake "live prices")
@@ -92,6 +93,29 @@ Do not send money or connect your wallet until you verify independently.
 It then prints a manual checklist to run before trusting any offer.
 A clean result means "no known red flags found" — never "this is safe".
 
+### Check a link before you trust it
+
+```bash
+$ python -m redwanul_toolkit link-check "http://binance-login-verify.xyz/claim"
+WARNING: 4 warning sign(s) in this link:
+  - Not HTTPS
+    EN: The address uses http, not https, so the connection is not encrypted. Real exchanges and wallets use https.
+    BN: Address-এ https নেই, http আছে — connection নিরাপদ নয়। আসল exchange/wallet সবসময় https ব্যবহার করে।
+    ZH: 该地址使用 http 而非 https，连接未加密。真正的交易所和钱包都使用 https。
+  - Suspicious domain ending
+    ...
+  - Lookalike brand domain
+    EN: This domain imitates 'binance' but is not the real binance.com. Check every letter yourself.
+    ...
+  - Lure words in the address
+    ...
+Risk score: 95/100 (high risk) - a teaching score, not a safety guarantee.
+```
+
+The checker never visits the link — it only reads the address. The real
+`https://www.binance.com/en` scores 0/100. A low score is never a safety
+guarantee; type official addresses yourself.
+
 ### Understand TapeOut and $BEM
 
 ```bash
@@ -113,7 +137,7 @@ Full beginner guide: [docs/tapeout-guide.md](docs/tapeout-guide.md).
 ## Documentation
 
 - [TapeOut & $BEM beginner guide](docs/tapeout-guide.md) — Proof of Design explained simply ([বাংলা](docs/tapeout-guide.bn.md) · [中文](docs/tapeout-guide.zh.md))
-- [Web demo with interactive NAND/LATCH circuit simulator](docs/index.html)
+- [Web demo: tabbed glossary, scam checker, link checker, NAND/LATCH simulator](docs/index.html)
 - Printable safety poster: [PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
 - [Glossary](docs/glossary.md) · [বাংলা Glossary](docs/bangla-glossary.md) · [中文术语表](docs/glossary.zh.md)
 - [Scam safety checklist](docs/scam-checklist.md)
@@ -127,8 +151,10 @@ redwanul_toolkit/
   quiz.py        # reproducible quiz generated from the glossary
   circuit.py     # NAND truth table + SR latch basics
   scam.py        # red-flag rules engine + manual checklist
+  linkcheck.py   # offline scam-link checker (lookalike domains, tricks)
   tapeout.py     # TapeOut flow, $BEM emission schedule, halving math
-  cli.py         # argparse CLI: convert / glossary / scam-check / tapeout
+  cli.py         # argparse CLI: convert / glossary / scam-check /
+                  # link-check / tapeout / quiz / circuit
 tests/
   test_toolkit.py
 docs/
@@ -146,7 +172,8 @@ assets/
 python -m unittest discover -s tests -v
 ```
 
-23 unit tests plus doctests cover the converter, glossary, scam checker,
+27 unit tests plus doctests cover the converter, glossary, scam and
+link checkers,
 emission math, and every CLI command. CI runs them on Python 3.10–3.12.
 
 ## Roadmap
@@ -157,6 +184,7 @@ emission math, and every CLI command. CI runs them on Python 3.10–3.12.
 - [x] Animated demo GIF + interactive NAND/LATCH simulator in the web demo
 - [x] Full Bangla TapeOut guide ([docs/tapeout-guide.bn.md](docs/tapeout-guide.bn.md))
 - [x] Simplified Chinese README, TapeOut guide, and glossary ([README.zh.md](README.zh.md))
+- [x] Scam-link checker (`redwanul-toolkit link-check`) + interactive tabbed web demo
 - [ ] Translations contributed by the community
 
 ## Contributing

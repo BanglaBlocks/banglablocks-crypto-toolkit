@@ -5,6 +5,7 @@ Examples:
     python -m redwanul_toolkit glossary seed
     python -m redwanul_toolkit glossary --category tapeout
     python -m redwanul_toolkit scam-check "Send 10 USDT, get 100 back in 1 hour!"
+    python -m redwanul_toolkit link-check "http://binance-login-verify.xyz/claim"
     python -m redwanul_toolkit tapeout
     python -m redwanul_toolkit tapeout --years 9
 """
@@ -19,6 +20,7 @@ from . import __version__
 from .circuit import LATCH_EXPLANATION, nand_truth_table
 from .converter import apply_fee, convert, convert_reverse, format_usdt
 from .glossary import categories, search
+from .linkcheck import check_link, link_risk_score
 from .quiz import make_quiz
 from .scam import CHECKLIST, check_offer, risk_level, risk_score
 from .tapeout import (
@@ -79,6 +81,32 @@ def _cmd_scam_check(args: argparse.Namespace) -> int:
     print("\nAlways run the manual checklist:")
     for item in CHECKLIST:
         print(f"  [ ] {item}")
+    return 0
+
+
+def _cmd_link_check(args: argparse.Namespace) -> int:
+    try:
+        flags = check_link(args.url)
+        score = link_risk_score(args.url)
+    except ValueError as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    if flags:
+        print(f"WARNING: {len(flags)} warning sign(s) in this link:")
+        for flag in flags:
+            print(f"  - {flag.name}")
+            print(f"    EN: {flag.explanation}")
+            print(f"    BN: {flag.bangla}")
+            print(f"    ZH: {flag.chinese}")
+        print("Do not connect your wallet or type a password on this site "
+              "until you verify the address letter by letter.")
+    else:
+        print("No known warning signs in this address. "
+              "That is not a guarantee of safety.")
+    print(f"Risk score: {score}/100 ({risk_level(score)}) - a teaching "
+          "score, not a safety guarantee.")
+    print("Safest habit: type the official address yourself instead of "
+          "following links from messages.")
     return 0
 
 
@@ -143,7 +171,8 @@ def _cmd_circuit(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="redwanul-toolkit",
-        description="Free crypto beginner toolkit: glossary (EN/BN/ZH), scam checker, "
+        description="Free crypto beginner toolkit: glossary (EN/BN/ZH), scam and "
+                    "link checkers, "
                     "coin converter, and a TapeOut / $BEM explainer.",
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
@@ -165,6 +194,11 @@ def build_parser() -> argparse.ArgumentParser:
     p_scam = sub.add_parser("scam-check", help="check an offer's text for scam red flags")
     p_scam.add_argument("text", help="the offer text, in quotes")
     p_scam.set_defaults(func=_cmd_scam_check)
+
+    p_link = sub.add_parser(
+        "link-check", help="check a link's address for scam warning signs (offline)")
+    p_link.add_argument("url", help="the link to inspect, in quotes")
+    p_link.set_defaults(func=_cmd_link_check)
 
     p_tapeout = sub.add_parser("tapeout", help="explain TapeOut / $BEM and its emission")
     p_tapeout.add_argument("--years", help="show daily emission after this many years")

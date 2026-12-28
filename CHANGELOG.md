@@ -1,5 +1,22 @@
 # Changelog
 
+## 1.5.0
+
+- New **scam-link checker** (`redwanul-toolkit link-check <url>`): offline
+  analysis of a link's address — lookalike/typosquat brand domains,
+  punycode and homoglyph hosts, raw IP addresses, URL shorteners,
+  suspicious domain endings, brand names hidden in subdomains/paths,
+  free-hosting pages, lure words, @ tricks and unusual ports — with a
+  0-100 teaching risk score and explanations in English, Bangla and
+  Chinese. It never visits the link, and a low score is never a safety
+  guarantee.
+- Web demo redesigned as polished interactive tabs (Glossary / Scam
+  checker / Link checker / Circuit simulator) with animated tab
+  indicator, panel transitions, feature cards, scroll reveal, hover
+  effects and risk-score meters; the link checker runs in the browser
+  with the same rules and scores as the CLI.
+- 27 unit tests + doctests.
+
 ## 1.4.2
 
 - Professional headline typography: redesigned web-demo hero (Inter +

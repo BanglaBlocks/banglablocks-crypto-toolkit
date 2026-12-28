@@ -22,6 +22,7 @@
 
 - 📖 **术语表（EN + বাংলা + 中文）** — 44 个术语，每个一句话讲清——基础、安全，以及 TapeOut 词汇（NAND、LATCH、Circuit NFT、Proof of Design）
 - 🛡️ **骗局检测器** — 粘贴任何「机会/邀约」的文字；9 条危险信号规则，给出 0–100 风险分数和通俗易懂的解释
+- 🔗 **诈骗链接检测器** — 粘贴任何链接；只检查地址本身（离线，绝不访问该链接），识别仿冒品牌域名、隐藏目的地和诱饵词，并用中文解释
 - 🎓 **小测验** — 由术语表生成的可复现新手测验——分享同一个种子，朋友拿到的是同一套题
 - 🔌 **电路基础** — NAND 真值表 + LATCH 存储原理，正是 TapeOut 设计所用的两种积木
 - 🧮 **代币换算器** — 离线计算代币 → USDT 价值，严格校验输入（不编造「实时价格」）
@@ -92,6 +93,23 @@ Do not send money or connect your wallet until you verify independently.
 之后还会打印一份手动核查清单，在相信任何邀约之前逐项检查。
 检测结果「干净」只表示「未发现已知危险信号」，绝不等于「这很安全」。
 
+### 打开链接前先检查
+
+```bash
+$ python -m redwanul_toolkit link-check "http://binance-login-verify.xyz/claim"
+WARNING: 4 warning sign(s) in this link:
+  - Not HTTPS
+    ZH: 该地址使用 http 而非 https，连接未加密。真正的交易所和钱包都使用 https。
+  - Lookalike brand domain
+    ZH: 该域名在模仿「binance」，但并不是真正的 binance.com。请逐个字母核对。
+  ...
+Risk score: 95/100 (high risk) - a teaching score, not a safety guarantee.
+```
+
+检测器绝不访问该链接，只读取地址本身。真正的
+`https://www.binance.com/en` 得分 0/100。低分绝不等于安全保证；
+请自己手动输入官方地址。
+
 ### 理解 TapeOut 与 $BEM
 
 ```bash
@@ -113,7 +131,7 @@ Daily emission after 9 year(s): ~1,800 $BEM/day
 ## 文档
 
 - [TapeOut 与 $BEM 新手指南（中文）](docs/tapeout-guide.zh.md)——用简单的话讲清设计证明（[English](docs/tapeout-guide.md) · [বাংলা](docs/tapeout-guide.bn.md)）
-- [网页演示：可交互的 NAND/LATCH 电路模拟器](docs/index.html)
+- [网页演示：术语表、骗局检测、链接检测、NAND/LATCH 模拟器](docs/index.html)
 - 可打印安全海报：[PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
 - [中文术语表](docs/glossary.zh.md) · [English Glossary](docs/glossary.md) · [বাংলা Glossary](docs/bangla-glossary.md)
 - [防诈骗安全清单](docs/scam-checklist.md)
@@ -127,8 +145,10 @@ redwanul_toolkit/
   quiz.py        # reproducible quiz generated from the glossary
   circuit.py     # NAND truth table + SR latch basics
   scam.py        # red-flag rules engine + manual checklist
+  linkcheck.py   # offline scam-link checker（仿冒域名与各种 tricks）
   tapeout.py     # TapeOut flow, $BEM emission schedule, halving math
-  cli.py         # argparse CLI: convert / glossary / scam-check / tapeout
+  cli.py         # argparse CLI: convert / glossary / scam-check /
+                  # link-check / tapeout / quiz / circuit
 tests/
   test_toolkit.py
 docs/
@@ -146,7 +166,7 @@ assets/
 python -m unittest discover -s tests -v
 ```
 
-23 个单元测试加 doctest，覆盖换算器、术语表、骗局检测器、发行量计算和每一个 CLI 命令。CI 会在 Python 3.10–3.12 上运行它们。
+27 个单元测试加 doctest，覆盖换算器、术语表、骗局与链接检测器、发行量计算和每一个 CLI 命令。CI 会在 Python 3.10–3.12 上运行它们。
 
 ## 路线图
 
@@ -156,6 +176,7 @@ python -m unittest discover -s tests -v
 - [x] 动画演示 GIF + 网页演示中的可交互 NAND/LATCH 模拟器
 - [x] 完整的孟加拉文 TapeOut 指南（[docs/tapeout-guide.bn.md](docs/tapeout-guide.bn.md)）
 - [x] 简体中文 README、TapeOut 指南和术语表（本页、[docs/tapeout-guide.zh.md](docs/tapeout-guide.zh.md)、[docs/glossary.zh.md](docs/glossary.zh.md)）
+- [x] 诈骗链接检测器（`redwanul-toolkit link-check`）+ 可交互的标签页网页演示
 - [ ] 社区贡献的更多翻译
 
 ## 参与贡献
