@@ -48,7 +48,7 @@ python -m redwanul_toolkit tapeout
 - [TapeOut ও $BEM beginner guide (বাংলা)](docs/tapeout-guide.bn.md)
 - [বাংলা glossary](docs/bangla-glossary.md) · [中文术语表](docs/glossary.zh.md) · [Scam checklist](docs/scam-checklist.md)
 - [TapeOut guide (中文)](docs/tapeout-guide.zh.md) · [中文 README](README.zh.md)
-- [Web demo: glossary, scam checker, link checker, NAND/LATCH simulator](docs/index.html)
+- [Web demo: 44-term glossary, scam + link checker, converter, quiz, NAND/LATCH simulator, emission calculator](docs/index.html)
 - Printable safety poster: [PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
 - English README: [README.md](README.md)
 
