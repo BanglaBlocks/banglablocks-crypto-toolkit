@@ -201,13 +201,21 @@ input[type=range]{accent-color:var(--accent);padding:0;border:0;background:trans
 .langswitch button.on{background:linear-gradient(120deg,#00e6a3,#00c88c);color:#03231a;box-shadow:0 6px 18px -6px rgba(0,217,154,.8)}
 nav{flex-wrap:wrap}
 @media(max-width:640px){nav{gap:.55rem}.langswitch{order:2;margin-left:auto}.langswitch button{padding:.4rem .8rem;font-size:.9rem}nav .links{order:3;width:100%;display:flex;gap:1.1rem}nav .links a{margin-left:0}}
+
+/* ===== v2.1 app-like views: HOME / TOOLS / TAPEOUT, tap to navigate ===== */
+.view{display:none}.view.active{display:block;animation:panelIn .4s cubic-bezier(.22,.8,.3,1)}
+.brand{cursor:pointer}
+nav .links a.on{color:var(--accent);font-weight:700}
+.hero{padding:2.6rem 0 1.4rem}
+@media(max-width:600px){.hero{padding:1.2rem 0 .4rem}h1{font-size:2.35rem}.cta{margin-bottom:.9rem}.langs{margin-top:.7rem;font-size:.85rem}.features{margin:.8rem 0 .2rem;gap:.55rem}.feature{padding:.8rem}.feature .icon{width:34px;height:34px;font-size:1.05rem}.feature h3{margin:.45rem 0 .2rem;font-size:.94rem}.feature p{font-size:.8rem;line-height:1.4}footer{padding:1.2rem 0 0;margin-top:1.2rem}footer .cols{display:none}}
 </style></head><body><main>
-<nav><div class="brand">Redwanul<span>.</span></div>
+<nav><div class="brand" onclick="showView('home')" title="Home">Redwanul<span>.</span></div>
 <div class="langswitch" role="group" aria-label="Language / ভাষা / 语言"><button type="button" data-lang="en" onclick="applyLang('en',true)">EN</button><button type="button" data-lang="bn" onclick="applyLang('bn',true)">বাংলা</button><button type="button" data-lang="zh" onclick="applyLang('zh',true)">中文</button></div>
-<div class="links"><a href="#tools">Tools</a><a href="#tapeout">TapeOut</a><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></div></nav>
+<div class="links"><a href="#tools" id="nav-tools" onclick="showView('tools');return false">Tools</a><a href="#tapeout" id="nav-tapeout" onclick="showView('tapeout');return false">TapeOut</a><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></div></nav>
+<div class="view active" id="view-home">
 <header class="hero">
 <h1 data-i18n-html="heroTitle">Crypto, explained <span class="grad">simply.</span></h1>
-<div class="cta"><a class="btn primary" href="#tools">Try the tools</a><a class="btn ghost" href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">View on GitHub</a></div>
+<div class="cta"><a class="btn primary" href="#tools" onclick="showView('tools');return false">Try the tools</a><a class="btn ghost" href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">View on GitHub</a></div>
 <p class="langs">By <a href="https://x.com/RedwanulWeb3">Redwanul (@RedwanulWeb3)</a> &middot; Docs: <a href="../README.md">English</a> &middot; <a href="../README.bn.md">বাংলা</a> &middot; <a href="../README.zh.md">中文</a></p>
 </header>
 
@@ -219,7 +227,9 @@ nav{flex-wrap:wrap}
 <button class="feature" onclick="showTab('quiz',true)"><div class="icon">🎮</div><h3>Quiz game</h3><p>Test yourself — 5 questions from the glossary.</p><span class="go">→</span></button>
 <button class="feature" onclick="showTab('circuit',true)"><div class="icon">🔌</div><h3>Circuit simulator</h3><p>Play with NAND gates and a LATCH, TapeOut&rsquo;s building blocks.</p><span class="go">→</span></button>
 </section>
+</div>
 
+<div class="view" id="view-tools">
 <section class="tabs reveal" id="tools">
 <div class="tabbar" role="tablist" aria-label="Toolkit tools">
 <div class="tab-indicator" id="tabIndicator"></div>
@@ -319,7 +329,9 @@ other logic gate.</small>
 previous bit — that holding is the memory.</small></div>
 </div>
 </section>
+</div>
 
+<div class="view" id="view-tapeout">
 <div class="sechead"><span class="no">02 / TAPEOUT</span><h2>TapeOut &amp; $BEM</h2><span class="bn">Circuits</span></div>
 <div class="card reveal" id="tapeout"><h2>Proof of Design, hands-on</h2>
 <p data-i18n-html="tapeIntro">On TapeOut you do not buy a mining machine — you <b>design</b> one. Circuits are built on-chain from two transistor types, <b>NAND</b> (thinking) and <b>LATCH</b> (remembering). Taping out burns the components and mints a <b>Circuit NFT</b> that mines <b>$BEM</b>.</p>
@@ -368,10 +380,11 @@ Verified protocol parameters, simplified for learning — not a price prediction
 
 <p><small>Full toolkit (44-term glossary, quiz, converter, scam checker, link checker, TapeOut explainer):
 <a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></small></p>
+</div>
 <footer><div class="cols">
-<div><b>Tools</b><br><a href="#tools">Glossary</a><br><a href="#tools">Scam checker</a><br><a href="#tools">Link checker</a><br><a href="#tools">Converter</a><br><a href="#tools">Quiz</a></div>
+<div><b>Tools</b><br><a href="#tools" onclick="showTab('glossary',true);return false">Glossary</a><br><a href="#tools" onclick="showTab('scam',true);return false">Scam checker</a><br><a href="#tools" onclick="showTab('link',true);return false">Link checker</a><br><a href="#tools" onclick="showTab('converter',true);return false">Converter</a><br><a href="#tools" onclick="showTab('quiz',true);return false">Quiz</a></div>
 <div><b>Docs</b><br><a href="../README.md">English</a><br><a href="../README.bn.md">বাংলা</a><br><a href="../README.zh.md">中文</a></div>
-<div><b>Project</b><br><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a><br><a href="https://x.com/RedwanulWeb3">@RedwanulWeb3</a><br><a href="#tapeout">TapeOut</a></div>
+<div><b>Project</b><br><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a><br><a href="https://x.com/RedwanulWeb3">@RedwanulWeb3</a><br><a href="#tapeout" onclick="showView('tapeout');return false">TapeOut</a></div>
 </div>Education only — not financial advice. Built by Redwanul. Design is asset.</footer>
 <script>
 /* ===== v2.0.0 language switcher: EN | বাংলা | 中文 =====
@@ -548,11 +561,18 @@ function scamName(n){return LANG==='en'?n:(SCAM_NAMES[n]?SCAM_NAMES[n][LANG==='b
 
 /* Tabs: clicking a tab (or a feature card) slides the indicator and
    fades the matching tool panel in. */
+function showView(name){
+  document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
+  document.querySelectorAll('nav .links a').forEach(a=>a.classList.toggle('on',a.id==='nav-'+name));
+  window.scrollTo(0,0);
+  try{history.replaceState(null,'','#'+name);}catch(e){}
+  if(name==='tools')setTimeout(moveIndicator,60);
+}
 function showTab(name,scroll){
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.id==='tab-'+name?'true':'false'));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
   moveIndicator();
-  if(scroll)document.getElementById('tools').scrollIntoView({behavior:'smooth',block:'start'});
+  if(scroll)showView('tools');
 }
 function moveIndicator(){
   const tab=document.querySelector('.tab[aria-selected="true"]');
@@ -927,5 +947,7 @@ function applyLang(lang,save){
   setTimeout(moveIndicator,60);
 }
 applyLang(LANG,false);
+(function(){const v=(location.hash||'').replace('#','');
+  if(v==='tools'||v==='tapeout')showView(v);})();
 
 </script></main></body></html>
