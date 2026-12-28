@@ -1,5 +1,14 @@
 # Changelog
 
+## 2.1.5
+
+- Premium hero typography (Bricolage Grotesque; heavier BN/ZH
+  headline weights), larger TapeOut logo beside the wordmark.
+- Replaced the byline with X (@RedwanulWeb3) and Telegram
+  (@redwanul777) social pill buttons with real brand logos.
+- Tool cards now show only a custom SVG icon and the tool name
+  (descriptions removed), with Space Grotesk name typography.
+
 ## 2.1.4
 
 - Added the real TapeOut bowtie logo beside the "Redwanul."
