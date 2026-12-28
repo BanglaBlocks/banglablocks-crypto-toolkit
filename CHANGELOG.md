@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.2
+
+- Removed the GitHub entry points from the website (hero
+  "View on GitHub" button and nav GitHub link) at the owner's
+  request — repository links will be shared in his X post instead.
+  "Try the tools" stays centered; footer docs links unchanged.
+
 ## 2.1.1
 
 - Bug fix: tapping Tools could show a black/blank screen on phones.
