@@ -172,7 +172,7 @@ python -m unittest discover -s tests -v
 
 - [x] 新手测验模式（`redwanul-toolkit quiz`）
 - [x] 电路设计基础：NAND 真值表 + LATCH 存储（`redwanul-toolkit circuit`）
-- [x] 可打印的一页安全海报（EN + 中文）：[PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
+- [x] 可打印的一页安全海报：[PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
 - [x] 动画演示 GIF + 网页演示中的可交互 NAND/LATCH 模拟器
 - [x] 简体中文 README、TapeOut 指南和术语表（本页、[docs/tapeout-guide.zh.md](docs/tapeout-guide.zh.md)、[docs/glossary.zh.md](docs/glossary.zh.md)）
 - [x] 诈骗链接检测器（`redwanul-toolkit link-check`）+ 可交互的标签页网页演示

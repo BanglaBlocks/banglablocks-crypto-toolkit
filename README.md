@@ -179,7 +179,7 @@ emission math, and every CLI command. CI runs them on Python 3.10–3.12.
 
 - [x] Beginner quiz mode (`redwanul-toolkit quiz`)
 - [x] Circuit-design basics: NAND truth table + LATCH memory (`redwanul-toolkit circuit`)
-- [x] Printable one-page safety poster (EN + 中文): [PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
+- [x] Printable one-page safety poster: [PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
 - [x] Animated demo GIF + interactive NAND/LATCH simulator in the web demo
 - [x] Simplified Chinese README, TapeOut guide, and glossary ([README.zh.md](README.zh.md))
 - [x] Scam-link checker (`redwanul-toolkit link-check`) + interactive tabbed web demo
