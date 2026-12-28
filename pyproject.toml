@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "redwanul-crypto-toolkit"
-version = "2.3.0"
+version = "2.3.1"
 description = "Free crypto beginner toolkit: EN/বাংলা/中文 glossary with language switcher, scam checker, scam-link checker, coin converter, TapeOut/$BEM explainer"
 readme = "README.md"
 authors = [{ name = "Redwanul" }]
