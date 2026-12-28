@@ -1,351 +1,228 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- v1.8.0 premium-freelancer polish on v1.6.1 dark design + TapeOut gate builder -->
 <title>Redwanul Crypto Beginner Toolkit — Crypto, explained simply</title>
-<!-- v1.7.0 fabrication-sheet design system + TapeOut gate builder -->
 <meta name="description" content="Free open-source crypto beginner toolkit in English, Bangla and Chinese: 44-term glossary, scam checker, scam-link checker, TapeOut / $BEM explainer and an interactive NAND + LATCH circuit simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800;900&family=IBM+Plex+Mono:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* ============================================================
-   REDWANUL TOOLKIT — DESIGN SYSTEM v1.7 "FABRICATION SHEET"
-   Identity: a silicon datasheet / PCB fabrication drawing.
-   Warm paper, ink, copper trace accent, monospace spec labels,
-   square corners, fine rules, numbered sections, pin details.
-   No gradients-as-decoration, no glass cards, no emoji icons.
-   ============================================================ */
-:root{
- --paper:#f3efe4; --paper2:#ece6d4; --sheet:#faf7ec;
- --ink:#191712; --ink2:#4c4738; --faint:#8a8271;
- --rule:#191712; --hair:#c9c0a6;
- --copper:#b44a12; --copper2:#8f3808;
- --ok:#0e7a3d; --okbg:#e2f0e4; --warn:#9a6a00; --warnbg:#f7ecd2;
- --bad:#c01f16; --badbg:#f9e3df;
- --mono:'IBM Plex Mono',ui-monospace,monospace;
- --disp:'Archivo','Inter',sans-serif;
-}
+:root{--bg:#070b16;--panel:#10172a;--panel2:#0c1326;--line:#24314f;--text:#f2f5fc;--muted:#a7b4cc;--accent:#00c88c;--accent2:#38bdf8;--warn:#fbbf24;--bad:#f87171}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:64px;overflow-x:clip}
-body{overflow-x:clip;margin:0;color:var(--ink);line-height:1.55;
- font-family:'Inter',system-ui,'Noto Sans Bengali','Noto Sans SC',sans-serif;
- background:
-  linear-gradient(var(--hair) 1px,transparent 1px),
-  linear-gradient(90deg,var(--hair) 1px,transparent 1px),
-  var(--paper);
- background-size:56px 56px,56px 56px,auto;
- background-position:-1px -1px,-1px -1px,0 0;}
-/* soften grid: overlay paper tint via main sheet */
-main{max-width:1080px;margin:auto;padding:0 1.4rem 3.5rem;position:relative}
-section[id],.card[id],div[id]{scroll-margin-top:72px}
-::selection{background:var(--copper);color:#fff}
+html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}body{overflow-x:clip}section[id],.card[id]{scroll-margin-top:76px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Bengali','Noto Sans SC','Noto Sans CJK SC',sans-serif;background:radial-gradient(900px 480px at 50% -120px,rgba(0,200,140,.16),transparent 60%),radial-gradient(700px 420px at 85% 0,rgba(56,189,248,.10),transparent 55%),var(--bg);color:var(--text);margin:0;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:920px;margin:auto;padding:0 1.25rem 3rem}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;font-size:.92rem;background:rgba(7,11,22,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(36,49,79,.6)}
+.brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}.brand span{color:var(--accent)}
+nav .links a{color:var(--muted);text-decoration:none;margin-left:1rem;transition:color .2s}nav .links a:hover{color:var(--text)}
+.hero{text-align:center;padding:3.2rem 0 2.2rem}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,200,140,.45);border-radius:999px;padding:.32rem .85rem;margin-bottom:1.4rem;background:rgba(0,200,140,.07)}
+h1{font-size:clamp(2.4rem,1.6rem + 4.5vw,4.3rem);font-weight:800;line-height:1.04;letter-spacing:-.033em;text-wrap:balance;margin:0 auto 1.15rem;max-width:16ch}
+h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2),#a78bfa,var(--accent));background-size:220% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:gradMove 6s ease-in-out infinite}
+@keyframes gradMove{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
 
-/* ---- top spec bar / nav ---- */
-nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:stretch;
- gap:1rem;background:var(--paper);border-bottom:2px solid var(--rule);font-family:var(--mono);font-size:.8rem}
-.brand{display:flex;align-items:center;gap:.6rem;font-family:var(--disp);font-weight:900;letter-spacing:.02em;
- font-size:1rem;text-transform:uppercase;padding:.7rem 0}
-.brand .die{width:20px;height:20px;border:2px solid var(--ink);position:relative;flex:0 0 auto;background:var(--sheet)}
-.brand .die:before,.brand .die:after{content:"";position:absolute;background:var(--ink)}
-.brand .die:before{left:3px;right:3px;top:8px;height:2px}
-.brand .die:after{top:3px;bottom:3px;left:8px;width:2px}
-.brand span{color:var(--copper)}
-.brand small{font-family:var(--mono);font-weight:500;font-size:.62rem;color:var(--faint);letter-spacing:.14em}
-nav .links{display:flex;align-items:stretch}
-nav .links a{display:flex;align-items:center;color:var(--ink);text-decoration:none;padding:0 .9rem;
- border-left:1px solid var(--hair);letter-spacing:.1em;text-transform:uppercase}
-nav .links a:hover{background:var(--ink);color:var(--paper)}
-
-/* ---- hero: asymmetric datasheet header ---- */
-.hero{padding:2.6rem 0 0;border-bottom:2px solid var(--rule)}
-.specrow{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;
- font-family:var(--mono);font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);
- border-top:1px solid var(--rule);border-bottom:1px solid var(--hair);padding:.45rem 0}
-.specrow b{color:var(--copper2)}
-.herogrid{display:grid;grid-template-columns:1.55fr .85fr;gap:2.2rem;padding:2.2rem 0 2rem;align-items:start}
-h1{font-family:var(--disp);font-weight:900;text-transform:uppercase;
- font-size:clamp(2.7rem,1.4rem + 6.2vw,5.6rem);line-height:.94;letter-spacing:-.015em;margin:0}
-h1 .grad{color:var(--copper);-webkit-text-stroke:0}
-h1 .outline{display:block;color:transparent;-webkit-text-stroke:2px var(--ink)}
-.subtitle{font-size:1.06rem;color:var(--ink2);max-width:52ch;margin:1.3rem 0 1.6rem}
-.subtitle b{color:var(--ink)}
-.cta{display:flex;gap:.7rem;flex-wrap:wrap}
-.btn{display:inline-block;font-family:var(--mono);font-size:.82rem;font-weight:600;letter-spacing:.1em;
- text-transform:uppercase;text-decoration:none;padding:.85rem 1.3rem;border:2px solid var(--ink);
- transition:transform .15s,background .15s,color .15s}
-.btn.primary{background:var(--ink);color:var(--paper)}
-.btn.primary:hover{background:var(--copper);border-color:var(--copper);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
-.btn.ghost{color:var(--ink);background:transparent}
-.btn.ghost:hover{background:var(--sheet);transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
-.langs{font-family:var(--mono);font-size:.78rem;color:var(--ink2);margin-top:1.4rem;line-height:2}
-.langs a{color:var(--copper2);text-underline-offset:3px}
-
-/* chip die diagram */
-.diebox{border:2px solid var(--ink);background:var(--sheet);padding:1rem 1rem .8rem;position:relative}
-.diebox:before{content:"FIG. 01 — NAND + LATCH DIE";position:absolute;top:-.62rem;left:.8rem;background:var(--paper);
- padding:0 .5rem;font-family:var(--mono);font-size:.64rem;letter-spacing:.16em;color:var(--ink2)}
-.diebox svg{width:100%;height:auto;display:block}
-.diecap{font-family:var(--mono);font-size:.68rem;color:var(--ink2);letter-spacing:.06em;
- border-top:1px solid var(--hair);padding-top:.55rem;margin-top:.4rem;line-height:1.7}
-.diecap b{color:var(--copper2)}
-
-/* stats as spec table */
-.stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:2px solid var(--rule);margin-top:.4rem}
-.stats>div{padding:.9rem 1rem .8rem;border-left:1px solid var(--hair);font-family:var(--mono);
- font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2)}
-.stats>div:first-child{border-left:0;padding-left:0}
-.stats b{display:block;font-family:var(--disp);font-size:2rem;font-weight:900;letter-spacing:-.02em;color:var(--ink);
- font-variant-numeric:tabular-nums;line-height:1.05}
-
-/* ---- section headers ---- */
-.sechead{display:flex;align-items:baseline;gap:1rem;margin:3rem 0 0;border-top:2px solid var(--rule);padding-top:.7rem}
-.sechead .no{font-family:var(--mono);font-size:.8rem;font-weight:600;color:var(--copper2);letter-spacing:.14em}
-.sechead h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;letter-spacing:.01em;
- font-size:clamp(1.5rem,1.1rem + 2vw,2.3rem);margin:0;line-height:1}
-.sechead .bn{margin-left:auto;font-family:var(--mono);font-size:.72rem;color:var(--faint);letter-spacing:.1em;text-align:right}
-
-/* ---- feature index: ruled rows, not cards ---- */
-.features{margin:1.2rem 0 0;border-top:1px solid var(--rule)}
-.feature{display:grid;grid-template-columns:3.2rem 1fr auto;gap:1rem;align-items:center;width:100%;
- text-align:left;background:transparent;border:0;border-bottom:1px solid var(--hair);
- padding:1rem .4rem;cursor:pointer;color:var(--ink);font:inherit;transition:background .15s,padding-left .15s}
-.feature:hover{background:var(--sheet);padding-left:.9rem}
-.feature .icon{font-family:var(--mono);font-size:.78rem;font-weight:600;color:var(--copper2);
- border:1.5px solid var(--ink);width:2.5rem;height:2.5rem;display:flex;align-items:center;justify-content:center;background:var(--sheet)}
-.feature h3{margin:0;font-family:var(--disp);font-weight:800;text-transform:uppercase;font-size:1.02rem;letter-spacing:.02em}
-.feature p{margin:.15rem 0 0;color:var(--ink2);font-size:.92rem}
-.feature .go{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;color:var(--faint)}
-.feature:hover .go{color:var(--copper2)}
-
-/* ---- tabs: datasheet tabs ---- */
-.tabs{margin-top:1.6rem}
-.tabbar{position:relative;display:flex;gap:0;border:2px solid var(--ink);background:var(--paper2);
- overflow-x:auto;scrollbar-width:none}
+.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
+.chip{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:.4rem .95rem;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer;transition:all .2s}
+.chip:hover{color:var(--text);border-color:var(--accent)}
+.chip.on{background:var(--accent);color:#03231a;border-color:var(--accent)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media(max-width:600px){.grid2{grid-template-columns:1fr}}
+label{font-size:.9rem;color:var(--muted);font-weight:600;display:block;margin:.6rem 0 .3rem}
+select{width:100%;padding:.75rem .9rem;border-radius:10px;border:1px solid var(--line);background:#0a0f1f;color:var(--text);font:inherit}
+.bignum{font-size:1.9rem;font-weight:800;letter-spacing:-.02em;color:var(--accent);font-variant-numeric:tabular-nums}
+.quizopt{display:block;width:100%;text-align:left;margin:.45rem 0;padding:.8rem 1rem;border-radius:12px;border:1px solid var(--line);background:var(--panel2);color:var(--text);font:inherit;cursor:pointer;transition:all .2s}
+.quizopt:hover{border-color:var(--accent2);transform:translateX(4px)}
+.quizopt.right{border-color:var(--accent);background:rgba(0,200,140,.15)}
+.quizopt.wrong{border-color:var(--bad);background:rgba(248,113,113,.13)}
+footer .cols{display:flex;gap:2rem;justify-content:center;flex-wrap:wrap;margin-bottom:1rem;text-align:left}
+footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--accent)}
+.subtitle{font-size:clamp(1.05rem,1rem + .5vw,1.3rem);color:var(--muted);max-width:54ch;margin:0 auto 1.8rem;text-wrap:pretty}
+.cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:10px;font-weight:600;font-size:.98rem;text-decoration:none;letter-spacing:.01em;transition:transform .18s,background .18s,border-color .18s}
+.btn:hover{transform:translateY(-2px)}
+.btn.primary{background:var(--accent);color:#03231a}.btn.primary:hover{background:#00dd9c}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}.btn.ghost:hover{border-color:var(--accent)}
+.stats{display:flex;gap:2.2rem;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.stats b{display:block;font-size:1.35rem;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.langs{margin-top:1.6rem;font-size:.92rem;color:var(--muted)}.langs a{color:var(--accent2);text-decoration:none}.langs a:hover{text-decoration:underline}
+/* Feature cards */
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.9rem;margin:1.6rem 0 .4rem}
+.feature{background:linear-gradient(160deg,var(--panel),var(--panel2));border:1px solid var(--line);border-radius:16px;padding:1.15rem 1.2rem;cursor:pointer;text-align:left;color:var(--text);font:inherit;transition:transform .2s,border-color .2s,box-shadow .2s}
+.feature:hover{transform:translateY(-4px);border-color:rgba(0,200,140,.6);box-shadow:0 14px 34px rgba(0,0,0,.35)}
+.feature .icon{font-size:1.5rem;line-height:1}
+.feature h3{margin:.55rem 0 .3rem;font-size:1.02rem;letter-spacing:-.01em}
+.feature p{margin:0;color:var(--muted);font-size:.9rem;line-height:1.5}
+/* Tabs */
+.tabs{margin-top:1.8rem}
+.tabbar{position:relative;display:flex;gap:.25rem;background:var(--panel2);border:1px solid var(--line);border-radius:14px;padding:.35rem;overflow-x:auto;scrollbar-width:none}
 .tabbar::-webkit-scrollbar{display:none}
-.tab{position:relative;z-index:1;flex:1 0 auto;background:transparent;border:0;border-right:1px solid var(--hair);
- color:var(--ink2);font-family:var(--mono);font-weight:600;font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;
- padding:.85rem .8rem;cursor:pointer;white-space:nowrap;transition:color .2s}
-.tab:last-child{border-right:0}
-.tab:hover{color:var(--ink)}
-.tab[aria-selected="true"]{color:var(--paper)}
-.tab-indicator{position:absolute;top:0;bottom:0;background:var(--ink);
- transition:left .3s cubic-bezier(.4,0,.2,1),width .3s cubic-bezier(.4,0,.2,1)}
+.tab{position:relative;z-index:1;flex:1 0 auto;background:transparent;border:0;color:var(--muted);font:inherit;font-weight:600;font-size:.95rem;padding:.65rem 1rem;border-radius:10px;cursor:pointer;transition:color .25s;white-space:nowrap}
+.tab:hover{color:var(--text)}
+.tab[aria-selected="true"]{color:#03231a}
+.tab-indicator{position:absolute;top:.35rem;bottom:.35rem;border-radius:10px;background:linear-gradient(92deg,var(--accent),#00dd9c);transition:left .35s cubic-bezier(.4,0,.2,1),width .35s cubic-bezier(.4,0,.2,1)}
 .panel{display:none}
-.panel.active{display:block;animation:panelIn .3s ease}
-@keyframes panelIn{from{opacity:0}to{opacity:1}}
-
-/* ---- cards / sheets ---- */
-.card{background:var(--sheet);border:2px solid var(--ink);padding:1.6rem;margin:1.2rem 0;position:relative}
-.card:before{content:"";position:absolute;top:-2px;left:-2px;width:14px;height:14px;
- border-top:4px solid var(--copper);border-left:4px solid var(--copper)}
-.card h2{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:1.5rem;
- letter-spacing:.01em;margin:0 0 .8rem;line-height:1.1}
-.card h3{font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;
- margin:1.6rem 0 .6rem;color:var(--copper2)}
-.card h3:before{content:"— "}
-small{color:var(--ink2)} a{color:var(--copper2)}
-code{font-family:var(--mono);font-size:.85em;background:var(--paper2);padding:.1rem .35rem;border:1px solid var(--hair)}
-
-/* inputs */
-input,textarea,select{width:100%;padding:.85rem .95rem;border:2px solid var(--ink);border-radius:0;
- background:#fffdf4;color:var(--ink);font:inherit;font-size:1rem}
-input:focus,textarea:focus,select:focus{outline:none;border-color:var(--copper);box-shadow:4px 4px 0 rgba(180,74,18,.35)}
-label{font-family:var(--mono);font-size:.72rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink2);
- display:block;margin:.7rem 0 .35rem;font-weight:600}
-button.action{background:var(--ink);color:var(--paper);border:2px solid var(--ink);border-radius:0;
- padding:.65rem 1.1rem;font-family:var(--mono);font-size:.8rem;font-weight:600;letter-spacing:.08em;
- text-transform:uppercase;cursor:pointer;margin:.25rem .35rem .25rem 0;transition:all .15s}
-button.action:hover{background:var(--copper);border-color:var(--copper);transform:translate(-2px,-2px);box-shadow:3px 3px 0 var(--ink)}
-button.action:active{transform:none;box-shadow:none}
-.hint{font-family:var(--mono);font-size:.78rem;color:var(--copper2);font-weight:600;margin:.55rem 0 0}
-.result{white-space:pre-line;min-height:3.2rem;border:1.5px dashed var(--faint);background:var(--paper);
- padding:.95rem 1rem;margin:.7rem 0;font-size:.96rem}
-.bignum{font-family:var(--disp);font-size:2rem;font-weight:900;letter-spacing:-.02em;color:var(--copper2);
- font-variant-numeric:tabular-nums}
-
-/* chips / filters */
-.chips{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
-.chip{background:transparent;border:1.5px solid var(--ink);color:var(--ink);border-radius:0;
- padding:.42rem .9rem;font-family:var(--mono);font-size:.76rem;font-weight:600;letter-spacing:.08em;
- text-transform:uppercase;cursor:pointer;transition:all .15s}
-.chip:hover{background:var(--paper2)}
-.chip.on{background:var(--copper);border-color:var(--copper);color:#fff}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
-
-/* glossary terms: dictionary entries */
-.term{border-top:1px solid var(--hair);padding:1rem .2rem .9rem}
-.term b{font-family:var(--disp);font-weight:800;font-size:1.05rem;text-transform:uppercase;letter-spacing:.02em}
-.term small{font-family:var(--mono);color:var(--copper2);letter-spacing:.1em;text-transform:uppercase;font-size:.66rem}
-.term p{margin:.3rem 0;color:var(--ink2);font-size:.94rem}
-.term p:first-of-type{color:var(--ink)}
-
-/* quiz */
-.quizopt{display:block;width:100%;text-align:left;margin:.5rem 0;padding:.85rem 1rem;border:2px solid var(--ink);
- background:#fffdf4;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;transition:all .15s;border-radius:0}
-.quizopt:hover{transform:translateX(5px);box-shadow:-5px 0 0 var(--copper)}
-.quizopt.right{border-color:var(--ok);background:var(--okbg)}
-.quizopt.wrong{border-color:var(--bad);background:var(--badbg)}
-
-/* tables: truth tables */
-table{border-collapse:collapse;margin:.7rem 0;font-family:var(--mono);font-size:.92rem}
-th,td{border:1.5px solid var(--ink);padding:.45rem 1rem;text-align:center;transition:background .25s}
-th{background:var(--ink);color:var(--paper);letter-spacing:.1em}
-tr.hot td{background:#f3d9c8;font-weight:600}
-
-/* meter: segmented bar */
-.meter{height:18px;border:2px solid var(--ink);background:repeating-linear-gradient(90deg,transparent 0 9px,var(--hair) 9px 10px),#fffdf4;
- overflow:hidden;margin:.7rem 0}
-.meter i{display:block;height:100%;width:0;background:var(--ok);transition:width .8s cubic-bezier(.22,.8,.3,1),background .3s}
-
-/* status: twin indicator lights (user-specified, kept) */
-.status{display:flex;gap:1.1rem;align-items:center;border:2.5px solid var(--ink);padding:1.1rem;margin:.9rem 0;background:var(--sheet)}
+.panel.active{display:block;animation:panelIn .45s cubic-bezier(.22,.8,.3,1)}
+@keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.5rem;margin:1.1rem 0}
+h2{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;margin:.1rem 0 .7rem}
+h3{font-size:1.08rem;font-weight:600;letter-spacing:-.01em;margin:1.2rem 0 .5rem}
+input,textarea{width:100%;padding:.75rem .9rem;border-radius:10px;border:1px solid var(--line);background:#0a0f1f;color:var(--text);font:inherit;transition:border-color .2s,box-shadow .2s}
+input:focus,textarea:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(0,200,140,.18)}
+button.action{background:var(--accent);color:#03231a;border:0;padding:.65rem 1.15rem;border-radius:9px;font-weight:600;cursor:pointer;font:inherit;font-size:.95rem;margin:.2rem .3rem .2rem 0;transition:transform .15s,background .15s}
+button.action:hover{background:#00dd9c;transform:translateY(-1px)}
+button.action:active{transform:translateY(0) scale(.98)}
+table{border-collapse:collapse;margin:.6rem 0}th,td{border:1px solid var(--line);padding:.45rem .9rem;text-align:center;transition:background .3s}
+small{color:var(--muted)}a{color:var(--accent2)}
+.term{border:1px solid var(--line);border-radius:12px;padding:.9rem 1.1rem;margin:.6rem 0;background:var(--panel2);transition:border-color .2s,transform .2s}
+.term:hover{border-color:rgba(56,189,248,.55);transform:translateX(4px)}
+.term b{letter-spacing:-.01em}.term p{margin:.25rem 0;color:var(--muted);font-size:.93rem}
+.meter{height:10px;border-radius:99px;background:#0a0f1f;border:1px solid var(--line);overflow:hidden;margin:.6rem 0}
+.meter{height:16px}.meter i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .8s cubic-bezier(.22,.8,.3,1),background .35s}
+.result{white-space:pre-line;min-height:3.2rem;border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:.9rem 1rem;margin:.6rem 0}
+.hint{color:var(--accent);font-weight:600;font-size:.93rem;margin:.45rem 0 0}
+.status{display:flex;gap:1rem;align-items:center;border:2px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:.8rem 0;background:var(--panel2)}
 .status[hidden]{display:none}
-.status .statustitle{font-family:var(--disp);font-size:1.3rem;font-weight:900;text-transform:uppercase;line-height:1.15}
-.status .statussub{color:var(--ink2);font-size:.94rem;margin-top:.25rem}
-.status.good{border-color:var(--ok);background:var(--okbg)}
-.status.good .statustitle{color:var(--ok)}
-.status.warn{border-color:var(--warn);background:var(--warnbg)}
+.status .bigicon{flex:0 0 auto;width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:2.1rem;font-weight:800;line-height:1}
+.status .statustitle{font-size:1.35rem;font-weight:800;letter-spacing:-.02em;line-height:1.2}
+.status .statussub{color:var(--muted);font-size:.95rem}
+.status.good{border-color:var(--accent);background:rgba(0,200,140,.12);box-shadow:0 0 24px rgba(0,200,140,.35)}
+.status.good .bigicon{background:var(--accent);color:#03231a;box-shadow:0 0 22px rgba(0,200,140,.8)}
+.status.good .statustitle{color:var(--accent)}
+.status.warn{border-color:var(--warn);background:rgba(251,191,36,.10);box-shadow:0 0 20px rgba(251,191,36,.30)}
+.status.warn .bigicon{background:var(--warn);color:#3a2a00;box-shadow:0 0 20px rgba(251,191,36,.75);animation:pulseWarn 1.2s ease-in-out infinite}
 .status.warn .statustitle{color:var(--warn)}
-.status.bad{border-color:var(--bad);background:var(--badbg);animation:glowRed 1s ease-in-out infinite}
+.status.bad{border-color:var(--bad);background:rgba(248,113,113,.13);animation:glowRed 1s ease-in-out infinite}
+.status.bad .bigicon{background:var(--bad);color:#3d0606;font-size:1.9rem;animation:pulseRed .7s ease-in-out infinite}
 .status.bad .statustitle{color:var(--bad)}
-@keyframes glowRed{0%,100%{box-shadow:0 0 0 rgba(192,31,22,.0)}50%{box-shadow:0 0 26px rgba(192,31,22,.55)}}
-.lights{display:flex;gap:.8rem;flex:0 0 auto}
-.light{width:60px;text-align:center;font-family:var(--mono);font-size:.66rem;font-weight:600;
- letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
-.light .bulb{width:56px;height:56px;margin:0 auto .3rem;border-radius:50%;display:flex;align-items:center;
- justify-content:center;font-size:1.5rem;font-weight:800;border:2.5px solid var(--ink);background:#fffdf4;
- opacity:.3;filter:grayscale(.9);transition:all .35s}
-.light.green.lit{color:var(--ok)}
-.light.green.lit .bulb{background:radial-gradient(circle at 35% 30%,#8fe6ae,#12a150 68%);opacity:1;filter:none;
- border-color:var(--ok);color:#06351a;box-shadow:0 0 26px rgba(18,161,80,.85),0 0 54px rgba(18,161,80,.4);
- animation:pulseSoft 1.4s ease-in-out infinite}
+@keyframes glowRed{0%,100%{box-shadow:0 0 12px rgba(248,113,113,.45)}50%{box-shadow:0 0 38px rgba(248,113,113,.95)}}
+@keyframes pulseRed{0%,100%{box-shadow:0 0 10px rgba(248,113,113,.6);transform:scale(1)}50%{box-shadow:0 0 34px rgba(248,113,113,1);transform:scale(1.09)}}
+@keyframes pulseWarn{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.lights{display:flex;gap:.7rem;flex:0 0 auto}
+.light{width:58px;text-align:center;font-size:.72rem;font-weight:700;color:var(--muted)}
+.light .bulb{width:54px;height:54px;margin:0 auto .25rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.55rem;font-weight:800;border:2px solid var(--line);background:#0a0f1f;opacity:.28;filter:grayscale(.8);transition:all .35s}
+.light.green .bulb{color:#03231a}
+.light.red .bulb{color:#3d0606}
+.light.green.lit{color:var(--accent)}
+.light.green.lit .bulb{background:radial-gradient(circle at 35% 30%,#7dffd4,var(--accent) 65%);opacity:1;filter:none;border-color:var(--accent);box-shadow:0 0 28px rgba(0,200,140,.95),0 0 60px rgba(0,200,140,.45);animation:pulseWarn 1.4s ease-in-out infinite}
 .light.red.lit{color:var(--bad)}
-.light.red.lit .bulb{background:radial-gradient(circle at 35% 30%,#ffb3ab,#d92b1e 68%);opacity:1;filter:none;
- border-color:var(--bad);color:#4a0703;animation:pulseRed .7s ease-in-out infinite}
-@keyframes pulseRed{0%,100%{box-shadow:0 0 10px rgba(217,43,30,.55);transform:scale(1)}50%{box-shadow:0 0 36px rgba(217,43,30,.95);transform:scale(1.08)}}
-@keyframes pulseSoft{0%,100%{transform:scale(1)}50%{transform:scale(1.05)}}
-.bigpct{flex:0 0 auto;font-family:var(--disp);font-size:2.5rem;font-weight:900;letter-spacing:-.03em;
- font-variant-numeric:tabular-nums;line-height:1}
-.status.good .bigpct{color:var(--ok)}.status.warn .bigpct{color:var(--warn)}.status.bad .bigpct{color:var(--bad)}
-
-/* ---- TapeOut feature area ---- */
-.process{display:grid;grid-template-columns:repeat(5,1fr);gap:0;border:2px solid var(--ink);margin:1.1rem 0;background:var(--sheet)}
-.process>div{padding:1rem .9rem;border-left:1px solid var(--hair);position:relative}
-.process>div:first-child{border-left:0}
-.process .pn{font-family:var(--mono);font-size:.66rem;font-weight:600;letter-spacing:.14em;color:var(--copper2)}
-.process h4{font-family:var(--disp);font-weight:900;text-transform:uppercase;font-size:.95rem;margin:.35rem 0 .3rem;line-height:1.15}
-.process p{margin:0;font-size:.84rem;color:var(--ink2);line-height:1.5}
-.process>div:not(:last-child):after{content:"›";position:absolute;right:-.42rem;top:42%;z-index:2;
- background:var(--sheet);font-family:var(--mono);font-weight:600;color:var(--copper);font-size:1.1rem;padding:0 .1rem}
-.specgrid{display:grid;grid-template-columns:repeat(4,1fr);border:2px solid var(--ink);margin:1.1rem 0}
-.specgrid>div{padding:.95rem 1rem;border-left:1px solid var(--hair);background:var(--paper)}
-.specgrid>div:first-child{border-left:0}
-.specgrid b{display:block;font-family:var(--disp);font-size:1.45rem;font-weight:900;letter-spacing:-.02em;line-height:1.1}
-.specgrid span{font-family:var(--mono);font-size:.64rem;letter-spacing:.13em;text-transform:uppercase;color:var(--ink2)}
-.builder{display:grid;grid-template-columns:1.15fr .85fr;gap:1.4rem;align-items:start}
-.gatepick{display:flex;gap:.5rem;flex-wrap:wrap;margin:.6rem 0}
-.sigbox{border:2px solid var(--ink);background:#17150f;padding:.9rem}
-.sigbox svg{width:100%;height:auto;display:block}
-.sigcap{font-family:var(--mono);font-size:.66rem;letter-spacing:.12em;color:#b7ad8f;text-transform:uppercase;margin-top:.5rem}
-.chartbox{border:2px solid var(--ink);background:#fffdf4;padding:1rem;margin:.8rem 0}
-.chartbox svg{width:100%;height:auto;display:block}
-input[type=range]{padding:0;border:0;background:transparent;accent-color:var(--copper);height:2rem}
+.light.red.lit .bulb{background:radial-gradient(circle at 35% 30%,#ffb3b3,var(--bad) 65%);opacity:1;filter:none;border-color:var(--bad);animation:pulseRed .7s ease-in-out infinite}
+.bigpct{flex:0 0 auto;font-size:2.2rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.status.good .bigpct{color:var(--accent)}.status.warn .bigpct{color:var(--warn)}.status.bad .bigpct{color:var(--bad)}
+@media(max-width:600px){.status{flex-wrap:wrap}.bigpct{font-size:1.8rem}}
 .reveal{opacity:1;transform:none}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0 0}
+@media(max-width:600px){.hero{padding:1.4rem 0 1rem}h1{margin-bottom:.8rem}.subtitle{margin-bottom:1.2rem}.cta{margin-bottom:1.3rem}.langs{margin-top:1rem}nav{padding:.65rem 0}nav .links a{margin-left:.65rem}.stats{gap:1.1rem}.features{grid-template-columns:1fr 1fr;gap:.65rem;margin:1.1rem 0 .2rem}.feature{padding:.9rem}.tabs{margin-top:1.1rem}.card{padding:1.05rem;margin:.8rem 0}.tab{padding:.6rem .7rem;font-size:.9rem}main{padding:0 1rem 2rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
 
-footer{border-top:2px solid var(--rule);margin-top:3rem;padding-top:1.4rem;color:var(--ink2);font-size:.9rem}
-footer .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-bottom:1.2rem}
-footer b{font-family:var(--mono);font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
-footer a{color:var(--ink2);text-decoration:none;line-height:2}
-footer a:hover{color:var(--copper2);text-decoration:underline}
-.colophon{font-family:var(--mono);font-size:.72rem;letter-spacing:.08em;border-top:1px solid var(--hair);
- padding-top:.9rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap}
-
-@media(max-width:760px){
- main{padding:0 1rem 2.5rem}
- .herogrid{grid-template-columns:1fr;gap:1.6rem;padding:1.6rem 0}
- .stats{grid-template-columns:1fr 1fr}
- .stats>div{padding:.8rem .8rem;border-top:1px solid var(--hair)}
- .stats>div:nth-child(odd){border-left:0;padding-left:0}
- .grid2{grid-template-columns:1fr}
- .builder{grid-template-columns:1fr}
- .process{grid-template-columns:1fr}
- .process>div{border-left:0;border-top:1px solid var(--hair)}
- .process>div:first-child{border-top:0}
- .process>div:not(:last-child):after{content:"⌄";right:1rem;top:auto;bottom:-.75rem}
- .specgrid{grid-template-columns:1fr 1fr}
- .specgrid>div{border-top:1px solid var(--hair)}
- .specgrid>div:nth-child(odd){border-left:0}
- .card{padding:1.15rem}
- .status{flex-wrap:wrap}
- .bigpct{font-size:2rem}
- nav .links a{padding:0 .55rem}
- .brand small{display:none}
- footer .cols{grid-template-columns:1fr 1fr}
- .feature{grid-template-columns:2.9rem 1fr;gap:.8rem}
- .feature .go{display:none}
-}
-@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* ===== v1.8 premium polish (same dark design language) ===== */
+:root{--bg:#060a14;--panel:#0e1526;--panel2:#0a101f;--line:#22304e;--text:#f4f7fd;--muted:#a9b7cf;--accent:#00d99a;--accent2:#38bdf8;--radius:20px;--shadow:0 24px 60px -24px rgba(0,0,0,.65)}
+::selection{background:rgba(0,217,154,.35)}
+:focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:6px}
+body{background:radial-gradient(1000px 520px at 50% -160px,rgba(0,217,154,.17),transparent 62%),radial-gradient(760px 460px at 88% -40px,rgba(56,189,248,.12),transparent 55%),radial-gradient(700px 500px at 8% 38%,rgba(167,139,250,.07),transparent 60%),var(--bg);letter-spacing:-.006em}
+main{max-width:1060px;padding:0 1.4rem 3.5rem}
+nav{padding:1rem 0;background:rgba(6,10,20,.78);border-bottom:1px solid rgba(34,48,78,.55)}
+.brand{font-family:'Sora',sans-serif;font-size:1.18rem}
+nav .links a{font-weight:500;padding:.4rem .2rem}
+.hero{padding:4.6rem 0 2.6rem;position:relative}
+.hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(56,189,248,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(56,189,248,.05) 1px,transparent 1px);background-size:44px 44px;mask-image:radial-gradient(640px 340px at 50% 32%,#000 30%,transparent 75%);-webkit-mask-image:radial-gradient(640px 340px at 50% 32%,#000 30%,transparent 75%);pointer-events:none}
+.hero>*{position:relative;animation:riseIn .7s cubic-bezier(.22,.8,.3,1) both}
+.hero>*:nth-child(2){animation-delay:.06s}.hero>*:nth-child(3){animation-delay:.12s}.hero>*:nth-child(4){animation-delay:.18s}.hero>*:nth-child(5){animation-delay:.24s}.hero>*:nth-child(6){animation-delay:.3s}
+@keyframes riseIn{from{transform:translateY(16px)}to{transform:none}}
+.eyebrow{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.16em;padding:.42rem 1rem;box-shadow:0 0 0 4px rgba(0,217,154,.05)}
+h1{font-family:'Sora',sans-serif;font-size:clamp(2.7rem,1.7rem + 5vw,4.9rem);letter-spacing:-.04em;line-height:1.02}
+.subtitle{font-size:clamp(1.06rem,1rem + .55vw,1.32rem);line-height:1.65}
+.btn{padding:.92rem 1.8rem;border-radius:999px;font-weight:700;transition:transform .2s,box-shadow .2s,background .2s,border-color .2s}
+.btn.primary{background:linear-gradient(120deg,#00e6a3,#00c88c);box-shadow:0 12px 32px -10px rgba(0,217,154,.55)}
+.btn.primary:hover{transform:translateY(-2px);box-shadow:0 18px 38px -10px rgba(0,217,154,.65)}
+.btn.ghost{background:rgba(255,255,255,.03)}
+.btn.ghost:hover{transform:translateY(-2px);border-color:rgba(0,217,154,.6)}
+.stats{gap:0;border:1px solid var(--line);border-radius:var(--radius);background:linear-gradient(160deg,rgba(255,255,255,.035),rgba(255,255,255,.008));padding:1.15rem 1rem;max-width:760px;margin:0 auto;box-shadow:var(--shadow)}
+.stats>div{flex:1;padding:0 .6rem}
+.stats>div+div{border-left:1px solid rgba(34,48,78,.7)}
+.stats b{font-family:'Sora',sans-serif;font-size:1.55rem}
+.features{grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1rem;margin:2rem 0 .6rem}
+.feature{position:relative;border-radius:var(--radius);padding:1.4rem 1.45rem;background:linear-gradient(165deg,#111a30,#0a101f 70%);overflow:hidden}
+.feature:before{content:"";position:absolute;inset:0;background:radial-gradient(320px 160px at 15% 0,rgba(0,217,154,.14),transparent 65%);opacity:0;transition:opacity .3s}
+.feature:hover{transform:translateY(-5px);border-color:rgba(0,217,154,.55);box-shadow:0 22px 44px -18px rgba(0,0,0,.7)}
+.feature:hover:before{opacity:1}
+.feature .icon{position:relative;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:1.35rem;border-radius:14px;background:linear-gradient(145deg,rgba(0,217,154,.18),rgba(56,189,248,.12));border:1px solid rgba(0,217,154,.3)}
+.feature h3{position:relative;font-family:'Sora',sans-serif;font-size:1.12rem;margin:.85rem 0 .35rem}
+.feature p{position:relative;font-size:.93rem}
+.feature .go{position:absolute;top:1.35rem;right:1.4rem;color:var(--accent);font-weight:700;transition:transform .25s}
+.feature:hover .go{transform:translateX(4px)}
+.tabs{margin-top:2.2rem}
+.tabbar{border-radius:16px;padding:.4rem;background:rgba(10,16,31,.85);box-shadow:var(--shadow)}
+.tab{padding:.72rem 1.05rem;border-radius:12px}
+.tab-indicator{border-radius:12px;box-shadow:0 8px 22px -8px rgba(0,217,154,.7)}
+.card{border-radius:var(--radius);padding:1.9rem;margin:1.25rem 0;background:linear-gradient(170deg,#10192e,#0b1120 75%);box-shadow:var(--shadow)}
+h2{font-family:'Sora',sans-serif;font-size:1.65rem;letter-spacing:-.025em}
+h3{font-family:'Sora',sans-serif;font-size:1.15rem;margin:1.6rem 0 .6rem}
+input,textarea,select{border-radius:13px;padding:.85rem 1rem;background:#080e1c}
+button.action{border-radius:999px;padding:.72rem 1.35rem;font-weight:700;background:linear-gradient(120deg,#00e6a3,#00c88c);box-shadow:0 10px 24px -10px rgba(0,217,154,.6)}
+.chip{padding:.48rem 1.05rem}
+.term{border-radius:14px;padding:1rem 1.2rem}
+.result{border-radius:14px;padding:1rem 1.15rem}
+.status{border-radius:18px}
+.meter{height:14px}
+footer{padding:2.6rem 0 0;border-top:1px solid rgba(34,48,78,.6);margin-top:2.4rem}
+.sechead{display:flex;align-items:baseline;gap:.9rem;flex-wrap:wrap;margin:2.6rem 0 .4rem}
+.sechead .no{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.85rem;letter-spacing:.12em}
+.sechead h2{margin:0;font-size:clamp(1.7rem,1.3rem + 1.6vw,2.3rem)}
+.sechead .bn{color:var(--muted);font-size:.95rem}
+.process{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.85rem;margin:1.4rem 0}
+.process>div{border:1px solid var(--line);border-radius:16px;padding:1.1rem;background:linear-gradient(165deg,rgba(0,217,154,.07),rgba(56,189,248,.03));transition:transform .2s,border-color .2s}
+.process>div:hover{transform:translateY(-3px);border-color:rgba(0,217,154,.55)}
+.process .pn{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.16em;color:var(--accent)}
+.process h4{font-family:'Sora',sans-serif;margin:.45rem 0 .3rem;font-size:1.02rem}
+.process p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.5}
+.specgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.85rem;margin:1.2rem 0 1.6rem}
+.specgrid>div{border:1px solid var(--line);border-radius:16px;padding:1.1rem;text-align:center;background:var(--panel2)}
+.specgrid b{display:block;font-family:'Sora',sans-serif;font-size:1.7rem;letter-spacing:-.03em;background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.specgrid span{color:var(--muted);font-size:.84rem}
+.builder{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem;align-items:start}
+.gatepick{display:flex;gap:.5rem;flex-wrap:wrap;margin:.7rem 0}
+#gbOut{font-family:'JetBrains Mono',monospace;font-size:1.05rem;color:var(--accent)}
+#gbTable th,#gbTable td{font-family:'JetBrains Mono',monospace;padding:.5rem 1.05rem}
+#gbTable tr.hot td{background:rgba(0,217,154,.18);color:var(--accent);font-weight:700}
+.sigbox{border:1px solid var(--line);border-radius:16px;background:#080e1c;padding:1rem}
+.sigbox svg{width:100%;height:auto;display:block}
+.sigcap{font-family:'JetBrains Mono',monospace;font-size:.72rem;letter-spacing:.14em;color:var(--muted);text-align:center;margin-top:.5rem}
+.chartbox{border:1px solid var(--line);border-radius:16px;background:#080e1c;padding:1rem .6rem .4rem;margin:.8rem 0}
+.chartbox svg{width:100%;height:auto;display:block}
+input[type=range]{accent-color:var(--accent);padding:0;border:0;background:transparent;box-shadow:none!important}
+@media(max-width:700px){.builder{grid-template-columns:1fr}}
+@media(max-width:600px){main{padding:0 1rem 2.4rem}.hero{padding:2.2rem 0 1.4rem}.features{grid-template-columns:1fr 1fr;gap:.65rem}.feature{padding:1rem}.feature .icon{width:40px;height:40px;border-radius:12px}.feature h3{font-size:.98rem}.feature p{font-size:.84rem}.feature .go{display:none}.stats{padding:.9rem .4rem}.stats b{font-size:1.2rem}.stats>div{font-size:.78rem;padding:0 .3rem}.card{padding:1.2rem 1.05rem}.process{grid-template-columns:1fr 1fr}.specgrid{grid-template-columns:1fr 1fr}}
 </style></head><body><main>
-<nav><div class="brand"><span class="die" aria-hidden="true"></span>Redwanul<span>.</span><small>TOOLKIT&nbsp;v1.7</small></div>
+<nav><div class="brand">Redwanul<span>.</span></div>
 <div class="links"><a href="#tools">Tools</a><a href="#tapeout">TapeOut</a><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></div></nav>
 <header class="hero">
-<div class="specrow"><span>DOC. NO. <b>RW-TK-1.7</b></span><span>FREE · OPEN SOURCE · MIT</span><span>EN + বাংলা + 中文</span><span>REV. FABRICATION SHEET</span></div>
-<div class="herogrid">
-<div>
-<h1>Crypto,<span class="outline">explained</span><span class="grad">simply.</span></h1>
-<p class="subtitle">The <b>Redwanul Crypto Beginner Toolkit</b> teaches the words, flags the scams,
-and explains TapeOut&rsquo;s Proof of Design mining — in English, Bangla, and Chinese.
-No hype, no profit promises. <b>শেখো, যাচাই করো, তারপর সিদ্ধান্ত নাও।</b> 学习 · 核实 · 再决定。</p>
-<div class="cta"><a class="btn primary" href="#tools">Try the tools ↓</a><a class="btn ghost" href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">View on GitHub ↗</a></div>
-<p class="langs">BY <a href="https://x.com/RedwanulWeb3">REDWANUL (@RedwanulWeb3)</a><br>
-DOCS — <a href="../README.md">ENGLISH</a> · <a href="../README.bn.md">বাংলা</a> · <a href="../README.zh.md">中文 README</a> · <a href="tapeout-guide.zh.md">TAPEOUT 中文指南</a> · <a href="glossary.zh.md">中文术语表</a></p>
-</div>
-<div class="diebox" aria-hidden="true">
-<svg viewBox="0 0 320 240" role="img" aria-label="NAND and LATCH chip diagram">
-<g stroke="#191712" stroke-width="2" fill="none">
-<path d="M70 30 V14 M110 30 V14 M150 30 V14 M190 30 V14 M230 30 V14 M70 210 V226 M110 210 V226 M150 210 V226 M190 210 V226 M230 210 V226" stroke="#8a8271"/>
-<rect x="55" y="30" width="210" height="180" fill="#17150f"/>
-<rect x="55" y="30" width="210" height="180" fill="none"/>
-<circle cx="72" cy="47" r="5" fill="#f3efe4" stroke="none"/>
-<path d="M80 80 H120 M80 120 H120 M200 100 H245" stroke="#d97a3a"/>
-<path d="M120 62 V138 a38 38 0 0 0 76 0 V62 Z" fill="none" stroke="#f3efe4"/>
-<circle cx="202" cy="100" r="6" fill="#17150f" stroke="#f3efe4"/>
-<path d="M80 168 H150 M150 168 V150 M150 186 V168 M150 150 h34 v36 h-34" stroke="#d97a3a"/>
-<path d="M184 168 H245" stroke="#d97a3a"/>
-</g>
-<g font-family="IBM Plex Mono,monospace" font-size="11" fill="#f3efe4">
-<text x="66" y="76">A</text><text x="66" y="116">B</text><text x="248" y="104">Y</text>
-<text x="128" y="104" font-size="13" font-weight="600">NAND</text>
-<text x="196" y="162" font-size="10">LATCH Q</text>
-<text x="66" y="200" font-size="9" fill="#b7ad8f">RW-2026 · PoD</text>
-</g></svg>
-<div class="diecap">TWO BUILDING BLOCKS RUN THE WHOLE PROTOCOL:<br>
-<b>NAND</b> — THINKING · <b>LATCH</b> — REMEMBERING<br>
-DESIGN → TAPE OUT → CIRCUIT NFT → MINE $BEM</div>
-</div>
-</div>
-<div class="stats"><div><b data-count="44">44</b>Glossary terms</div><div><b data-count="3">3</b>Languages</div><div><b data-count="27">27</b>Tests passing</div><div><b>MIT</b>Licensed</div></div>
+<div class="eyebrow">Free &middot; Open Source &middot; English + বাংলা + 中文</div>
+<h1>Crypto, explained <span class="grad">simply.</span></h1>
+<p class="subtitle">The Redwanul Crypto Beginner Toolkit teaches the words, flags the scams, and explains TapeOut&rsquo;s Proof of Design mining &mdash; in English, Bangla, and Chinese. No hype, no profit promises.</p>
+<div class="cta"><a class="btn primary" href="#tools">Try the tools</a><a class="btn ghost" href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">View on GitHub</a></div>
+<div class="stats"><div><b data-count="44">44</b>glossary terms</div><div><b data-count="3">3</b>languages</div><div><b data-count="27">27</b>tests passing</div><div><b>MIT</b>licensed</div></div>
+<p class="langs">By <a href="https://x.com/RedwanulWeb3">Redwanul (@RedwanulWeb3)</a> &middot; Docs: <a href="../README.md">English</a> &middot; <a href="../README.bn.md">বাংলা</a> &middot; <a href="../README.zh.md">中文 README</a> &middot; <a href="tapeout-guide.zh.md">TapeOut 中文指南</a> &middot; <a href="glossary.zh.md">中文术语表</a></p>
 </header>
 
-<div class="sechead"><span class="no">01 /</span><h2>The tools</h2><span class="bn">সরঞ্জাম · 工具</span></div>
 <section class="features reveal" aria-label="Features">
-<button class="feature" onclick="showTab('glossary',true)"><span class="icon">G-44</span><span><h3>Glossary</h3><p>44 terms in English, Bangla and Chinese — searchable, with categories.</p></span><span class="go">OPEN →</span></button>
-<button class="feature" onclick="showTab('scam',true)"><span class="icon">SC-1</span><span><h3>Scam checker</h3><p>Paste an offer, see its red flags and risk score instantly.</p></span><span class="go">OPEN →</span></button>
-<button class="feature" onclick="showTab('link',true)"><span class="icon">SC-2</span><span><h3>Scam-link checker</h3><p>Check a link&rsquo;s address for fake-site tricks before you trust it.</p></span><span class="go">OPEN →</span></button>
-<button class="feature" onclick="showTab('converter',true)"><span class="icon">CV-1</span><span><h3>Coin converter</h3><p>Coin ↔ USDT value with fee, calculated offline. No invented prices.</p></span><span class="go">OPEN →</span></button>
-<button class="feature" onclick="showTab('quiz',true)"><span class="icon">QZ-5</span><span><h3>Quiz</h3><p>Test yourself — 5 questions drawn from the glossary.</p></span><span class="go">OPEN →</span></button>
-<button class="feature" onclick="showTab('circuit',true)"><span class="icon">IC-2</span><span><h3>Circuit simulator</h3><p>NAND gates and a LATCH — TapeOut&rsquo;s two building blocks, live.</p></span><span class="go">OPEN →</span></button>
+<button class="feature" onclick="showTab('glossary',true)"><div class="icon">📖</div><h3>Glossary</h3><p>44 terms in English, Bangla and Chinese — tap to explore.</p><span class="go">→</span></button>
+<button class="feature" onclick="showTab('scam',true)"><div class="icon">🛡️</div><h3>Scam checker</h3><p>Paste an offer, see its red flags and risk score.</p><span class="go">→</span></button>
+<button class="feature" onclick="showTab('link',true)"><div class="icon">🔗</div><h3>Scam-link checker</h3><p>Check a link&rsquo;s address before you trust it.</p><span class="go">→</span></button>
+<button class="feature" onclick="showTab('converter',true)"><div class="icon">🧮</div><h3>Coin converter</h3><p>Coin ↔ USDT value with fee, calculated offline.</p><span class="go">→</span></button>
+<button class="feature" onclick="showTab('quiz',true)"><div class="icon">🎮</div><h3>Quiz game</h3><p>Test yourself — 5 questions from the glossary.</p><span class="go">→</span></button>
+<button class="feature" onclick="showTab('circuit',true)"><div class="icon">🔌</div><h3>Circuit simulator</h3><p>Play with NAND gates and a LATCH, TapeOut&rsquo;s building blocks.</p><span class="go">→</span></button>
 </section>
 
 <section class="tabs reveal" id="tools">
 <div class="tabbar" role="tablist" aria-label="Toolkit tools">
 <div class="tab-indicator" id="tabIndicator"></div>
-<button class="tab" role="tab" id="tab-glossary" aria-selected="true" onclick="showTab('glossary')">Glossary</button>
-<button class="tab" role="tab" id="tab-scam" aria-selected="false" onclick="showTab('scam')">Scam checker</button>
-<button class="tab" role="tab" id="tab-link" aria-selected="false" onclick="showTab('link')">Link checker</button>
-<button class="tab" role="tab" id="tab-converter" aria-selected="false" onclick="showTab('converter')">Converter</button>
-<button class="tab" role="tab" id="tab-quiz" aria-selected="false" onclick="showTab('quiz')">Quiz</button>
-<button class="tab" role="tab" id="tab-circuit" aria-selected="false" onclick="showTab('circuit')">Circuit sim</button>
+<button class="tab" role="tab" id="tab-glossary" aria-selected="true" onclick="showTab('glossary')">📖 Glossary</button>
+<button class="tab" role="tab" id="tab-scam" aria-selected="false" onclick="showTab('scam')">🛡️ Scam checker</button>
+<button class="tab" role="tab" id="tab-link" aria-selected="false" onclick="showTab('link')">🔗 Link checker</button>
+<button class="tab" role="tab" id="tab-converter" aria-selected="false" onclick="showTab('converter')">🧮 Converter</button>
+<button class="tab" role="tab" id="tab-quiz" aria-selected="false" onclick="showTab('quiz')">🎮 Quiz</button>
+<button class="tab" role="tab" id="tab-circuit" aria-selected="false" onclick="showTab('circuit')">🔌 Circuit simulator</button>
 </div>
 
 <div class="panel active" id="panel-glossary" role="tabpanel">
@@ -365,7 +242,7 @@ DESIGN → TAPE OUT → CIRCUIT NFT → MINE $BEM</div>
 <div class="panel" id="panel-scam" role="tabpanel">
 <div class="card" id="scam"><h2>Scam checker</h2>
 <textarea id="offer" rows="3" placeholder="Paste an offer here, e.g. Send 10 USDT, get 100 back in 1 hour!"></textarea>
-<p class="hint">Paste korlei result automatic asbe — button chapte hobe na. (Paste and the result appears automatically.)</p>
+<p class="hint">👆 Paste korlei result automatic asbe — button chapte hobe na. (Paste and the result appears automatically.)</p>
 <p><button class="action" onclick="check(true)">Check red flags</button></p>
 <div class="status" id="scamStatus" hidden aria-live="polite"></div>
 <div class="meter"><i id="scamMeter"></i></div>
@@ -379,7 +256,7 @@ DESIGN → TAPE OUT → CIRCUIT NFT → MINE $BEM</div>
 <p>Paste a link and check its <em>address</em> for fake-site tricks — lookalike
 brand domains, hidden destinations, lure words. This page never visits the link.</p>
 <input id="linkInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste link here, e.g. http://binance-login-verify.xyz/claim">
-<p class="hint">Link paste korlei result automatic asbe — button chapte hobe na. (Paste a link and the result appears automatically.)</p>
+<p class="hint">👆 Link paste korlei result automatic asbe — button chapte hobe na. (Paste a link and the result appears automatically.)</p>
 <p><button class="action" onclick="checkLink(true)">Check this link</button>
 <button class="action" onclick="document.getElementById('linkInput').value='http://binance-login-verify.xyz/claim';checkLink(true)">Try a fake one</button>
 <button class="action" onclick="document.getElementById('linkInput').value='https://www.binance.com/en';checkLink(true)">Try a real one</button></p>
@@ -392,7 +269,7 @@ address yourself instead of following links from messages.</small></div>
 </div>
 
 <div class="panel" id="panel-converter" role="tabpanel">
-<div class="card"><h2>Coin converter</h2>
+<div class="card"><h2>Coin converter 🧮</h2>
 <p>Offline calculator — you type the price yourself, nothing is fetched
 and no live price is invented. Result automatic asbe.</p>
 <div class="grid2">
@@ -407,7 +284,7 @@ and no live price is invented. Result automatic asbe.</p>
 </div>
 
 <div class="panel" id="panel-quiz" role="tabpanel">
-<div class="card"><h2>Quiz</h2>
+<div class="card"><h2>Quiz game 🎮</h2>
 <p>5 questions from the glossary. Sothik uttor dile green hobe!</p>
 <div id="quizBox"></div>
 <p><button class="action" onclick="startQuiz()">New quiz / Abar khelo</button></p>
@@ -440,7 +317,7 @@ previous bit — that holding is the memory.</small></div>
 </div>
 </section>
 
-<div class="sechead"><span class="no">02 /</span><h2>TapeOut &amp; $BEM</h2><span class="bn">সার্কিট · 电路</span></div>
+<div class="sechead"><span class="no">02 / TAPEOUT</span><h2>TapeOut &amp; $BEM</h2><span class="bn">সার্কিট · 电路</span></div>
 <div class="card reveal" id="tapeout"><h2>Proof of Design, hands-on</h2>
 <p>On TapeOut you do not buy a mining machine — you <b>design</b> one. Circuits are built
 on-chain from two transistor types, <b>NAND</b> (thinking) and <b>LATCH</b> (remembering).
@@ -458,7 +335,6 @@ Taping out burns the components and mints a <b>Circuit NFT</b> that mines <b>$BE
 <div><b>~4 yrs</b><span>Halving interval</span></div>
 <div><b>BNB</b><span>Chain · sealed contract</span></div>
 </div>
-
 <h3>Gate builder — every gate from NAND alone</h3>
 <p>NAND is <em>functionally complete</em>: NOT, AND, OR and XOR can all be wired from
 NAND gates only. Pick a gate, flip the inputs, and watch the signal and truth table react.</p>
@@ -472,17 +348,16 @@ NAND gates only. Pick a gate, flip the inputs, and watch the signal and truth ta
 </div>
 <p><button class="action" id="gbA" onclick="flipGate('a')">A = 0</button>
 <button class="action" id="gbB" onclick="flipGate('b')">B = 0</button>
-<strong id="gbOut" style="font-family:var(--mono)"></strong></p>
+<strong id="gbOut"></strong></p>
 <p><small id="gbRecipe"></small></p>
 <table id="gbTable" aria-label="Live truth table"></table>
 </div>
 <div>
 <div class="sigbox"><svg id="sigSvg" viewBox="0 0 340 190" role="img" aria-label="Signal diagram"></svg>
 <div class="sigcap" id="sigCap">SIGNAL PATH — LIVE</div></div>
-<small>Orange trace = signal carrying 1. Dim trace = 0. The output lamp lights when Y = 1.</small>
+<small>Green trace = signal carrying 1. Dim trace = 0. The output lamp lights when Y = 1.</small>
 </div>
 </div>
-
 <h3>$BEM emission — halving chart</h3>
 <div class="chartbox"><svg id="emitChart" viewBox="0 0 640 260" role="img" aria-label="BEM emission and halving chart"></svg></div>
 <label>Years from start: <b id="emitYearsLabel">0</b></label>
@@ -497,7 +372,7 @@ Verified protocol parameters, simplified for learning — not a price prediction
 <div><b>Tools</b><br><a href="#tools">Glossary</a><br><a href="#tools">Scam checker</a><br><a href="#tools">Link checker</a><br><a href="#tools">Converter</a><br><a href="#tools">Quiz</a></div>
 <div><b>Docs</b><br><a href="../README.md">English</a><br><a href="../README.bn.md">বাংলা</a><br><a href="../README.zh.md">中文</a><br><a href="tapeout-guide.zh.md">TapeOut 中文指南</a></div>
 <div><b>Project</b><br><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a><br><a href="https://x.com/RedwanulWeb3">@RedwanulWeb3</a><br><a href="#tapeout">TapeOut</a></div>
-</div><div class="colophon"><span>EDUCATION ONLY — NOT FINANCIAL ADVICE</span><span>BUILT BY REDWANUL · BANGLADESH → BLOCKCHAIN</span><span>RW-TK-1.7</span></div></footer>
+</div>Education only &mdash; not financial advice. Built by Redwanul, from Bangladesh to the blockchain. 🇧🇩</footer>
 <script>
 /* Tabs: clicking a tab (or a feature card) slides the indicator and
    fades the matching tool panel in. */
@@ -695,7 +570,7 @@ function showQuizQ(){
     box.innerHTML='<p class="bignum">'+quizRight+' / '+quizQs.length+'</p>';
     document.getElementById('quizScore').textContent=
       quizRight===quizQs.length?'🎉 Perfect! Tumi ekdom ready!':
-      quizRight>=3?'👍 Bhalo! Glossary ta aro ektu poro.':'Glossary tab theke shikhe abar try koro.';
+      quizRight>=3?'👍 Bhalo! Glossary ta aro ektu poro.':'📖 Glossary tab theke shikhe abar try koro.';
     return;}
   const t=quizQs[quizIdx];
   const wrong=shuffle(terms.filter(x=>x[0]!==t[0])).slice(0,3);
@@ -753,8 +628,7 @@ document.getElementById('qout').textContent='Q = '+q;
 document.getElementById('latchmsg').textContent=s?'Stored 1. Now press Hold — Q stays 1.':
 r?'Stored 0. Now press Hold — Q stays 0.':'Holding: Q kept its previous bit. That is memory.';}
 toggleNand('a');toggleNand('a');
-
-/* ===== v1.7 TapeOut feature area ===== */
+/* ===== v1.8 TapeOut (from v1.7) feature area ===== */
 /* Gate builder: NOT/AND/OR/XOR wired from NAND only, live truth table
    and signal-path diagram. Pure NAND composition, computed honestly. */
 const nand=(a,b)=>(a&&b)?0:1;
@@ -790,19 +664,19 @@ function renderGate(){
     rows+='<tr'+(hot?' class="hot"':'')+'>'+c.map(v=>'<td>'+v+'</td>').join('')+'<td>'+G.f(c[0],c[1])+'</td></tr>';}
   document.getElementById('gbTable').innerHTML=rows;
   /* signal diagram */
-  const st=G.stages(gA,gB),on='#ff8a3d',off='#4a4433',ink='#f3efe4';
+  const st=G.stages(gA,gB),on='#00d99a',off='#33415e',ink='#f4f7fd';
   const wire=(x1,y1,x2,y2,v)=>'<path d="M'+x1+' '+y1+' H'+x2+(y2!==y1?' V'+y2:'')+'" stroke="'+(v?on:off)+'" stroke-width="'+(v?3.5:2)+'" fill="none"/>';
   let svg='';
-  svg+=wire(38,55,120,55,gA)+'<text x="14" y="60" fill="'+ink+'" font-family="IBM Plex Mono" font-size="14">A='+gA+'</text>';
-  if(G.inputs===2)svg+=wire(38,135,120,135,gB)+'<text x="14" y="140" fill="'+ink+'" font-family="IBM Plex Mono" font-size="14">B='+gB+'</text>';
+  svg+=wire(38,55,120,55,gA)+'<text x="14" y="60" fill="'+ink+'" font-family="JetBrains Mono" font-size="14">A='+gA+'</text>';
+  if(G.inputs===2)svg+=wire(38,135,120,135,gB)+'<text x="14" y="140" fill="'+ink+'" font-family="JetBrains Mono" font-size="14">B='+gB+'</text>';
   svg+='<rect x="120" y="38" width="118" height="114" fill="none" stroke="'+ink+'" stroke-width="2"/>';
-  svg+='<text x="179" y="88" fill="'+ink+'" font-family="Archivo" font-weight="900" font-size="21" text-anchor="middle">'+gate+'</text>';
-  svg+='<text x="179" y="112" fill="#b7ad8f" font-family="IBM Plex Mono" font-size="10" text-anchor="middle">FROM NAND ONLY</text>';
+  svg+='<text x="179" y="88" fill="'+ink+'" font-family="Sora" font-weight="900" font-size="21" text-anchor="middle">'+gate+'</text>';
+  svg+='<text x="179" y="112" fill="#b7ad8f" font-family="JetBrains Mono" font-size="10" text-anchor="middle">FROM NAND ONLY</text>';
   svg+=wire(238,95,292,95,y);
-  svg+='<circle cx="308" cy="95" r="15" fill="'+(y?'#ffb37a':'#2a2718')+'" stroke="'+(y?on:off)+'" stroke-width="2.5"/>';
-  svg+='<text x="308" y="101" fill="'+(y?'#4a1e00':ink)+'" font-family="IBM Plex Mono" font-weight="600" font-size="14" text-anchor="middle">'+y+'</text>';
-  svg+='<text x="308" y="132" fill="'+ink+'" font-family="IBM Plex Mono" font-size="11" text-anchor="middle">Y</text>';
-  st.forEach((s,i)=>{svg+='<text x="14" y="'+(168+i*0)+'" fill="#8f8668" font-family="IBM Plex Mono" font-size="10">'+
+  svg+='<circle cx="308" cy="95" r="15" fill="'+(y?'#7dffd4':'#0a101f')+'" stroke="'+(y?on:off)+'" stroke-width="2.5"/>';
+  svg+='<text x="308" y="101" fill="'+(y?'#03231a':ink)+'" font-family="JetBrains Mono" font-weight="600" font-size="14" text-anchor="middle">'+y+'</text>';
+  svg+='<text x="308" y="132" fill="'+ink+'" font-family="JetBrains Mono" font-size="11" text-anchor="middle">Y</text>';
+  st.forEach((s,i)=>{svg+='<text x="14" y="'+(168+i*0)+'" fill="#8f8668" font-family="JetBrains Mono" font-size="10">'+
     (i===0?st.map(x=>x[0]+' = '+x[1]).join('   ·   '):'')+'</text>';});
   document.getElementById('sigSvg').innerHTML=svg;
   document.getElementById('sigCap').textContent='SIGNAL PATH — '+gate+' · Y = '+y+(y?' · LAMP ON':' · LAMP OFF');
@@ -825,9 +699,9 @@ function drawEmitChart(years){
   }
   let grid='';
   for(let yr=0;yr<=20;yr+=4){
-    grid+='<line x1="'+x(yr)+'" y1="'+T+'" x2="'+x(yr)+'" y2="'+(T+ih)+'" stroke="#ddd3b4"/>'+
-      '<text x="'+x(yr)+'" y="'+(H-14)+'" font-family="IBM Plex Mono" font-size="10" fill="#8a8271" text-anchor="middle">YR '+yr+'</text>';
-    if(yr>0&&yr<20)grid+='<text x="'+(x(yr)+3)+'" y="'+(T+12)+'" font-family="IBM Plex Mono" font-size="9" fill="#b44a12">HALVING</text>';
+    grid+='<line x1="'+x(yr)+'" y1="'+T+'" x2="'+x(yr)+'" y2="'+(T+ih)+'" stroke="#22304e"/>'+
+      '<text x="'+x(yr)+'" y="'+(H-14)+'" font-family="JetBrains Mono" font-size="10" fill="#7e8daa" text-anchor="middle">YR '+yr+'</text>';
+    if(yr>0&&yr<20)grid+='<text x="'+(x(yr)+3)+'" y="'+(T+12)+'" font-family="JetBrains Mono" font-size="9" fill="#38bdf8">HALVING</text>';
   }
   const dNow=7200/Math.pow(2,Math.floor(years/4));
   let minedNow=0,rate=7200,left=years;
@@ -835,18 +709,19 @@ function drawEmitChart(years){
   minedNow=Math.min(minedNow,21000000);
   document.getElementById('emitChart').innerHTML=
    grid+
-   '<line x1="'+L+'" y1="'+yCum(21000000)+'" x2="'+(W-R)+'" y2="'+yCum(21000000)+'" stroke="#191712" stroke-dasharray="5 4"/>'+
-   '<text x="'+(W-R)+'" y="'+(yCum(21000000)-6)+'" font-family="IBM Plex Mono" font-size="10" fill="#191712" text-anchor="end">21M HARD CAP</text>'+
-   '<path d="'+cum+'" fill="none" stroke="#191712" stroke-width="2.5"/>'+
-   '<path d="'+daily+'" fill="none" stroke="#b44a12" stroke-width="2.5"/>'+
-   '<line x1="'+x(years)+'" y1="'+T+'" x2="'+x(years)+'" y2="'+(T+ih)+'" stroke="#b44a12" stroke-width="1.5"/>'+
-   '<circle cx="'+x(years)+'" cy="'+yDaily(dNow)+'" r="5" fill="#b44a12"/>'+
-   '<circle cx="'+x(years)+'" cy="'+yCum(minedNow)+'" r="5" fill="#191712"/>'+
-   '<text x="'+L+'" y="16" font-family="IBM Plex Mono" font-size="10.5" fill="#b44a12">— DAILY EMISSION (STARTS ~7,200/DAY)</text>'+
-   '<text x="'+(L+300)+'" y="16" font-family="IBM Plex Mono" font-size="10.5" fill="#191712">— CUMULATIVE MINED</text>';
+   '<line x1="'+L+'" y1="'+yCum(21000000)+'" x2="'+(W-R)+'" y2="'+yCum(21000000)+'" stroke="#00d99a" stroke-dasharray="5 4"/>'+
+   '<text x="'+(W-R)+'" y="'+(yCum(21000000)-6)+'" font-family="JetBrains Mono" font-size="10" fill="#00d99a" text-anchor="end">21M HARD CAP</text>'+
+   '<path d="'+cum+'" fill="none" stroke="#00d99a" stroke-width="2.5"/>'+
+   '<path d="'+daily+'" fill="none" stroke="#38bdf8" stroke-width="2.5"/>'+
+   '<line x1="'+x(years)+'" y1="'+T+'" x2="'+x(years)+'" y2="'+(T+ih)+'" stroke="#38bdf8" stroke-width="1.5"/>'+
+   '<circle cx="'+x(years)+'" cy="'+yDaily(dNow)+'" r="5" fill="#38bdf8"/>'+
+   '<circle cx="'+x(years)+'" cy="'+yCum(minedNow)+'" r="5" fill="#00d99a"/>'+
+   '<text x="'+L+'" y="16" font-family="JetBrains Mono" font-size="10.5" fill="#38bdf8">— DAILY EMISSION (STARTS ~7,200/DAY)</text>'+
+   '<text x="'+(L+300)+'" y="16" font-family="JetBrains Mono" font-size="10.5" fill="#00d99a">— CUMULATIVE MINED</text>';
 }
 const _emission=emission;
 emission=function(){_emission();drawEmitChart(parseInt(document.getElementById('emitYears').value)||0);};
 emission();
+
 
 </script></main></body></html>
