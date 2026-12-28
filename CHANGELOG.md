@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.1.1
+
+- Bug fix: tapping Tools could show a black/blank screen on phones.
+  The tools view is ~6000px tall and had a transform/opacity entrance
+  animation (nested on view + panel) plus a backdrop-filter nav;
+  low-end Android GPUs paint that oversized animated layer black.
+  Removed view/panel entrance animations and the nav blur — content
+  now paints instantly. showView/showTab hardened.
+- Clear **Home / হোম / 主页** button at the top of the Tools and
+  TapeOut views, plus a Home link in the nav.
+
 ## 2.1.0
 
 - App-like views: HOME (hero + feature cards, fits one screen),
