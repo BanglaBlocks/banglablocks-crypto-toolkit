@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.3.0
+
+- Home hero now has four premium buttons in a 2x2 grid: TapeOut
+  Campaign, TapeOut, Tools (tools logo) and TapeOut History
+  (history mark). Tools opens the Tools grid view.
+- New TapeOut History view: premium timeline of the TapeOut story
+  from Behemoth (Aug 15, 2026) through $BEM launch, the Accelerate
+  hackathon, ecosystem growth and the TapeGit Holiday Giveaway to
+  upcoming Builder Camp / Hacker House (Jan 2027). Fully localized
+  EN/বাংলা/中文, Home button, nav History, #history deep link.
+
 ## 2.2.3
 
 - Home page no longer shows the six tool cards (Tools view grid
