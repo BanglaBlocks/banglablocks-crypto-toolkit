@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.6.1
+
+- Fixed mobile scrolling on the web demo: removed scroll-reveal hiding
+  (tall sections on phones could stay invisible, leaving blank dark
+  areas), added scroll offset so the sticky nav no longer overlaps
+  anchored sections, and tightened mobile spacing. Content is now
+  visible by default; no tool logic changed.
+
 ## 1.6.0
 
 - Web demo expanded to a full advanced site: sticky blurred nav,
