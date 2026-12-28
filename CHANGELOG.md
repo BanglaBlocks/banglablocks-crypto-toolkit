@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.1
+
+- Web demo UX fix: the scam checker and scam-link checker now run
+  automatically as you paste or type (no button press needed), Enter
+  also triggers a check, the result area shows placeholder guidance
+  before checking, and explicit checks scroll the result into view on
+  mobile. Checking logic and risk scores are unchanged.
+
 ## 1.5.0
 
 - New **scam-link checker** (`redwanul-toolkit link-check <url>`): offline
