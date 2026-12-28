@@ -1,0 +1,64 @@
+# Changelog
+
+## 1.4.1
+
+- Final QA: regenerated all visuals (social preview, architecture, demo
+  PNG/GIF, safety poster PNG/PDF) with correct Bengali + Chinese fonts —
+  trilingual taglines everywhere, Chinese lines on the safety poster, no
+  clipped text or missing glyphs.
+- README feature tables converted to lists so they read well on narrow
+  phone screens (all three languages).
+- Web demo mobile polish; glossary doc title/language links corrected.
+
+## 1.4.0
+
+- Simplified Chinese localization: `README.zh.md`, full Chinese TapeOut
+  guide (`docs/tapeout-guide.zh.md`), and Chinese glossary
+  (`docs/glossary.zh.md`) generated from code data.
+- All 44 glossary terms now carry a Simplified Chinese definition in
+  `redwanul_toolkit/glossary.py`; the CLI prints EN + BN + ZH lines.
+- Language switcher (English | বাংলা | 中文) in all three READMEs and
+  Chinese doc links in the web demo. 23 unit tests + doctests.
+
+## 1.3.0
+
+- Animated demo GIF (`assets/demo.gif`) in both READMEs.
+- Interactive NAND + SR-latch circuit simulator in the web demo
+  (`docs/index.html`), mirroring `redwanul_toolkit.circuit` logic.
+- Full Bangla TapeOut guide (`docs/tapeout-guide.bn.md`) at parity with
+  the English guide; Bangla README links expanded.
+- Printable safety poster as PDF (`assets/safety-poster.pdf`).
+
+## 1.2.0
+
+- Rebranded to **Redwanul Crypto Beginner Toolkit** by Redwanul
+  ([@RedwanulWeb3](https://x.com/RedwanulWeb3)): distribution
+  `redwanul-crypto-toolkit`, import package `redwanul_toolkit`, console
+  command `redwanul-toolkit`. All docs, CLI help, web demo, and visuals
+  updated; the GitHub repository URL is unchanged.
+
+## 1.1.0
+
+- Glossary grown 24 -> 44 terms (EN + Bangla), docs regenerated from code.
+- Scam checker: 9 rules, severity-weighted risk score (0-100) with plain-language level.
+- Converter: reverse mode (USDT -> coin) and percentage-fee deduction.
+- New `quiz` command: reproducible beginner quiz generated from the glossary.
+- New `circuit` command: NAND truth table + LATCH memory basics for TapeOut beginners.
+- Bangla README, FAQ, examples/recipes, GitHub Pages web demo (`docs/index.html`).
+- Presentation: social preview, terminal demo, and architecture images in `assets/`.
+- Issue/PR templates, code of conduct, security policy. 20 unit tests + doctests.
+
+## 1.0.0
+
+- Rebuilt as an installable Python package (`redwanul_toolkit`) with a unified CLI:
+  `convert`, `glossary`, `scam-check`, `tapeout`.
+- Glossary grown to 24 terms in English + Bangla, with search and categories
+  (basics, safety, tapeout).
+- New scam-offer checker: flags guaranteed-profit, urgency, seed-phrase, and
+  send-to-receive red flags with plain-language explanations.
+- New TapeOut / $BEM explainer: 5-step Proof of Design flow, emission
+  schedule, and halving calculator, plus a full beginner guide in `docs/`.
+- Converter now uses `Decimal` arithmetic with strict input validation and
+  clear error messages instead of crashes.
+- 14 unit tests + doctests; GitHub Actions CI on Python 3.10-3.12.
+- Full README with verified sample output, roadmap, and contributing guide.

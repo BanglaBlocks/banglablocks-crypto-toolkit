@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Redwanul Crypto Beginner Toolkit</title>
+<style>
+*{box-sizing:border-box} body{font-family:system-ui,'Noto Sans Bengali','Noto Sans CJK SC',sans-serif;background:#0a0e1c;color:#ebf0fa;margin:0;padding:2rem;line-height:1.6} @media(max-width:600px){body{padding:1rem} h1{font-size:1.5rem} button{margin:.25rem 0}}
+main{max-width:760px;margin:auto} h1{color:#00c88c} .card{background:#11182b;border:1px solid #2a3a5f;border-radius:14px;padding:1.2rem;margin:1rem 0}
+input,textarea{width:100%;padding:.7rem;border-radius:8px;border:1px solid #2a3a5f;background:#0a0e1c;color:#ebf0fa}
+button{background:#00c88c;color:#04241a;border:0;padding:.7rem 1.2rem;border-radius:8px;font-weight:700;cursor:pointer;max-width:100%} table{max-width:100%}
+small{color:#a0afc8}
+</style></head><body><main>
+<h1>Redwanul Crypto Beginner Toolkit</h1>
+<p>By Redwanul (<a href="https://x.com/RedwanulWeb3">@RedwanulWeb3</a>)</p>
+<p>Crypto explained simply - English + Bangla + 中文. Free, open source, education only.</p>
+<p><small>Docs: <a href="../README.md">English</a> · <a href="../README.bn.md">বাংলা</a> · <a href="../README.zh.md">中文 README</a> · <a href="tapeout-guide.zh.md">TapeOut 中文指南</a> · <a href="glossary.zh.md">中文术语表</a></small></p>
+<div class="card"><h2>Scam checker (demo)</h2>
+<textarea id="offer" rows="3" placeholder="Paste an offer, e.g. Send 10 USDT, get 100 back in 1 hour!"></textarea>
+<p><button onclick="check()">Check red flags</button></p><p id="result"></p>
+<small>A clean result never means "safe". Always verify at official sources.</small></div>
+<div class="card"><h2>TapeOut in 5 steps</h2><ol>
+<li>Get NAND + LATCH transistors</li><li>Design a circuit on the canvas</li>
+<li>Simulate and test</li><li>Tape out: Circuit NFT is minted</li>
+<li>The Circuit NFT mines $BEM under Proof of Design</li></ol>
+<p>$BEM: 21M max supply, ~7,200/day at first, halving roughly every 4 years.</p></div>
+<div class="card"><h2>Circuit simulator — NAND + LATCH</h2>
+<p>TapeOut designs are built from NAND gates (thinking) and LATCHes
+(remembering). Try them here — no install needed.</p>
+<h3>NAND gate</h3>
+<p><button id="na" onclick="toggleNand('a')">A = 0</button>
+<button id="nb" onclick="toggleNand('b')">B = 0</button>
+<strong id="nout">NAND(A,B) = 1</strong></p>
+<table id="ntable" border="1" cellspacing="0" cellpadding="6">
+<tr><th>A</th><th>B</th><th>NAND</th></tr>
+<tr><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>1</td><td>0</td><td>1</td></tr>
+<tr><td>1</td><td>1</td><td>0</td></tr></table>
+<small>NAND is 0 only when both inputs are 1. NAND alone can build every
+other logic gate.</small>
+<h3>SR latch (1 bit of memory)</h3>
+<p><button onclick="latch(1,0)">SET = 1 (store 1)</button>
+<button onclick="latch(0,1)">RESET = 1 (store 0)</button>
+<button onclick="latch(0,0)">Hold (keep bit)</button>
+<strong id="qout">Q = 0</strong></p>
+<small id="latchmsg">SET stores 1, RESET stores 0, holding keeps the
+previous bit — that holding is the memory.</small></div>
+<p><small>Full toolkit (44-term EN/BN/ZH glossary, quiz, converter, scam checker, TapeOut explainer):
+<a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></small></p>
+<script>
+const rules=[["guaranteed profit",35,"Guaranteed profit"],["double your",35,"Guaranteed profit"],
+["act now",15,"Urgency"],["in 1 hour",15,"Urgency"],["seed phrase",50,"Seed phrase request"],
+["send usdt",40,"Send-to-receive"],["send 10",40,"Send-to-receive"],
+["claim free",20,"Free claim pressure"],["admin will dm",25,"Fake admin DM"],
+["unlock fee",35,"Unlock fee"]];
+function check(){const t=document.getElementById('offer').value.toLowerCase();
+let score=0,names=[];for(const[p,s,n]of rules){if(t.includes(p)&&!names.includes(n)){names.push(n);score+=s;}}
+score=Math.min(100,score);
+document.getElementById('result').textContent=names.length?
+("WARNING: "+names.join(", ")+" - risk score "+score+"/100. Do not send money or connect your wallet."):
+"No known red flags found. That is not a guarantee of safety.";}
+let nandA=0,nandB=0,q=0;
+function toggleNand(which){if(which==='a')nandA^=1;else nandB^=1;
+document.getElementById('na').textContent='A = '+nandA;
+document.getElementById('nb').textContent='B = '+nandB;
+const out=(nandA&&nandB)?0:1;
+document.getElementById('nout').textContent='NAND(A,B) = '+out;
+const rows=document.getElementById('ntable').rows;
+for(let i=1;i<rows.length;i++)rows[i].style.background=
+(i-1===nandA*2+nandB)?'#14532d':'';}
+function latch(s,r){if(s&&r){document.getElementById('latchmsg').textContent=
+'SET and RESET both 1 is forbidden in a basic latch.';return;}
+if(s)q=1;else if(r)q=0;
+document.getElementById('qout').textContent='Q = '+q;
+document.getElementById('latchmsg').textContent=s?'Stored 1. Now press Hold — Q stays 1.':
+r?'Stored 0. Now press Hold — Q stays 0.':'Holding: Q kept its previous bit. That is memory.';}
+toggleNand('a');toggleNand('a');
+</script></main></body></html>
