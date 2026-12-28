@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- v1.9.0 English + Chinese bilingual (Bangla removed) on v1.8 premium dark design -->
+<!-- v2.0.0 language switcher EN | বাংলা | 中文 (one language at a time, auto-detect) on v1.8 premium dark design -->
 <title>Redwanul Crypto Beginner Toolkit — Crypto, explained simply</title>
-<meta name="description" content="Free open-source crypto beginner toolkit in English and Chinese: 44-term glossary, scam checker, scam-link checker, TapeOut / $BEM explainer and an interactive NAND + LATCH circuit simulator.">
+<meta name="description" content="Free open-source crypto beginner toolkit in English, Bangla and Chinese with a language switcher: 44-term glossary, scam checker, scam-link checker, TapeOut / $BEM explainer and an interactive NAND + LATCH circuit simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700&family=Noto+Sans+Bengali:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070b16;--panel:#10172a;--panel2:#0c1326;--line:#24314f;--text:#f2f5fc;--muted:#a7b4cc;--accent:#00c88c;--accent2:#38bdf8;--warn:#fbbf24;--bad:#f87171}
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px;overflow-x:clip}body{overflow-x:clip}section[id],.card[id]{scroll-margin-top:76px}
-body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans SC','Noto Sans CJK SC',sans-serif;background:radial-gradient(900px 480px at 50% -120px,rgba(0,200,140,.16),transparent 60%),radial-gradient(700px 420px at 85% 0,rgba(56,189,248,.10),transparent 55%),var(--bg);color:var(--text);margin:0;line-height:1.6;-webkit-font-smoothing:antialiased}
+html{scroll-padding-top:76px}body{overflow-x:clip}section[id],.card[id]{scroll-margin-top:76px}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Bengali','Noto Sans SC','Noto Sans CJK SC',sans-serif;background:radial-gradient(900px 480px at 50% -120px,rgba(0,200,140,.16),transparent 60%),radial-gradient(700px 420px at 85% 0,rgba(56,189,248,.10),transparent 55%),var(--bg);color:var(--text);margin:0;line-height:1.6;-webkit-font-smoothing:antialiased}
 main{max-width:920px;margin:auto;padding:0 1.25rem 3rem}
 nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;font-size:.92rem;background:rgba(7,11,22,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(36,49,79,.6)}
 .brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}.brand span{color:var(--accent)}
@@ -193,20 +193,26 @@ footer{padding:2.6rem 0 0;border-top:1px solid rgba(34,48,78,.6);margin-top:2.4r
 input[type=range]{accent-color:var(--accent);padding:0;border:0;background:transparent;box-shadow:none!important}
 @media(max-width:700px){.builder{grid-template-columns:1fr}}
 @media(max-width:600px){main{padding:0 1rem 2.4rem}.hero{padding:2.2rem 0 1.4rem}.features{grid-template-columns:1fr 1fr;gap:.65rem}.feature{padding:1rem}.feature .icon{width:40px;height:40px;border-radius:12px}.feature h3{font-size:.98rem}.feature p{font-size:.84rem}.feature .go{display:none}.stats{padding:.9rem .4rem}.stats b{font-size:1.2rem}.stats>div{font-size:.78rem;padding:0 .3rem}.card{padding:1.2rem 1.05rem}.process{grid-template-columns:1fr 1fr}.specgrid{grid-template-columns:1fr 1fr}}
+
+/* ===== v2.0 language switcher ===== */
+.langswitch{display:flex;gap:.2rem;background:var(--panel2);border:1.5px solid rgba(0,217,154,.55);border-radius:999px;padding:.28rem;box-shadow:0 0 0 4px rgba(0,217,154,.07),0 10px 26px -12px rgba(0,217,154,.55)}
+.langswitch button{border:0;background:transparent;color:var(--muted);font:inherit;font-weight:700;font-size:.92rem;padding:.42rem .95rem;border-radius:999px;cursor:pointer;transition:all .2s;white-space:nowrap}
+.langswitch button:hover{color:var(--text)}
+.langswitch button.on{background:linear-gradient(120deg,#00e6a3,#00c88c);color:#03231a;box-shadow:0 6px 18px -6px rgba(0,217,154,.8)}
+nav{flex-wrap:wrap}
+@media(max-width:640px){nav{gap:.55rem}.langswitch{order:2;margin-left:auto}.langswitch button{padding:.4rem .8rem;font-size:.9rem}nav .links{order:3;width:100%;display:flex;gap:1.1rem}nav .links a{margin-left:0}}
 </style></head><body><main>
 <nav><div class="brand">Redwanul<span>.</span></div>
+<div class="langswitch" role="group" aria-label="Language / ভাষা / 语言"><button type="button" data-lang="en" onclick="applyLang('en',true)">EN</button><button type="button" data-lang="bn" onclick="applyLang('bn',true)">বাংলা</button><button type="button" data-lang="zh" onclick="applyLang('zh',true)">中文</button></div>
 <div class="links"><a href="#tools">Tools</a><a href="#tapeout">TapeOut</a><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></div></nav>
 <header class="hero">
-<div class="eyebrow">Free &middot; Open Source &middot; English + 中文</div>
-<h1>Crypto, explained <span class="grad">simply.</span></h1>
-<p class="subtitle">The Redwanul Crypto Beginner Toolkit teaches the words, flags the scams, and explains TapeOut&rsquo;s Proof of Design mining &mdash; in English and Chinese. No hype, no profit promises.</p>
+<h1 data-i18n-html="heroTitle">Crypto, explained <span class="grad">simply.</span></h1>
 <div class="cta"><a class="btn primary" href="#tools">Try the tools</a><a class="btn ghost" href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">View on GitHub</a></div>
-<div class="stats"><div><b data-count="44">44</b>glossary terms</div><div><b data-count="2">2</b>languages</div><div><b data-count="27">27</b>tests passing</div><div><b>MIT</b>licensed</div></div>
-<p class="langs">By <a href="https://x.com/RedwanulWeb3">Redwanul (@RedwanulWeb3)</a> &middot; Docs: <a href="../README.md">English</a> &middot; <a href="../README.zh.md">中文 README</a> &middot; <a href="tapeout-guide.zh.md">TapeOut 中文指南</a> &middot; <a href="glossary.zh.md">中文术语表</a></p>
+<p class="langs">By <a href="https://x.com/RedwanulWeb3">Redwanul (@RedwanulWeb3)</a> &middot; Docs: <a href="../README.md">English</a> &middot; <a href="../README.bn.md">বাংলা</a> &middot; <a href="../README.zh.md">中文</a></p>
 </header>
 
 <section class="features reveal" aria-label="Features">
-<button class="feature" onclick="showTab('glossary',true)"><div class="icon">📖</div><h3>Glossary</h3><p>44 terms in English and Chinese — tap to explore.</p><span class="go">→</span></button>
+<button class="feature" onclick="showTab('glossary',true)"><div class="icon">📖</div><h3>Glossary</h3><p>44 terms, explained simply — tap to explore.</p><span class="go">→</span></button>
 <button class="feature" onclick="showTab('scam',true)"><div class="icon">🛡️</div><h3>Scam checker</h3><p>Paste an offer, see its red flags and risk score.</p><span class="go">→</span></button>
 <button class="feature" onclick="showTab('link',true)"><div class="icon">🔗</div><h3>Scam-link checker</h3><p>Check a link&rsquo;s address before you trust it.</p><span class="go">→</span></button>
 <button class="feature" onclick="showTab('converter',true)"><div class="icon">🧮</div><h3>Coin converter</h3><p>Coin ↔ USDT value with fee, calculated offline.</p><span class="go">→</span></button>
@@ -226,7 +232,7 @@ input[type=range]{accent-color:var(--accent);padding:0;border:0;background:trans
 </div>
 
 <div class="panel active" id="panel-glossary" role="tabpanel">
-<div class="card"><h2>Glossary — English + 中文</h2>
+<div class="card"><h2>Glossary</h2>
 <input id="termSearch" type="search" placeholder="Search all 44 words, e.g. nand, seed, bem…" oninput="filterTerms()">
 <div class="chips" id="catChips">
 <button class="chip on" data-cat="all" onclick="setCat('all',this)">All 44</button>
@@ -242,28 +248,25 @@ input[type=range]{accent-color:var(--accent);padding:0;border:0;background:trans
 <div class="panel" id="panel-scam" role="tabpanel">
 <div class="card" id="scam"><h2>Scam checker</h2>
 <textarea id="offer" rows="3" placeholder="Paste an offer here, e.g. Send 10 USDT, get 100 back in 1 hour!"></textarea>
-<p class="hint">👆 Paste an offer and the result appears automatically. 粘贴后自动显示结果。</p>
+<p class="hint">👆 Paste an offer and the result appears automatically.</p>
 <p><button class="action" onclick="check(true)">Check red flags</button></p>
 <div class="status" id="scamStatus" hidden aria-live="polite"></div>
 <div class="meter"><i id="scamMeter"></i></div>
-<p class="result" id="result" aria-live="polite">Your result will appear here automatically when you paste an offer above.
-粘贴内容后，这里会自动显示风险评分。</p>
+<p class="result" id="result" aria-live="polite">Your result will appear here automatically when you paste an offer above.</p>
 <small>A clean result never means "safe". Always verify at official sources.</small></div>
 </div>
 
 <div class="panel" id="panel-link" role="tabpanel">
 <div class="card" id="linkcheck"><h2>Scam-link checker</h2>
-<p>Paste a link and check its <em>address</em> for fake-site tricks — lookalike
-brand domains, hidden destinations, lure words. This page never visits the link.</p>
+<p data-i18n-html="linkIntro">Paste a link and check its <em>address</em> for fake-site tricks — lookalike brand domains, hidden destinations, lure words. This page never visits the link.</p>
 <input id="linkInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste link here, e.g. http://binance-login-verify.xyz/claim">
-<p class="hint">👆 Paste a link and the result appears automatically. 粘贴链接后自动显示结果。</p>
+<p class="hint">👆 Paste a link and the result appears automatically.</p>
 <p><button class="action" onclick="checkLink(true)">Check this link</button>
 <button class="action" onclick="document.getElementById('linkInput').value='http://binance-login-verify.xyz/claim';checkLink(true)">Try a fake one</button>
 <button class="action" onclick="document.getElementById('linkInput').value='https://www.binance.com/en';checkLink(true)">Try a real one</button></p>
 <div class="status" id="linkStatus" hidden aria-live="polite"></div>
 <div class="meter"><i id="linkMeter"></i></div>
-<p class="result" id="linkResult" aria-live="polite">Your result will appear here automatically when you paste a link above.
-粘贴链接后，这里会自动显示风险评分。</p>
+<p class="result" id="linkResult" aria-live="polite">Your result will appear here automatically when you paste a link above.</p>
 <small>A clean result never means "safe". Safest habit: type the official
 address yourself instead of following links from messages.</small></div>
 </div>
@@ -285,9 +288,9 @@ and no live price is invented. The result updates automatically.</p>
 
 <div class="panel" id="panel-quiz" role="tabpanel">
 <div class="card"><h2>Quiz game 🎮</h2>
-<p>5 questions from the glossary. Correct answers turn green! 答对变绿！</p>
+<p>5 questions from the glossary. Correct answers turn green!</p>
 <div id="quizBox"></div>
-<p><button class="action" onclick="startQuiz()">New quiz 再来一局</button></p>
+<p><button class="action" onclick="startQuiz()">New quiz</button></p>
 <p class="result" id="quizScore" aria-live="polite"></p></div>
 </div>
 
@@ -317,11 +320,9 @@ previous bit — that holding is the memory.</small></div>
 </div>
 </section>
 
-<div class="sechead"><span class="no">02 / TAPEOUT</span><h2>TapeOut &amp; $BEM</h2><span class="bn">电路 · Circuits</span></div>
+<div class="sechead"><span class="no">02 / TAPEOUT</span><h2>TapeOut &amp; $BEM</h2><span class="bn">Circuits</span></div>
 <div class="card reveal" id="tapeout"><h2>Proof of Design, hands-on</h2>
-<p>On TapeOut you do not buy a mining machine — you <b>design</b> one. Circuits are built
-on-chain from two transistor types, <b>NAND</b> (thinking) and <b>LATCH</b> (remembering).
-Taping out burns the components and mints a <b>Circuit NFT</b> that mines <b>$BEM</b>.</p>
+<p data-i18n-html="tapeIntro">On TapeOut you do not buy a mining machine — you <b>design</b> one. Circuits are built on-chain from two transistor types, <b>NAND</b> (thinking) and <b>LATCH</b> (remembering). Taping out burns the components and mints a <b>Circuit NFT</b> that mines <b>$BEM</b>.</p>
 <div class="process" aria-label="Tape-out process">
 <div><span class="pn">STEP 1</span><h4>Design</h4><p>Arrange NAND + LATCH blocks on the canvas.</p></div>
 <div><span class="pn">STEP 2</span><h4>Build</h4><p>Simulate and test until the logic is right.</p></div>
@@ -336,8 +337,7 @@ Taping out burns the components and mints a <b>Circuit NFT</b> that mines <b>$BE
 <div><b>BNB</b><span>Chain · sealed contract</span></div>
 </div>
 <h3>Gate builder — every gate from NAND alone</h3>
-<p>NAND is <em>functionally complete</em>: NOT, AND, OR and XOR can all be wired from
-NAND gates only. Pick a gate, flip the inputs, and watch the signal and truth table react.</p>
+<p data-i18n-html="gateIntro">NAND is <em>functionally complete</em>: NOT, AND, OR and XOR can all be wired from NAND gates only. Pick a gate, flip the inputs, and watch the signal and truth table react.</p>
 <div class="builder">
 <div>
 <div class="gatepick" id="gatePick">
@@ -366,14 +366,186 @@ NAND gates only. Pick a gate, flip the inputs, and watch the signal and truth ta
 <small>Approximate teaching model: 7,200/day at first, halving roughly every 4 years, 21M hard cap.
 Verified protocol parameters, simplified for learning — not a price prediction, not financial advice.</small></div>
 
-<p><small>Full toolkit (44-term EN/ZH glossary, quiz, converter, scam checker, link checker, TapeOut explainer):
+<p><small>Full toolkit (44-term glossary, quiz, converter, scam checker, link checker, TapeOut explainer):
 <a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></small></p>
 <footer><div class="cols">
 <div><b>Tools</b><br><a href="#tools">Glossary</a><br><a href="#tools">Scam checker</a><br><a href="#tools">Link checker</a><br><a href="#tools">Converter</a><br><a href="#tools">Quiz</a></div>
-<div><b>Docs</b><br><a href="../README.md">English</a><br><a href="../README.zh.md">中文</a><br><a href="tapeout-guide.zh.md">TapeOut 中文指南</a></div>
+<div><b>Docs</b><br><a href="../README.md">English</a><br><a href="../README.bn.md">বাংলা</a><br><a href="../README.zh.md">中文</a></div>
 <div><b>Project</b><br><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a><br><a href="https://x.com/RedwanulWeb3">@RedwanulWeb3</a><br><a href="#tapeout">TapeOut</a></div>
-</div>Education only &mdash; not financial advice. Built by Redwanul. 设计即资产 — design is asset.</footer>
+</div>Education only — not financial advice. Built by Redwanul. Design is asset.</footer>
 <script>
+/* ===== v2.0.0 language switcher: EN | বাংলা | 中文 =====
+   One language at a time. Default: saved choice, else browser language
+   (zh* -> 中文, bn* -> বাংলা, anything else -> English). No geo-IP calls. */
+let LANG=(function(){try{const s=localStorage.getItem('rw-lang');
+  if(s==='en'||s==='bn'||s==='zh')return s;}catch(e){}
+  const n=(navigator.language||'en').toLowerCase();
+  return n.indexOf('zh')===0?'zh':(n.indexOf('bn')===0?'bn':'en');})();
+const I18N={
+"Tools":["টুলস","工具"],"Free · Open Source · 3 languages":["ফ্রি · ওপেন সোর্স · ৩টি ভাষা","免费 · 开源 · 三种语言"],
+"Try the tools":["টুলস ব্যবহার করো","试用工具"],"View on GitHub":["GitHub-এ দেখো","在 GitHub 查看"],
+"glossary terms":["শব্দের অর্থ","个术语"],"languages":["ভাষা","种语言"],"tests passing":["টেস্ট পাস","个测试通过"],"licensed":["লাইসেন্স","许可证"],
+"By":["তৈরি করেছেন","作者"],"· Docs:":["· ডকস:","· 文档："],
+"Glossary":["শব্দকোষ","术语表"],"44 terms, explained simply — tap to explore.":["৪৪টি শব্দ সহজভাবে বোঝানো — দেখতে ট্যাপ করো।","44 个术语，简单讲清 — 点击查看。"],
+"Scam checker":["স্ক্যাম চেকার","诈骗检测器"],"Paste an offer, see its red flags and risk score.":["অফার পেস্ট করো, বিপদের চিহ্ন আর রিস্ক স্কোর দেখো।","粘贴一个优惠，查看危险信号和风险评分。"],
+"Scam-link checker":["স্ক্যাম-লিংক চেকার","诈骗链接检测器"],"Check a link’s address before you trust it.":["বিশ্বাস করার আগে লিংকের ঠিকানা যাচাই করো।","信任链接之前，先检查它的地址。"],
+"Coin converter":["কয়েন কনভার্টার","币种换算器"],"Coin ↔ USDT value with fee, calculated offline.":["ফি সহ Coin ↔ USDT হিসাব, অফলাইনে।","离线计算 Coin ↔ USDT 价值（含手续费）。"],
+"Quiz game":["কুইজ গেম","测验游戏"],"Test yourself — 5 questions from the glossary.":["নিজেকে যাচাই করো — শব্দকোষ থেকে ৫টি প্রশ্ন।","测测自己 — 来自术语表的 5 道题。"],
+"Circuit simulator":["সার্কিট সিমুলেটর","电路模拟器"],"Play with NAND gates and a LATCH, TapeOut’s building blocks.":["NAND গেট আর LATCH নিয়ে খেলো — TapeOut-এর মূল ব্লক।","玩转 NAND 门和 LATCH，TapeOut 的基本积木。"],
+"📖 Glossary":["📖 শব্দকোষ","📖 术语表"],"🛡️ Scam checker":["🛡️ স্ক্যাম চেকার","🛡️ 诈骗检测器"],
+"🔗 Link checker":["🔗 লিংক চেকার","🔗 链接检测器"],"🧮 Converter":["🧮 কনভার্টার","🧮 换算器"],
+"🎮 Quiz":["🎮 কুইজ","🎮 测验"],"🔌 Circuit simulator":["🔌 সার্কিট সিমুলেটর","🔌 电路模拟器"],
+"All 44":["সব ৪৪টি","全部 44"],"Basics":["বেসিক","基础"],"Safety":["নিরাপত্তা","安全"],
+"All 44 terms, searchable here. Also in the toolkit:":["সব ৪৪টি শব্দ এখানে খোঁজা যায়। টুলকিটেও আছে:","全部 44 个术语都可在此搜索。工具包中也有："],
+"👆 Paste an offer and the result appears automatically.":["👆 অফার পেস্ট করলেই ফলাফল নিজে নিজে আসবে।","👆 粘贴优惠后，结果会自动显示。"],
+"Check red flags":["বিপদের চিহ্ন যাচাই করো","检查危险信号"],
+"Your result will appear here automatically when you paste an offer above.":["উপরে অফার পেস্ট করলেই এখানে ফলাফল আসবে।","在上方粘贴优惠后，这里会自动显示结果。"],
+"A clean result never means \"safe\". Always verify at official sources.":["পরিষ্কার ফলাফল মানেই \"নিরাপদ\" নয়। সবসময় অফিসিয়াল সূত্রে যাচাই করো।","结果干净并不等于“安全”。务必通过官方渠道核实。"],
+"👆 Paste a link and the result appears automatically.":["👆 লিংক পেস্ট করলেই ফলাফল নিজে নিজে আসবে।","👆 粘贴链接后，结果会自动显示。"],
+"Check this link":["এই লিংক যাচাই করো","检查这个链接"],"Try a fake one":["ভুয়া লিংক দিয়ে দেখো","试一个假链接"],"Try a real one":["আসল লিংক দিয়ে দেখো","试一个真链接"],
+"Your result will appear here automatically when you paste a link above.":["উপরে লিংক পেস্ট করলেই এখানে ফলাফল আসবে।","在上方粘贴链接后，这里会自动显示结果。"],
+"A clean result never means \"safe\". Safest habit: type the official address yourself instead of following links from messages.":["পরিষ্কার ফলাফল মানেই \"নিরাপদ\" নয়। সবচেয়ে নিরাপদ অভ্যাস: মেসেজের লিংকে না গিয়ে নিজে অফিসিয়াল ঠিকানা টাইপ করো।","结果干净并不等于“安全”。最安全的习惯：自己输入官方地址，而不是点击消息里的链接。"],
+"Coin converter 🧮":["কয়েন কনভার্টার 🧮","币种换算器 🧮"],
+"Offline calculator — you type the price yourself, nothing is fetched and no live price is invented. The result updates automatically.":["অফলাইন ক্যালকুলেটর — দাম তুমি নিজে লিখবে, কিছুই আনা হয় না, লাইভ দাম বানানো হয় না। ফলাফল নিজে নিজে আপডেট হয়।","离线计算器 — 价格由你自己输入，不抓取数据，也不编造实时价格。结果会自动更新。"],
+"Amount (coin)":["পরিমাণ (কয়েন)","数量（币）"],"Price per coin (USDT)":["প্রতি কয়েনের দাম (USDT)","每币价格（USDT）"],
+"Fee % (optional)":["ফি % (ঐচ্ছিক)","手续费 %（可选）"],"Direction":["দিক","方向"],
+"Coin → USDT":["কয়েন → USDT","币 → USDT"],"USDT → Coin":["USDT → কয়েন","USDT → 币"],
+"Example only — always check the real price on a trusted exchange.":["শুধু উদাহরণ — আসল দাম সবসময় বিশ্বস্ত এক্সচেঞ্জে দেখো।","仅为示例 — 务必在可信交易所查看真实价格。"],
+"Quiz game 🎮":["কুইজ গেম 🎮","测验游戏 🎮"],
+"5 questions from the glossary. Correct answers turn green!":["শব্দকোষ থেকে ৫টি প্রশ্ন। সঠিক উত্তর সবুজ হবে!","来自术语表的 5 道题。答对变绿！"],
+"New quiz":["নতুন কুইজ","再来一局"],
+"Circuit simulator — NAND + LATCH":["সার্কিট সিমুলেটর — NAND + LATCH","电路模拟器 — NAND + LATCH"],
+"TapeOut designs are built from NAND gates (thinking) and LATCHes (remembering). Try them here — no install needed.":["TapeOut ডিজাইন তৈরি হয় NAND গেট (চিন্তা) আর LATCH (মনে রাখা) দিয়ে। এখানেই চেষ্টা করো — ইনস্টল লাগবে না।","TapeOut 设计由 NAND 门（思考）和 LATCH（记忆）构成。在这里就能试 — 无需安装。"],
+"NAND gate":["NAND গেট","NAND 门"],
+"NAND is 0 only when both inputs are 1. NAND alone can build every other logic gate.":["দুটি ইনপুটই 1 হলেই NAND হয় 0। শুধু NAND দিয়েই সব লজিক গেট বানানো যায়।","只有两个输入都是 1 时，NAND 才输出 0。仅用 NAND 就能搭出所有其他逻辑门。"],
+"SR latch (1 bit of memory)":["SR ল্যাচ (১ বিট মেমরি)","SR 锁存器（1 比特记忆）"],
+"SET = 1 (store 1)":["SET = 1 (১ রাখো)","SET = 1（存入 1）"],"RESET = 1 (store 0)":["RESET = 1 (০ রাখো)","RESET = 1（存入 0）"],
+"Hold (keep bit)":["Hold (বিট ধরে রাখো)","保持（保留比特）"],
+"SET stores 1, RESET stores 0, holding keeps the previous bit — that holding is the memory.":["SET ১ রাখে, RESET ০ রাখে, Hold আগের বিট ধরে রাখে — এই ধরে রাখাটাই মেমরি।","SET 存入 1，RESET 存入 0，保持则保留之前的比特 — 这种保留就是记忆。"],
+"Circuits":["সার্কিট","电路"],"Proof of Design, hands-on":["হাতে-কলমে Proof of Design","动手体验设计证明"],
+"STEP 1":["ধাপ ১","第 1 步"],"STEP 2":["ধাপ ২","第 2 步"],"STEP 3":["ধাপ ৩","第 3 步"],"STEP 4":["ধাপ ৪","第 4 步"],"STEP 5":["ধাপ ৫","第 5 步"],
+"Design":["ডিজাইন","设计"],"Arrange NAND + LATCH blocks on the canvas.":["ক্যানভাসে NAND + LATCH ব্লক সাজাও।","在画布上排列 NAND + LATCH 模块。"],
+"Build":["তৈরি","构建"],"Simulate and test until the logic is right.":["লজিক ঠিক না হওয়া পর্যন্ত সিমুলেট করে পরীক্ষা করো।","模拟并测试，直到逻辑正确。"],
+"Tape out":["টেপ আউট","流片"],"Finalize — the transistors are burned.":["চূড়ান্ত করো — ট্রানজিস্টরগুলো বার্ন হয়ে যায়।","定版 — 晶体管会被销毁。"],
+"Your circuit earns under Proof of Design.":["তোমার সার্কিট Proof of Design-এ আয় করে।","你的电路通过设计证明获得收益。"],
+"The finished circuit is minted on-chain.":["তৈরি সার্কিট অন-চেইনে মিন্ট হয়।","完成的电路会在链上铸造。"],
+"Mine $BEM":["$BEM মাইন করো","挖 $BEM"],
+"$BEM max supply · hard cap":["$BEM সর্বোচ্চ সরবরাহ · হার্ড ক্যাপ","$BEM 最大供应量 · 硬上限"],
+"$BEM / day · initial emission":["$BEM / দিন · শুরুর ইমিশন","$BEM / 天 · 初始发行"],
+"~4 yrs":["~৪ বছর","约 4 年"],"Halving interval":["হালভিংয়ের ব্যবধান","减半间隔"],
+"Chain · sealed contract":["চেইন · সিল করা কন্ট্রাক্ট","链 · 已封存合约"],
+"Gate builder — every gate from NAND alone":["গেট বিল্ডার — শুধু NAND দিয়েই সব গেট","逻辑门搭建器 — 只用 NAND 搭出所有门"],
+"Green trace = signal carrying 1. Dim trace = 0. The output lamp lights when Y = 1.":["সবুজ লাইন = সিগন্যাল 1। ম্লান লাইন = 0। Y = 1 হলে আউটপুট বাতি জ্বলে।","绿色线路 = 信号为 1。暗淡线路 = 0。Y = 1 时输出灯亮起。"],
+"$BEM emission — halving chart":["$BEM ইমিশন — হালভিং চার্ট","$BEM 发行 — 减半图表"],
+"Years from start:":["শুরু থেকে বছর:","从开始起的年数："],
+"Approximate teaching model: 7,200/day at first, halving roughly every 4 years, 21M hard cap. Verified protocol parameters, simplified for learning — not a price prediction, not financial advice.":["আনুমানিক শিক্ষামূলক মডেল: শুরুতে দিনে ৭,২০০, প্রায় ৪ বছরে হালভিং, ২১ মিলিয়ন হার্ড ক্যাপ। যাচাই করা প্রোটোকল তথ্য, শেখার জন্য সহজ করা — দামের পূর্বাভাস নয়, আর্থিক পরামর্শ নয়।","近似教学模型：初期每天 7,200，约每 4 年减半，2100 万硬上限。参数来自已核实的协议，为学习而简化 — 不是价格预测，也不是财务建议。"],
+"Full toolkit (44-term glossary, quiz, converter, scam checker, link checker, TapeOut explainer):":["পুরো টুলকিট (৪৪ শব্দের শব্দকোষ, কুইজ, কনভার্টার, স্ক্যাম চেকার, লিংক চেকার, TapeOut ব্যাখ্যা):","完整工具包（44 个术语、测验、换算器、诈骗检测、链接检测、TapeOut 讲解）："],
+"Docs":["ডকস","文档"],"Project":["প্রজেক্ট","项目"],"Link checker":["লিংক চেকার","链接检测器"],"Converter":["কনভার্টার","换算器"],"Quiz":["কুইজ","测验"],
+"Education only — not financial advice. Built by Redwanul. Design is asset.":["শুধু শিক্ষার জন্য — আর্থিক পরামর্শ নয়। তৈরি করেছেন Redwanul। ডিজাইনই সম্পদ।","仅供学习 — 不是财务建议。由 Redwanul 制作。设计即资产。"]};
+const I18N_HTML={
+heroTitle:{en:'Crypto, explained <span class="grad">simply.</span>',bn:'ক্রিপ্টো, সহজভাবে <span class="grad">বোঝানো।</span>',zh:'用简单的话<span class="grad">讲清加密。</span>'},
+heroSub:{en:'The Redwanul Crypto Beginner Toolkit teaches the words, flags the scams, and explains TapeOut’s Proof of Design mining — in your language. No hype, no profit promises.',bn:'Redwanul Crypto Beginner Toolkit শব্দ শেখায়, স্ক্যাম ধরিয়ে দেয়, আর TapeOut-এর Proof of Design মাইনিং বোঝায় — তোমার নিজের ভাষায়। কোনো হাইপ নেই, লাভের প্রতিশ্রুতি নেই।',zh:'Redwanul Crypto Beginner Toolkit 教你术语、识别诈骗，并用你的语言讲解 TapeOut 的设计证明挖矿。没有炒作，没有收益承诺。'},
+linkIntro:{en:'Paste a link and check its <em>address</em> for fake-site tricks — lookalike brand domains, hidden destinations, lure words. This page never visits the link.',bn:'লিংক পেস্ট করে তার <em>ঠিকানা</em> যাচাই করো — ভুয়া ব্র্যান্ড ডোমেইন, লুকানো গন্তব্য, লোভের শব্দ। এই পেজ লিংকটিতে কখনো যায় না।',zh:'粘贴链接，检查它的<em>地址</em>是否有假站套路 — 仿冒品牌域名、隐藏目的地、诱饵词。本页绝不会访问该链接。'},
+tapeIntro:{en:'On TapeOut you do not buy a mining machine — you <b>design</b> one. Circuits are built on-chain from two transistor types, <b>NAND</b> (thinking) and <b>LATCH</b> (remembering). Taping out burns the components and mints a <b>Circuit NFT</b> that mines <b>$BEM</b>.',bn:'TapeOut-এ তুমি মাইনিং মেশিন কেনো না — তুমি নিজে <b>ডিজাইন</b> করো। দুই ধরনের ট্রানজিস্টর দিয়ে অন-চেইনে সার্কিট তৈরি হয়: <b>NAND</b> (চিন্তা) আর <b>LATCH</b> (মনে রাখা)। টেপ আউট করলে কম্পোনেন্ট বার্ন হয়ে <b>Circuit NFT</b> তৈরি হয়, সেটাই <b>$BEM</b> মাইন করে।',zh:'在 TapeOut，你不买矿机 — 你亲自<b>设计</b>一台。电路由两种晶体管在链上构成：<b>NAND</b>（思考）和 <b>LATCH</b>（记忆）。流片会销毁组件并铸造一个 <b>Circuit NFT</b>，由它来挖 <b>$BEM</b>。'},
+gateIntro:{en:'NAND is <em>functionally complete</em>: NOT, AND, OR and XOR can all be wired from NAND gates only. Pick a gate, flip the inputs, and watch the signal and truth table react.',bn:'NAND হলো <em>functionally complete</em>: NOT, AND, OR আর XOR — সবই শুধু NAND গেট দিয়ে বানানো যায়। একটি গেট বেছে ইনপুট বদলাও, সিগন্যাল আর truth table দেখো।',zh:'NAND 是<em>功能完备</em>的：NOT、AND、OR、XOR 都能只用 NAND 门搭出来。选一个门，切换输入，观察信号和真值表的变化。'}};
+const I18N_PH={
+"Search all 44 words, e.g. nand, seed, bem…":["সব ৪৪টি শব্দ খোঁজো, যেমন nand, seed, bem…","搜索全部 44 个词，如 nand、seed、bem…"],
+"Paste an offer here, e.g. Send 10 USDT, get 100 back in 1 hour!":["এখানে অফার পেস্ট করো, যেমন Send 10 USDT, get 100 back in 1 hour!","在此粘贴优惠，如 Send 10 USDT, get 100 back in 1 hour!"],
+"Paste link here, e.g. http://binance-login-verify.xyz/claim":["এখানে লিংক পেস্ট করো, যেমন http://binance-login-verify.xyz/claim","在此粘贴链接，如 http://binance-login-verify.xyz/claim"]};
+const STR={
+en:{title:'Redwanul Crypto Beginner Toolkit — Crypto, explained simply',showing:n=>'Showing '+n+' of 44 terms',noTerm:'No matching term — try nand, seed, bem…',
+cats:{basics:'basics',safety:'safety',tapeout:'tapeout'},safe:'Safe',danger:'Danger',
+okT:n=>'✓ Looks OK — this '+n+' shows no warning signs',okS:'Green light! Risk score 0/100. Still no 100% guarantee — typing the official address yourself is safest.',
+warnT:'⚠ Be careful',warnS:s=>'Risk score '+s+'/100 — some warning signs found, see below. Do not connect your wallet.',
+badT:'🚨 DANGER — red light!',badS:(s,n)=>'Risk score '+s+'/100. Do not open this '+n+', do not connect your wallet, never type a password!',
+offer:'offer',link:'link',scamEmpty:'Your result will appear here automatically when you paste an offer above.',
+linkEmpty:'Your result will appear here automatically when you paste a link above.',
+scamWarn:(names,s)=>'WARNING: '+names.join(', ')+' - risk score '+s+'/100. Do not send money or connect your wallet.',
+scamClean:'No known red flags found. That is not a guarantee of safety.',
+notLink:'That does not look like a link. Paste the full address.',
+linkWarn:(n,s)=>'WARNING: '+n+' warning sign(s) — risk score '+s+'/100',
+linkTail:'Do not connect your wallet or type a password here. Verify the address letter by letter.',
+linkClean:'No known warning signs in this address — risk score 0/100.\nThat is not a guarantee of safety. Type official addresses yourself.',
+convBad:'Enter valid numbers — amount 0 or more, price above 0.',coin:'coin',
+afterFee:(f,g,u)=>'After '+f+'% fee (before fee: '+g+' '+u+')',
+question:(i,n)=>'Question '+i+' / '+n,perfect:'🎉 Perfect score!',good:'👍 Good! Review the glossary a little more.',learn:'📖 Learn from the glossary tab and try again.',
+emit:(y,d,h,m)=>'After ~'+y+' year(s): <span class="bignum">~'+d+' $BEM/day</span>\nHalvings so far: '+h+' · Approx. mined by then: ~'+m+' of 21,000,000 $BEM',
+latchForbidden:'SET and RESET both 1 is forbidden in a basic latch.',stored1:'Stored 1. Now press Hold — Q stays 1.',stored0:'Stored 0. Now press Hold — Q stays 0.',holding:'Holding: Q kept its previous bit. That is memory.',
+latchDefault:'SET stores 1, RESET stores 0, holding keeps the previous bit — that holding is the memory.',
+sigCap:(g,y)=>'SIGNAL PATH — '+g+' · Y = '+y+(y?' · LAMP ON':' · LAMP OFF'),fromNand:'FROM NAND ONLY',
+chartDaily:'— DAILY EMISSION (STARTS ~7,200/DAY)',chartCum:'— CUMULATIVE MINED',chartCap:'21M HARD CAP',chartYr:'YR ',chartHalving:'HALVING',
+recipes:{NOT:'NOT(A) = NAND(A, A) — tie both inputs together. 1 NAND gate.',AND:'AND(A,B) = NOT(NAND(A,B)) — a NAND followed by a NAND inverter. 2 NAND gates.',OR:'OR(A,B) = NAND(NOT A, NOT B) — invert each input, then NAND. 3 NAND gates.',XOR:'XOR(A,B) = NAND(NAND(A,NAND(A,B)), NAND(B,NAND(A,B))) — the classic 4-NAND XOR.'}},
+bn:{title:'Redwanul Crypto Beginner Toolkit — ক্রিপ্টো, সহজভাবে বোঝানো',showing:n=>'৪৪টির মধ্যে '+n+'টি দেখানো হচ্ছে',noTerm:'মিল পাওয়া যায়নি — nand, seed, bem লিখে দেখো…',
+cats:{basics:'বেসিক',safety:'নিরাপত্তা',tapeout:'TapeOut'},safe:'নিরাপদ',danger:'বিপদ',
+okT:n=>'✓ ঠিকঠাক মনে হচ্ছে — এই '+n+'-এ বিপদের চিহ্ন নেই',okS:'সবুজ বাতি! রিস্ক স্কোর 0/100। তবু ১০০% নিশ্চয়তা নেই — নিজে অফিসিয়াল ঠিকানা টাইপ করাই সবচেয়ে নিরাপদ।',
+warnT:'⚠ সাবধান',warnS:s=>'রিস্ক স্কোর '+s+'/100 — কিছু বিপদের চিহ্ন আছে, নিচে দেখো। Wallet কানেক্ট করো না।',
+badT:'🚨 বিপদ — লাল বাতি!',badS:(s,n)=>'রিস্ক স্কোর '+s+'/100। এই '+n+' খুলো না, wallet কানেক্ট করো না, কখনো পাসওয়ার্ড দিও না!',
+offer:'অফার',link:'লিংক',scamEmpty:'উপরে অফার পেস্ট করলেই এখানে ফলাফল আসবে।',
+linkEmpty:'উপরে লিংক পেস্ট করলেই এখানে ফলাফল আসবে।',
+scamWarn:(names,s)=>'সতর্কতা: '+names.join(', ')+' - রিস্ক স্কোর '+s+'/100। টাকা পাঠিও না, wallet কানেক্ট করো না।',
+scamClean:'জানা কোনো বিপদের চিহ্ন পাওয়া যায়নি। এটা নিরাপত্তার নিশ্চয়তা নয়।',
+notLink:'এটা লিংক মনে হচ্ছে না। পুরো ঠিকানা পেস্ট করো।',
+linkWarn:(n,s)=>'সতর্কতা: '+n+'টি বিপদের চিহ্ন — রিস্ক স্কোর '+s+'/100',
+linkTail:'এখানে wallet কানেক্ট করো না, পাসওয়ার্ড দিও না। ঠিকানাটা অক্ষরে অক্ষরে যাচাই করো।',
+linkClean:'এই ঠিকানায় জানা বিপদের চিহ্ন নেই — রিস্ক স্কোর 0/100।\nএটা নিরাপত্তার নিশ্চয়তা নয়। অফিসিয়াল ঠিকানা নিজে টাইপ করো।',
+convBad:'সঠিক সংখ্যা দাও — পরিমাণ ০ বা বেশি, দাম ০-এর বেশি।',coin:'কয়েন',
+afterFee:(f,g,u)=>f+'% ফি বাদে (ফি ছাড়া: '+g+' '+u+')',
+question:(i,n)=>'প্রশ্ন '+i+' / '+n,perfect:'🎉 পুরো নম্বর!',good:'👍 ভালো! শব্দকোষটা আরেকটু দেখে নাও।',learn:'📖 শব্দকোষ ট্যাব থেকে শিখে আবার চেষ্টা করো।',
+emit:(y,d,h,m)=>'প্রায় '+y+' বছর পর: <span class="bignum">~'+d+' $BEM/দিন</span>\nএখন পর্যন্ত হালভিং: '+h+' · ততদিনে আনুমানিক মাইন হবে: 21,000,000 $BEM-এর মধ্যে ~'+m,
+latchForbidden:'মৌলিক ল্যাচে SET আর RESET দুটোই 1 হওয়া নিষেধ।',stored1:'১ রাখা হলো। এবার Hold চাপো — Q ১-ই থাকবে।',stored0:'০ রাখা হলো। এবার Hold চাপো — Q ০-ই থাকবে।',holding:'ধরে রাখা হয়েছে: Q আগের বিটই রেখেছে। এটাই মেমরি।',
+latchDefault:'SET ১ রাখে, RESET ০ রাখে, Hold আগের বিট ধরে রাখে — এই ধরে রাখাটাই মেমরি।',
+sigCap:(g,y)=>'সিগন্যাল পথ — '+g+' · Y = '+y+(y?' · বাতি জ্বলছে':' · বাতি বন্ধ'),fromNand:'শুধু NAND দিয়ে',
+chartDaily:'— দৈনিক ইমিশন (শুরু ~৭,২০০/দিন)',chartCum:'— মোট মাইন করা',chartCap:'২১ মিলিয়ন হার্ড ক্যাপ',chartYr:'বছর ',chartHalving:'হালভিং',
+recipes:{NOT:'NOT(A) = NAND(A, A) — দুই ইনপুট একসাথে জুড়ে দাও। ১টি NAND গেট।',AND:'AND(A,B) = NOT(NAND(A,B)) — NAND-এর পর আরেকটি NAND ইনভার্টার। ২টি NAND গেট।',OR:'OR(A,B) = NAND(NOT A, NOT B) — প্রতিটি ইনপুট উল্টে তারপর NAND। ৩টি NAND গেট।',XOR:'XOR(A,B) = NAND(NAND(A,NAND(A,B)), NAND(B,NAND(A,B))) — ক্লাসিক ৪-NAND XOR।'}},
+zh:{title:'Redwanul Crypto Beginner Toolkit — 用简单的话讲清加密',showing:n=>'显示 44 个中的 '+n+' 个',noTerm:'没有匹配的术语 — 试试 nand、seed、bem…',
+cats:{basics:'基础',safety:'安全',tapeout:'TapeOut'},safe:'安全',danger:'危险',
+okT:n=>'✓ 看起来没问题 — 这个'+n+'没有危险信号',okS:'绿灯！风险评分 0/100。仍不能保证绝对安全 — 自己输入官方地址最安全。',
+warnT:'⚠ 小心',warnS:s=>'风险评分 '+s+'/100 — 发现一些危险信号，见下方。请勿连接钱包。',
+badT:'🚨 危险 — 红灯！',badS:(s,n)=>'风险评分 '+s+'/100。不要打开这个'+n+'，不要连接钱包，绝不要输入密码！',
+offer:'优惠',link:'链接',scamEmpty:'在上方粘贴优惠后，这里会自动显示结果。',
+linkEmpty:'在上方粘贴链接后，这里会自动显示结果。',
+scamWarn:(names,s)=>'警告：'+names.join('、')+' - 风险评分 '+s+'/100。不要汇款，不要连接钱包。',
+scamClean:'未发现已知危险信号。这并不保证安全。',
+notLink:'这看起来不像链接。请粘贴完整地址。',
+linkWarn:(n,s)=>'警告：'+n+' 个危险信号 — 风险评分 '+s+'/100',
+linkTail:'不要在此连接钱包或输入密码。逐字核实地址。',
+linkClean:'此地址未发现已知危险信号 — 风险评分 0/100。\n这并不保证安全。请自己输入官方地址。',
+convBad:'请输入有效数字 — 数量为 0 或更多，价格大于 0。',coin:'币',
+afterFee:(f,g,u)=>'扣除 '+f+'% 手续费后（扣费前：'+g+' '+u+'）',
+question:(i,n)=>'第 '+i+' / '+n+' 题',perfect:'🎉 满分！',good:'👍 不错！再复习一下术语表。',learn:'📖 去术语表学一学，再试一次。',
+emit:(y,d,h,m)=>'约 '+y+' 年后：<span class="bignum">~'+d+' $BEM/天</span>\n已减半次数：'+h+' · 届时大约已挖出：21,000,000 $BEM 中的 ~'+m,
+latchForbidden:'基本锁存器禁止 SET 和 RESET 同时为 1。',stored1:'已存入 1。现在按保持 — Q 仍为 1。',stored0:'已存入 0。现在按保持 — Q 仍为 0。',holding:'保持中：Q 保留了之前的比特。这就是记忆。',
+latchDefault:'SET 存入 1，RESET 存入 0，保持则保留之前的比特 — 这种保留就是记忆。',
+sigCap:(g,y)=>'信号路径 — '+g+' · Y = '+y+(y?' · 灯亮':' · 灯灭'),fromNand:'只用 NAND',
+chartDaily:'— 每日发行（初始约 7,200/天）',chartCum:'— 累计已挖出',chartCap:'2100 万硬上限',chartYr:'第',chartHalving:'减半',
+recipes:{NOT:'NOT(A) = NAND(A, A) — 把两个输入接在一起。1 个 NAND 门。',AND:'AND(A,B) = NOT(NAND(A,B)) — NAND 后再接一个 NAND 反相器。2 个 NAND 门。',OR:'OR(A,B) = NAND(NOT A, NOT B) — 先把每个输入取反，再 NAND。3 个 NAND 门。',XOR:'XOR(A,B) = NAND(NAND(A,NAND(A,B)), NAND(B,NAND(A,B))) — 经典的 4-NAND XOR。'}}};
+function S(){return STR[LANG];}
+/* Link-check flag explanations, localized by pattern */
+const FLAG_I18N=[
+[/^Not HTTPS/,['HTTPS নয় — আসল এক্সচেঞ্জ ও wallet https ব্যবহার করে','不是 HTTPS — 真正的交易所和钱包都使用 https']],
+[/^Unusual link type \((.+)\)/,['অস্বাভাবিক লিংকের ধরন ($1)','异常的链接类型（$1）']],
+[/^Raw IP address/,['ডোমেইনের বদলে সরাসরি IP ঠিকানা','使用原始 IP 地址而非域名']],
+[/^Punycode/,['Punycode (xn--) — পরিচিত নামের আড়ালে লুকানো অক্ষর','Punycode（xn--）— 用隐藏字符伪装成熟悉的名字']],
+[/^Lookalike non-English/,['ডোমেইনে দেখতে-একই রকম অ-ইংরেজি অক্ষর','域名中含有形似的非英文字符']],
+[/^Hidden real destination/,['আসল গন্তব্য লুকানো (@ কৌশল)','隐藏真实目的地（@  trick）']],
+[/^Shortened link/,['সংক্ষিপ্ত লিংক — গন্তব্য লুকানো','短链接 — 目的地被隐藏']],
+[/^Suspicious domain ending \(\.(.+)\)/,['সন্দেহজনক ডোমেইন শেষাংশ (.$1)','可疑的域名后缀（.$1）']],
+[/^Too many subdomains/,['অনেক বেশি সাবডোমেইন — আসল সাইট শুধু শেষ অংশ','子域名太多 — 真正的网站只是最后部分']],
+[/^Lookalike brand domain — imitates "(.+)" but is not (.+)/,['নকল ব্র্যান্ড ডোমেইন — "$1" সেজেছে কিন্তু $2 নয়','仿冒品牌域名 — 冒充“$1”，但不是 $2']],
+[/^Brand name hidden/,['অসম্পর্কিত সাইটে ব্র্যান্ডের নাম লুকানো','品牌名藏在无关网站中']],
+[/^Free-hosting page/,['ফ্রি-হোস্টিং পেজ — যে কেউ মিনিটে বানাতে পারে','免费托管页面 — 任何人几分钟就能发布']],
+[/^Lure words in the address: (.+)/,['ঠিকানায় লোভের শব্দ: $1','地址中的诱饵词：$1']],
+[/^Messy domain name/,['এলোমেলো ডোমেইন নাম — অনেক সংখ্যা বা হাইফেন','杂乱的域名 — 数字或连字符很多']],
+[/^Very long/,['খুব লম্বা / এলোমেলো দেখতে ঠিকানা','非常长 / 看起来随机的地址']],
+[/^Unusual port number \((.+)\)/,['অস্বাভাবিক পোর্ট নম্বর ($1)','异常的端口号（$1）']]];
+function flagText(en){if(LANG==='en')return en;
+  for(const[re,tr]of FLAG_I18N){if(re.test(en))return en.replace(re,tr[LANG==='bn'?0:1]);}
+  return en;}
+const SCAM_NAMES={'Guaranteed profit':['নিশ্চিত লাভের প্রতিশ্রুতি','保证盈利'],'Urgency':['তাড়াহুড়োর চাপ','紧迫施压'],
+'Seed phrase request':['Seed phrase চাওয়া','索要助记词'],'Send-to-receive':['পাঠালে ফেরত পাওয়ার ফাঁদ','先汇款后返利'],
+'Free claim pressure':['ফ্রি দাবির চাপ','免费领取施压'],'Fake admin DM':['ভুয়া অ্যাডমিন DM','假管理员私信'],'Unlock fee':['আনলক ফি','解锁费']};
+function scamName(n){return LANG==='en'?n:(SCAM_NAMES[n]?SCAM_NAMES[n][LANG==='bn'?0:1]:n);}
+
 /* Tabs: clicking a tab (or a feature card) slides the indicator and
    fades the matching tool panel in. */
 function showTab(name,scroll){
@@ -395,17 +567,18 @@ moveIndicator();
 document.querySelectorAll('.reveal').forEach(el=>el.classList.add('shown'));
 
 /* Glossary (sample of the full 44 terms) */
-const terms=[["Blockchain", "A public record book shared and verified by many computers.", "区块链：由许多计算机共同保存和验证的公开账本。", "basics"], ["Wallet", "An app or device that holds the keys controlling your crypto.", "钱包：保存控制你加密资产的密钥的应用或设备。", "basics"], ["Seed phrase", "12-24 secret words that control a wallet. Whoever has them owns the wallet.", "助记词：12–24 个秘密单词，掌握它的人就掌握钱包，绝不能告诉任何人。", "safety"], ["Private key", "A secret code that proves ownership and signs transactions. Never share it.", "私钥：证明所有权并签署交易的秘密代码，绝不能分享。", "safety"], ["Exchange", "A platform where people buy and sell crypto.", "交易所：人们买卖加密资产的平台。", "basics"], ["USDT", "A stablecoin designed to stay close to 1 US dollar.", "一种旨在与 1 美元保持接近的稳定币。", "basics"], ["Stablecoin", "A token designed to track a stable asset, usually the US dollar.", "稳定币：旨在锚定稳定资产（通常是美元）的代币。", "basics"], ["Gas fee", "The network fee paid to process a transaction on a blockchain.", "燃气费：在区块链上处理交易时支付给网络的费用。", "basics"], ["Smart contract", "A program stored on a blockchain that runs automatically when conditions are met.", "智能合约：存储在区块链上的程序，条件满足时自动运行。", "basics"], ["Self-custody", "Holding your own keys instead of leaving coins on an exchange.", "自我托管：自己保管密钥，而不是把币留在交易所。", "safety"], ["NFT", "A unique on-chain token; each one is different and cannot be swapped 1-for-1.", "一种独一无二的链上代币，每一个都不同，不能一对一互换。", "basics"], ["Airdrop", "Free tokens distributed by a project. Many claimed airdrops are scams.", "空投：项目免费发放代币；许多所谓空投其实是诈骗。", "safety"], ["DYOR", "Do Your Own Research: verify claims yourself before trusting them.", "自己做研究：在相信任何说法之前，先亲自核实。", "safety"], ["Scam", "A trick designed to steal money or wallet access.", "诈骗：用来骗取钱财或钱包权限的骗局。", "safety"], ["Halving", "A scheduled cut of new-token emission, usually by half.", "减半：按计划削减新代币的发行量，通常减为一半。", "basics"], ["Max supply", "The maximum number of tokens that will ever exist.", "最大供应量：一种代币最多能存在的总量。", "basics"], ["TapeOut", "A protocol where you design circuits on-chain; the finished circuit becomes a miner.", "一个在链上设计电路的协议；设计完成的电路本身会成为矿机。", "tapeout"], ["NAND", "A basic logic gate and one of TapeOut's two on-chain transistor building blocks.", "一种基本逻辑门，也是 TapeOut 两种链上晶体管积木之一。", "tapeout"], ["LATCH", "A memory element that holds a bit; TapeOut's second on-chain transistor building block.", "锁存器：能保存一个比特的存储元件，也是 TapeOut 的第二种链上晶体管积木。", "tapeout"], ["Tape out (verb)", "To finalize a circuit design. On TapeOut, the transistors are burned and a Circuit NFT is minted.", "流片（定版）：完成电路设计。在 TapeOut 上，晶体管会被销毁，并铸造一个 Circuit NFT。", "tapeout"], ["Circuit NFT", "The on-chain NFT minted when you tape out; it acts as your miner.", "电路 NFT：流片时铸造的链上 NFT，它就是你的矿机。", "tapeout"], ["Proof of Design (PoD)", "TapeOut mining where better circuit design, not more machines, earns more $BEM.", "设计证明（PoD）：TapeOut 的挖矿方式——电路设计越好，而不是机器越多，获得的 $BEM 越多。", "tapeout"], ["$BEM", "TapeOut's reward token: 21M max supply, about 7,200 emitted per day at first, halving roughly every 4 years.", "TapeOut 的奖励代币：最大供应量 2100 万，初期每天约发行 7,200 枚，约每 4 年减半一次。", "tapeout"], ["Address", "A public string that identifies a wallet or contract on-chain.", "地址：标识链上钱包或合约的公开字符串。", "basics"], ["Transaction", "A signed action recorded on a blockchain, such as sending coins.", "交易：记录在区块链上的已签名操作，例如转账。", "basics"], ["Block", "A batch of transactions added to the chain together.", "区块：一批一起被加入链上的交易。", "basics"], ["Coin vs Token", "A coin runs on its own blockchain; a token runs on another chain.", "原生币与代币：原生币运行在自己的区块链上；代币运行在另一条链上。", "basics"], ["DApp", "An app whose core logic runs in smart contracts instead of one server.", "去中心化应用：核心逻辑运行在智能合约中，而不是单一服务器上的应用。", "basics"], ["Liquidity", "How easily an asset can be bought or sold without moving its price much.", "流动性：一种资产能多容易地买卖而不大幅影响其价格。", "basics"], ["Volatility", "How sharply a price moves up and down. Crypto is usually very volatile.", "波动性：价格上下波动的剧烈程度；加密资产通常波动很大。", "basics"], ["Market cap", "Price multiplied by circulating supply; a rough size measure.", "市值：价格乘以流通供应量，是衡量规模的粗略指标。", "basics"], ["Circulating supply", "Tokens currently available in the market, not locked or unissued.", "流通供应量：目前在市场上可流通的代币，不包括锁定或尚未发行的部分。", "basics"], ["Mining", "Earning new tokens by doing verifiable work for a network.", "挖矿：通过为网络完成可验证的工作来获得新代币。", "basics"], ["Proof of Work (PoW)", "Mining where more computing power (hashrate) earns more.", "工作量证明（PoW）：算力（哈希率）越多，收益越多的挖矿方式。", "basics"], ["Staking", "Locking tokens to help secure a network in exchange for rewards.", "质押：锁定代币以帮助维护网络安全，并换取奖励。", "basics"], ["Bridge", "A tool that moves assets between blockchains. Bridges are a common hack target.", "跨链桥：在不同区块链之间转移资产的工具，也是常见的黑客攻击目标。", "safety"], ["Phishing", "Fake sites or messages that imitate real ones to steal keys or funds.", "钓鱼：仿冒真实网站或消息，窃取密钥或资金的骗局。", "safety"], ["Rug pull", "When a project team takes the money and abandons the project.", "跑路：项目方拿走资金并放弃项目。", "safety"], ["Contract address", "The exact on-chain address of a token contract. Always verify it officially.", "合约地址：代币合约在链上的确切地址，务必通过官方渠道核实。", "safety"], ["Transistor", "A tiny switch; billions of them make a chip. TapeOut puts them on-chain.", "晶体管：微小的开关，数十亿个晶体管组成一颗芯片；TapeOut 把它们搬到了链上。", "tapeout"], ["Logic gate", "A circuit that takes bits in and produces a bit out, like NAND.", "逻辑门：输入比特、输出比特的电路，例如 NAND。", "tapeout"], ["Truth table", "A table showing a gate's output for every possible input.", "真值表：列出逻辑门在所有可能输入下输出的表格。", "tapeout"], ["Canvas", "TapeOut's design surface where you arrange NAND and LATCH blocks.", "画布：TapeOut 的设计界面，你在这里排列 NAND 和 LATCH 模块。", "tapeout"], ["BNB Chain", "The blockchain network TapeOut runs on.", "TapeOut 运行所在的区块链网络。", "tapeout"]];
+const terms=[["Blockchain", "A public record book shared and verified by many computers.", "অনেক কম্পিউটারে ছড়িয়ে থাকা একটি পাবলিক খাতা, যেখানে সব লেনদেন লেখা থাকে।", "区块链：由许多计算机共同保存和验证的公开账本。", "basics"], ["Wallet", "An app or device that holds the keys controlling your crypto.", "যে অ্যাপ বা ডিভাইসে তোমার crypto-র চাবি থাকে।", "钱包：保存控制你加密资产的密钥的应用或设备。", "basics"], ["Seed phrase", "12-24 secret words that control a wallet. Whoever has them owns the wallet.", "১২-২৪টি গোপন শব্দ। এগুলো যার কাছে, wallet তার। কাউকে কখনো দিও না।", "助记词：12–24 个秘密单词，掌握它的人就掌握钱包，绝不能告诉任何人。", "safety"], ["Private key", "A secret code that proves ownership and signs transactions. Never share it.", "মালিকানা প্রমাণের গোপন কোড। কাউকে কখনো শেয়ার করো না।", "私钥：证明所有权并签署交易的秘密代码，绝不能分享。", "safety"], ["Exchange", "A platform where people buy and sell crypto.", "যেখানে crypto কেনাবেচা হয়।", "交易所：人们买卖加密资产的平台。", "basics"], ["USDT", "A stablecoin designed to stay close to 1 US dollar.", "ডলারের দামের সাথে বাঁধা stablecoin, প্রায় ১ ডলার।", "一种旨在与 1 美元保持接近的稳定币。", "basics"], ["Stablecoin", "A token designed to track a stable asset, usually the US dollar.", "স্থির সম্পদের (সাধারণত ডলারের) দামের সাথে বাঁধা token।", "稳定币：旨在锚定稳定资产（通常是美元）的代币。", "basics"], ["Gas fee", "The network fee paid to process a transaction on a blockchain.", "Blockchain-এ লেনদেন করার জন্য network-কে দেওয়া ফি।", "燃气费：在区块链上处理交易时支付给网络的费用。", "basics"], ["Smart contract", "A program stored on a blockchain that runs automatically when conditions are met.", "Blockchain-এ রাখা প্রোগ্রাম, শর্ত পূরণ হলে নিজে নিজে চলে।", "智能合约：存储在区块链上的程序，条件满足时自动运行。", "basics"], ["Self-custody", "Holding your own keys instead of leaving coins on an exchange.", "Exchange-এ না রেখে নিজের চাবি নিজের কাছে রাখা।", "自我托管：自己保管密钥，而不是把币留在交易所。", "safety"], ["NFT", "A unique on-chain token; each one is different and cannot be swapped 1-for-1.", "অনন্য on-chain token; প্রতিটা আলাদা, একটার বদলে আরেকটা হয় না।", "一种独一无二的链上代币，每一个都不同，不能一对一互换。", "basics"], ["Airdrop", "Free tokens distributed by a project. Many claimed airdrops are scams.", "Project থেকে free token বিতরণ। তবে অনেক airdrop-এর নামে প্রতারণা হয়।", "空投：项目免费发放代币；许多所谓空投其实是诈骗。", "safety"], ["DYOR", "Do Your Own Research: verify claims yourself before trusting them.", "নিজে যাচাই করে তারপর সিদ্ধান্ত নাও।", "自己做研究：在相信任何说法之前，先亲自核实。", "safety"], ["Scam", "A trick designed to steal money or wallet access.", "লোভ দেখিয়ে টাকা বা wallet নেওয়ার ফাঁদ।", "诈骗：用来骗取钱财或钱包权限的骗局。", "safety"], ["Halving", "A scheduled cut of new-token emission, usually by half.", "নির্ধারিত সময়ে নতুন token তৈরির পরিমাণ অর্ধেক করে দেওয়া।", "减半：按计划削减新代币的发行量，通常减为一半。", "basics"], ["Max supply", "The maximum number of tokens that will ever exist.", "সর্বোচ্চ যতগুলো token কখনো তৈরি হবে।", "最大供应量：一种代币最多能存在的总量。", "basics"], ["TapeOut", "A protocol where you design circuits on-chain; the finished circuit becomes a miner.", "On-chain circuit design করার protocol; তৈরি circuit-টাই miner হয়ে যায়।", "一个在链上设计电路的协议；设计完成的电路本身会成为矿机。", "tapeout"], ["NAND", "A basic logic gate and one of TapeOut's two on-chain transistor building blocks.", "মৌলিক logic gate; TapeOut-এর দুই ধরনের on-chain transistor-এর একটি।", "一种基本逻辑门，也是 TapeOut 两种链上晶体管积木之一。", "tapeout"], ["LATCH", "A memory element that holds a bit; TapeOut's second on-chain transistor building block.", "এক bit ধরে রাখে এমন memory element; TapeOut-এর দ্বিতীয় transistor।", "锁存器：能保存一个比特的存储元件，也是 TapeOut 的第二种链上晶体管积木。", "tapeout"], ["Tape out (verb)", "To finalize a circuit design. On TapeOut, the transistors are burned and a Circuit NFT is minted.", "Circuit design চূড়ান্ত করা। TapeOut-এ transistor burn হয়ে Circuit NFT তৈরি হয়।", "流片（定版）：完成电路设计。在 TapeOut 上，晶体管会被销毁，并铸造一个 Circuit NFT。", "tapeout"], ["Circuit NFT", "The on-chain NFT minted when you tape out; it acts as your miner.", "Tape out করলে যে NFT তৈরি হয়; সেটাই তোমার miner হিসেবে কাজ করে।", "电路 NFT：流片时铸造的链上 NFT，它就是你的矿机。", "tapeout"], ["Proof of Design (PoD)", "TapeOut mining where better circuit design, not more machines, earns more $BEM.", "TapeOut-এর mining পদ্ধতি: বেশি মেশিন নয়, ভালো design-ই বেশি $BEM আনে।", "设计证明（PoD）：TapeOut 的挖矿方式——电路设计越好，而不是机器越多，获得的 $BEM 越多。", "tapeout"], ["$BEM", "TapeOut's reward token: 21M max supply, about 7,200 emitted per day at first, halving roughly every 4 years.", "TapeOut-এর reward token: সর্বোচ্চ ২১ মিলিয়ন, শুরুতে দিনে প্রায় ৭,২০০, প্রায় ৪ বছরে halving।", "TapeOut 的奖励代币：最大供应量 2100 万，初期每天约发行 7,200 枚，约每 4 年减半一次。", "tapeout"], ["Address", "A public string that identifies a wallet or contract on-chain.", "Wallet বা contract চেনার public ঠিকানা।", "地址：标识链上钱包或合约的公开字符串。", "basics"], ["Transaction", "A signed action recorded on a blockchain, such as sending coins.", "Blockchain-এ লেখা একটি signed কাজ, যেমন coin পাঠানো।", "交易：记录在区块链上的已签名操作，例如转账。", "basics"], ["Block", "A batch of transactions added to the chain together.", "একসাথে chain-এ যোগ হওয়া অনেক transaction-এর গুচ্ছ।", "区块：一批一起被加入链上的交易。", "basics"], ["Coin vs Token", "A coin runs on its own blockchain; a token runs on another chain.", "Coin-এর নিজের blockchain থাকে; token অন্য chain-এ চলে।", "原生币与代币：原生币运行在自己的区块链上；代币运行在另一条链上。", "basics"], ["DApp", "An app whose core logic runs in smart contracts instead of one server.", "যে app-এর মূল logic smart contract-এ চলে।", "去中心化应用：核心逻辑运行在智能合约中，而不是单一服务器上的应用。", "basics"], ["Liquidity", "How easily an asset can be bought or sold without moving its price much.", "দাম বেশি না নাড়িয়ে কত সহজে কেনাবেচা করা যায়।", "流动性：一种资产能多容易地买卖而不大幅影响其价格。", "basics"], ["Volatility", "How sharply a price moves up and down. Crypto is usually very volatile.", "দাম কতটা ওঠানামা করে। Crypto-তে এটা সাধারণত অনেক বেশি।", "波动性：价格上下波动的剧烈程度；加密资产通常波动很大。", "basics"], ["Market cap", "Price multiplied by circulating supply; a rough size measure.", "দাম গুণ circulating supply; আকার বোঝার মোটামুটি হিসাব।", "市值：价格乘以流通供应量，是衡量规模的粗略指标。", "basics"], ["Circulating supply", "Tokens currently available in the market, not locked or unissued.", "বাজারে এখন যত token আছে, lock করা বা তৈরি না হওয়া বাদে।", "流通供应量：目前在市场上可流通的代币，不包括锁定或尚未发行的部分。", "basics"], ["Mining", "Earning new tokens by doing verifiable work for a network.", "Network-এর জন্য যাচাইযোগ্য কাজ করে নতুন token আয় করা।", "挖矿：通过为网络完成可验证的工作来获得新代币。", "basics"], ["Proof of Work (PoW)", "Mining where more computing power (hashrate) earns more.", "যে mining-এ বেশি computing power মানেই বেশি আয়।", "工作量证明（PoW）：算力（哈希率）越多，收益越多的挖矿方式。", "basics"], ["Staking", "Locking tokens to help secure a network in exchange for rewards.", "Reward-এর জন্য token lock করে network সুরক্ষায় সাহায্য করা।", "质押：锁定代币以帮助维护网络安全，并换取奖励。", "basics"], ["Bridge", "A tool that moves assets between blockchains. Bridges are a common hack target.", "এক chain থেকে অন্য chain-এ সম্পদ নেওয়ার মাধ্যম। Hack-এর ঝুঁকি বেশি।", "跨链桥：在不同区块链之间转移资产的工具，也是常见的黑客攻击目标。", "safety"], ["Phishing", "Fake sites or messages that imitate real ones to steal keys or funds.", "আসল সেজে চাবি বা টাকা চুরি করার ভুয়া site/message।", "钓鱼：仿冒真实网站或消息，窃取密钥或资金的骗局。", "safety"], ["Rug pull", "When a project team takes the money and abandons the project.", "Project-এর লোকজন টাকা নিয়ে পালিয়ে যাওয়া।", "跑路：项目方拿走资金并放弃项目。", "safety"], ["Contract address", "The exact on-chain address of a token contract. Always verify it officially.", "Token contract-এর সঠিক on-chain ঠিকানা। সবসময় official source থেকে যাচাই করো।", "合约地址：代币合约在链上的确切地址，务必通过官方渠道核实。", "safety"], ["Transistor", "A tiny switch; billions of them make a chip. TapeOut puts them on-chain.", "ছোট্ট switch; কোটি কোটি মিলে chip হয়। TapeOut এগুলোকে on-chain এনেছে।", "晶体管：微小的开关，数十亿个晶体管组成一颗芯片；TapeOut 把它们搬到了链上。", "tapeout"], ["Logic gate", "A circuit that takes bits in and produces a bit out, like NAND.", "Bit নিয়ে bit বের করে এমন circuit, যেমন NAND।", "逻辑门：输入比特、输出比特的电路，例如 NAND。", "tapeout"], ["Truth table", "A table showing a gate's output for every possible input.", "সব সম্ভাব্য input-এর জন্য output দেখানো table।", "真值表：列出逻辑门在所有可能输入下输出的表格。", "tapeout"], ["Canvas", "TapeOut's design surface where you arrange NAND and LATCH blocks.", "TapeOut-এ যেখানে NAND আর LATCH সাজিয়ে design করা হয়।", "画布：TapeOut 的设计界面，你在这里排列 NAND 和 LATCH 模块。", "tapeout"], ["BNB Chain", "The blockchain network TapeOut runs on.", "যে blockchain network-এ TapeOut চলে।", "TapeOut 运行所在的区块链网络。", "tapeout"]];
 let curCat='all';
 function renderTerms(list){
-  document.getElementById('termCount').textContent='Showing '+list.length+' of 44 terms';
+  const di=LANG==='bn'?2:(LANG==='zh'?3:1);
+  document.getElementById('termCount').textContent=S().showing(list.length);
   document.getElementById('termList').innerHTML=list.length?list.map(t=>
-  '<div class="term"><b>'+t[0]+'</b> <small>['+t[3]+']</small><p>EN: '+t[1]+'</p><p>中文: '+t[2]+'</p></div>').join('')
-  :'<p><small>No matching term — try nand, seed, bem…</small></p>';
+  '<div class="term"><b>'+t[0]+'</b> <small>['+S().cats[t[4]]+']</small><p>'+t[di]+'</p></div>').join('')
+  :'<p><small>'+S().noTerm+'</small></p>';
 }
 function filterTerms(){
   const q=document.getElementById('termSearch').value.toLowerCase();
-  renderTerms(terms.filter(t=>(curCat==='all'||t[3]===curCat)&&t.join(' ').toLowerCase().includes(q)));
+  renderTerms(terms.filter(t=>(curCat==='all'||t[4]===curCat)&&t.join(' ').toLowerCase().includes(q)));
 }
 function setCat(cat,btn){curCat=cat;
   document.querySelectorAll('#catChips .chip').forEach(c=>c.classList.toggle('on',c===btn));
@@ -420,19 +593,16 @@ function setStatus(id,score,noun,meterId){
   if(score===null){el.hidden=true;el.innerHTML='';if(meter)meter.style.width='0%';return;}
   let cls,title,sub,fill,barColor,pctLabel;
   if(score===0){cls='good';fill=100;barColor='var(--accent)';pctLabel='100%';
-    title='✓ Looks OK — this '+noun+' shows no warning signs ✓ 看起来没问题';
-    sub='Green light! Risk score 0/100. Still no 100% guarantee — typing the official address yourself is safest. 仍不能保证绝对安全。';}
+    title=S().okT(noun);sub=S().okS;}
   else if(score<50){cls='warn';fill=score;barColor='var(--warn)';pctLabel=score+'%';
-    title='⚠ Be careful ⚠ 小心';
-    sub='Risk score '+score+'/100 — some warning signs found, see below. Do not connect your wallet. 请勿连接钱包。';}
+    title=S().warnT;sub=S().warnS(score);}
   else{cls='bad';fill=score;barColor='var(--bad)';pctLabel=score+'%';
-    title='🚨 DANGER — red light! 🚨 危险';
-    sub='Risk score '+score+'/100. Do not open this '+noun+', do not connect your wallet, never type a password! 不要打开，不要连接钱包，不要输入密码！';}
+    title=S().badT;sub=S().badS(score,noun);}
   el.className='status '+cls;el.hidden=false;
   el.innerHTML=
     '<div class="lights">'+
-      '<div class="light green'+(cls==='good'?' lit':'')+'"><div class="bulb">✓</div>Safe 安全</div>'+
-      '<div class="light red'+(cls!=='good'?' lit':'')+'"><div class="bulb">🚨</div>Danger 危险</div>'+
+      '<div class="light green'+(cls==='good'?' lit':'')+'"><div class="bulb">✓</div>'+S().safe+'</div>'+
+      '<div class="light red'+(cls!=='good'?' lit':'')+'"><div class="bulb">🚨</div>'+S().danger+'</div>'+
     '</div>'+
     '<div style="flex:1 1 180px"><div class="statustitle">'+title+'</div><div class="statussub">'+sub+'</div></div>'+
     '<div class="bigpct">'+pctLabel+'</div>';
@@ -448,15 +618,14 @@ const rules=[["guaranteed profit",35,"Guaranteed profit"],["double your",35,"Gua
 ["claim free",20,"Free claim pressure"],["admin will dm",25,"Fake admin DM"],
 ["unlock fee",35,"Unlock fee"]];
 function check(scroll){const raw=document.getElementById('offer').value.trim();
-if(!raw){setStatus('scamStatus',null,'offer','scamMeter');document.getElementById('scamMeter').style.width='0%';
-document.getElementById('result').textContent='Your result will appear here automatically when you paste an offer above.\n粘贴内容后，这里会自动显示风险评分。';return;}
+if(!raw){setStatus('scamStatus',null,S().offer,'scamMeter');document.getElementById('scamMeter').style.width='0%';
+document.getElementById('result').textContent=S().scamEmpty;return;}
 const t=raw.toLowerCase();
 let score=0,names=[];for(const[p,s,n]of rules){if(t.includes(p)&&!names.includes(n)){names.push(n);score+=s;}}
 score=Math.min(100,score);
 document.getElementById('result').textContent=names.length?
-("WARNING: "+names.join(", ")+" - risk score "+score+"/100. Do not send money or connect your wallet."):
-"No known red flags found. That is not a guarantee of safety.";
-setStatus('scamStatus',score,'offer','scamMeter');if(scroll)showResult('scamStatus');}
+S().scamWarn(names.map(scamName),score):S().scamClean;
+setStatus('scamStatus',score,S().offer,'scamMeter');if(scroll)showResult('scamStatus');}
 
 /* Scam-link checker — mirrors redwanul_toolkit/linkcheck.py, offline only */
 const OFFICIAL={binance:["binance.com"],coinbase:["coinbase.com"],metamask:["metamask.io"],
@@ -477,11 +646,11 @@ for(let j=1;j<=b.length;j++){const cur=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]
 return row[b.length];}
 function checkLink(scroll){
   const raw=document.getElementById('linkInput').value.trim();
-  if(!raw){setStatus('linkStatus',null,'link','linkMeter');document.getElementById('linkMeter').style.width='0%';
-    document.getElementById('linkResult').textContent='Your result will appear here automatically when you paste a link above.\n粘贴链接后，这里会自动显示风险评分。';return;}
+  if(!raw){setStatus('linkStatus',null,S().link,'linkMeter');document.getElementById('linkMeter').style.width='0%';
+    document.getElementById('linkResult').textContent=S().linkEmpty;return;}
   const out=document.getElementById('linkResult'),meter=document.getElementById('linkMeter');
   let u;try{u=new URL(raw.includes('://')?raw:'https://'+raw);}catch(e){
-    meter.style.width='0%';setStatus('linkStatus',25,'link','linkMeter');out.textContent='That does not look like a link. Paste the full address.';if(scroll)showResult('linkStatus');return;}
+    meter.style.width='0%';setStatus('linkStatus',25,S().link,'linkMeter');out.textContent=S().notLink;if(scroll)showResult('linkStatus');return;}
   const host=u.hostname.toLowerCase(),path=u.pathname.toLowerCase();
   const labels=host.split('.');
   let registrable=labels.slice(-2).join('.'),main=labels[labels.length-2]||labels[0];
@@ -514,11 +683,10 @@ function checkLink(scroll){
   if(u.port&&!['80','443'].includes(u.port))add(20,'Unusual port number ('+u.port+')');
   const score=Math.min(100,flags.reduce((a,f)=>a+f[0],0));
   out.textContent=flags.length?
-    'WARNING: '+flags.length+' warning sign(s) — risk score '+score+'/100\n'+
-    flags.map(f=>'• '+f[1]).join('\n')+
-    '\nDo not connect your wallet or type a password here. Verify the address letter by letter.':
-    'No known warning signs in this address — risk score 0/100.\nThat is not a guarantee of safety. Type official addresses yourself.';
-  setStatus('linkStatus',score,'link','linkMeter');if(scroll)showResult('linkStatus');
+    S().linkWarn(flags.length,score)+'\n'+
+    flags.map(f=>'• '+flagText(f[1])).join('\n')+'\n'+S().linkTail:
+    S().linkClean;
+  setStatus('linkStatus',score,S().link,'linkMeter');if(scroll)showResult('linkStatus');
 }
 
 /* Foolproof checking: run automatically on paste/typing (debounced),
@@ -548,13 +716,13 @@ function convert(){
   const fee=parseFloat(document.getElementById('convFee').value)||0;
   const dir=document.getElementById('convDir').value;
   const out=document.getElementById('convResult');
-  if(!(amt>=0)||!(price>0)||fee<0||fee>100){out.textContent='Enter valid numbers — amount 0 or more, price above 0. 请输入有效数字。';return;}
+  if(!(amt>=0)||!(price>0)||fee<0||fee>100){out.textContent=S().convBad;return;}
   let gross,result,unit;
   if(dir==='toUsdt'){gross=amt*price;unit='USDT';}
-  else{gross=amt/price;unit='coin';}
+  else{gross=amt/price;unit=S().coin;}
   result=gross*(1-fee/100);
   out.innerHTML='<span class="bignum">'+result.toLocaleString(undefined,{maximumFractionDigits:6})+' '+unit+'</span>'+
-    (fee?'\nAfter '+fee+'% fee (before fee: '+gross.toLocaleString(undefined,{maximumFractionDigits:6})+' '+unit+')':'');
+    (fee?'\n'+S().afterFee(fee,gross.toLocaleString(undefined,{maximumFractionDigits:6}),unit):'');
 }
 
 /* Quiz mini-game: 5 questions from the glossary */
@@ -569,14 +737,14 @@ function showQuizQ(){
   if(quizIdx>=quizQs.length){
     box.innerHTML='<p class="bignum">'+quizRight+' / '+quizQs.length+'</p>';
     document.getElementById('quizScore').textContent=
-      quizRight===quizQs.length?'🎉 Perfect score! 满分！':
-      quizRight>=3?'👍 Good! Review the glossary a little more.':'📖 Learn from the glossary tab and try again.';
+      quizRight===quizQs.length?S().perfect:quizRight>=3?S().good:S().learn;
     return;}
   const t=quizQs[quizIdx];
   const wrong=shuffle(terms.filter(x=>x[0]!==t[0])).slice(0,3);
   const opts=shuffle([t,...wrong]);
-  box.innerHTML='<p><small>Question '+(quizIdx+1)+' / '+quizQs.length+'</small></p>'+
-    '<p><b>'+t[1]+'</b></p><p><small>'+t[2]+'</small></p>'+
+  const di=LANG==='bn'?2:(LANG==='zh'?3:1);
+  box.innerHTML='<p><small>'+S().question(quizIdx+1,quizQs.length)+'</small></p>'+
+    '<p><b>'+t[di]+'</b></p>'+
     opts.map(o=>'<button class="quizopt" onclick="answerQuiz(this,\''+o[0].replace(/'/g,"\\'")+'\')">'+o[0]+'</button>').join('');
 }
 function answerQuiz(btn,picked){
@@ -599,8 +767,7 @@ function emission(){
   while(left>0){const span=Math.min(4,left);mined+=rate*365*span;rate/=2;left-=span;}
   mined=Math.min(mined,21000000);
   document.getElementById('emitResult').innerHTML=
-    'After ~'+years+' year(s): <span class="bignum">~'+Math.round(daily).toLocaleString()+' $BEM/day</span>'+
-    '\nHalvings so far: '+halvings+' · Approx. mined by then: ~'+Math.round(mined).toLocaleString()+' of 21,000,000 $BEM';
+    S().emit(years,Math.round(daily).toLocaleString(),halvings,Math.round(mined).toLocaleString());
 }
 
 /* Animated stat counters */
@@ -625,8 +792,7 @@ function latch(s,r){if(s&&r){document.getElementById('latchmsg').textContent=
 'SET and RESET both 1 is forbidden in a basic latch.';return;}
 if(s)q=1;else if(r)q=0;
 document.getElementById('qout').textContent='Q = '+q;
-document.getElementById('latchmsg').textContent=s?'Stored 1. Now press Hold — Q stays 1.':
-r?'Stored 0. Now press Hold — Q stays 0.':'Holding: Q kept its previous bit. That is memory.';}
+document.getElementById('latchmsg').textContent=s?S().stored1:r?S().stored0:S().holding;}
 toggleNand('a');toggleNand('a');
 /* ===== v1.8 TapeOut (from v1.7) feature area ===== */
 /* Gate builder: NOT/AND/OR/XOR wired from NAND only, live truth table
@@ -656,7 +822,7 @@ function renderGate(){
   const bb=document.getElementById('gbB');
   bb.textContent='B = '+gB; bb.style.display=G.inputs===1?'none':'';
   document.getElementById('gbOut').textContent=gate+(G.inputs===1?'('+gA+')':'('+gA+', '+gB+')')+' = '+y;
-  document.getElementById('gbRecipe').textContent=G.recipe;
+  document.getElementById('gbRecipe').textContent=S().recipes[gate];
   let rows=G.inputs===1?'<tr><th>A</th><th>'+gate+'</th></tr>':'<tr><th>A</th><th>B</th><th>'+gate+'</th></tr>';
   const combos=G.inputs===1?[[0],[1]]:[[0,0],[0,1],[1,0],[1,1]];
   for(const c of combos){
@@ -671,7 +837,7 @@ function renderGate(){
   if(G.inputs===2)svg+=wire(38,135,120,135,gB)+'<text x="14" y="140" fill="'+ink+'" font-family="JetBrains Mono" font-size="14">B='+gB+'</text>';
   svg+='<rect x="120" y="38" width="118" height="114" fill="none" stroke="'+ink+'" stroke-width="2"/>';
   svg+='<text x="179" y="88" fill="'+ink+'" font-family="Sora" font-weight="900" font-size="21" text-anchor="middle">'+gate+'</text>';
-  svg+='<text x="179" y="112" fill="#b7ad8f" font-family="JetBrains Mono" font-size="10" text-anchor="middle">FROM NAND ONLY</text>';
+  svg+='<text x="179" y="112" fill="#b7ad8f" font-family="JetBrains Mono" font-size="10" text-anchor="middle">'+S().fromNand+'</text>';
   svg+=wire(238,95,292,95,y);
   svg+='<circle cx="308" cy="95" r="15" fill="'+(y?'#7dffd4':'#0a101f')+'" stroke="'+(y?on:off)+'" stroke-width="2.5"/>';
   svg+='<text x="308" y="101" fill="'+(y?'#03231a':ink)+'" font-family="JetBrains Mono" font-weight="600" font-size="14" text-anchor="middle">'+y+'</text>';
@@ -679,7 +845,7 @@ function renderGate(){
   st.forEach((s,i)=>{svg+='<text x="14" y="'+(168+i*0)+'" fill="#8f8668" font-family="JetBrains Mono" font-size="10">'+
     (i===0?st.map(x=>x[0]+' = '+x[1]).join('   ·   '):'')+'</text>';});
   document.getElementById('sigSvg').innerHTML=svg;
-  document.getElementById('sigCap').textContent='SIGNAL PATH — '+gate+' · Y = '+y+(y?' · LAMP ON':' · LAMP OFF');
+  document.getElementById('sigCap').textContent=S().sigCap(gate,y);
 }
 renderGate();
 
@@ -700,8 +866,8 @@ function drawEmitChart(years){
   let grid='';
   for(let yr=0;yr<=20;yr+=4){
     grid+='<line x1="'+x(yr)+'" y1="'+T+'" x2="'+x(yr)+'" y2="'+(T+ih)+'" stroke="#22304e"/>'+
-      '<text x="'+x(yr)+'" y="'+(H-14)+'" font-family="JetBrains Mono" font-size="10" fill="#7e8daa" text-anchor="middle">YR '+yr+'</text>';
-    if(yr>0&&yr<20)grid+='<text x="'+(x(yr)+3)+'" y="'+(T+12)+'" font-family="JetBrains Mono" font-size="9" fill="#38bdf8">HALVING</text>';
+      '<text x="'+x(yr)+'" y="'+(H-14)+'" font-family="JetBrains Mono" font-size="10" fill="#7e8daa" text-anchor="middle">'+S().chartYr+yr+'</text>';
+    if(yr>0&&yr<20)grid+='<text x="'+(x(yr)+3)+'" y="'+(T+12)+'" font-family="JetBrains Mono" font-size="9" fill="#38bdf8">'+S().chartHalving+'</text>';
   }
   const dNow=7200/Math.pow(2,Math.floor(years/4));
   let minedNow=0,rate=7200,left=years;
@@ -710,18 +876,56 @@ function drawEmitChart(years){
   document.getElementById('emitChart').innerHTML=
    grid+
    '<line x1="'+L+'" y1="'+yCum(21000000)+'" x2="'+(W-R)+'" y2="'+yCum(21000000)+'" stroke="#00d99a" stroke-dasharray="5 4"/>'+
-   '<text x="'+(W-R)+'" y="'+(yCum(21000000)-6)+'" font-family="JetBrains Mono" font-size="10" fill="#00d99a" text-anchor="end">21M HARD CAP</text>'+
+   '<text x="'+(W-R)+'" y="'+(yCum(21000000)-6)+'" font-family="JetBrains Mono" font-size="10" fill="#00d99a" text-anchor="end">'+S().chartCap+'</text>'+
    '<path d="'+cum+'" fill="none" stroke="#00d99a" stroke-width="2.5"/>'+
    '<path d="'+daily+'" fill="none" stroke="#38bdf8" stroke-width="2.5"/>'+
    '<line x1="'+x(years)+'" y1="'+T+'" x2="'+x(years)+'" y2="'+(T+ih)+'" stroke="#38bdf8" stroke-width="1.5"/>'+
    '<circle cx="'+x(years)+'" cy="'+yDaily(dNow)+'" r="5" fill="#38bdf8"/>'+
    '<circle cx="'+x(years)+'" cy="'+yCum(minedNow)+'" r="5" fill="#00d99a"/>'+
-   '<text x="'+L+'" y="16" font-family="JetBrains Mono" font-size="10.5" fill="#38bdf8">— DAILY EMISSION (STARTS ~7,200/DAY)</text>'+
-   '<text x="'+(L+300)+'" y="16" font-family="JetBrains Mono" font-size="10.5" fill="#00d99a">— CUMULATIVE MINED</text>';
+   '<text x="'+L+'" y="16" font-family="JetBrains Mono" font-size="10.5" fill="#38bdf8">'+S().chartDaily+'</text>'+
+   '<text x="'+(L+300)+'" y="16" font-family="JetBrains Mono" font-size="10.5" fill="#00d99a">'+S().chartCum+'</text>';
 }
 const _emission=emission;
 emission=function(){_emission();drawEmitChart(parseInt(document.getElementById('emitYears').value)||0);};
 emission();
 
+
+/* Apply one language to the whole UI. Manual choice is remembered;
+   first visit follows the browser language (zh* -> 中文, bn* -> বাংলা). */
+function applyLang(lang,save){
+  if(lang!=='en'&&lang!=='bn'&&lang!=='zh')lang='en';
+  LANG=lang;
+  if(save){try{localStorage.setItem('rw-lang',lang);}catch(e){}}
+  document.documentElement.lang=lang==='zh'?'zh-CN':lang;
+  document.title=S().title;
+  document.querySelectorAll('.langswitch button').forEach(b=>{
+    b.classList.toggle('on',b.dataset.lang===lang);
+    b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});
+  const skipSel='#termList,#quizBox,.status,.result,#gbTable,#sigSvg,#emitChart,.langswitch,script,style';
+  const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
+  const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
+  for(const node of nodes){
+    if(node.parentElement&&node.parentElement.closest(skipSel))continue;
+    if(node._en===undefined)node._en=node.nodeValue;
+    const key=node._en.trim().replace(/\s+/g,' ');
+    if(!key)continue;
+    const lead=node._en.match(/^\s*/)[0],tail=node._en.match(/\s*$/)[0];
+    node.nodeValue=lead+((lang!=='en'&&I18N[key])?I18N[key][lang==='bn'?0:1]:key)+tail;
+  }
+  document.querySelectorAll('[placeholder]').forEach(el=>{
+    if(el._enPh===undefined)el._enPh=el.getAttribute('placeholder');
+    const key=el._enPh.trim().replace(/\s+/g,' ');
+    el.setAttribute('placeholder',(lang!=='en'&&I18N_PH[key])?I18N_PH[key][lang==='bn'?0:1]:el._enPh);
+  });
+  document.querySelectorAll('[data-i18n-html]').forEach(el=>{
+    el.innerHTML=I18N_HTML[el.dataset.i18nHtml][lang];});
+  filterTerms();
+  if(quizQs.length)showQuizQ();
+  convert();emission();renderGate();
+  document.getElementById('latchmsg').textContent=S().latchDefault;
+  check(false);checkLink(false);
+  setTimeout(moveIndicator,60);
+}
+applyLang(LANG,false);
 
 </script></main></body></html>
