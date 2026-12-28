@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.3
+
+- Home page no longer shows the six tool cards (Tools view grid
+  unchanged, nav Tools still works). Home is now nav, headline,
+  TapeOut Campaign + TapeOut buttons and X/Telegram socials at
+  the bottom, with a larger balanced hero so it does not look empty.
+
 ## 2.2.2
 
 - Tool card order (home + Tools grid): Scam-link checker first,
