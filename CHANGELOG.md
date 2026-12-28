@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.0.0
+
+- Website language switcher: a prominent **EN | বাংলা | 中文** pill
+  toggle in the sticky nav (visible on mobile). Selecting a language
+  switches the entire site to that language only — hero, tools,
+  glossary (44 terms per language), quiz, checkers, TapeOut section
+  and footer — instead of mixed languages side by side.
+- Automatic language on first visit from the browser language
+  (`zh*` → 中文, `bn*` → বাংলা, otherwise English); no geo-IP calls.
+  A manual toggle choice overrides and is remembered in localStorage.
+- Bangla README, TapeOut guide and glossary docs restored; READMEs
+  updated to EN / বাংলা / 中文. All tools unchanged in behavior and
+  verified in every language.
+
 ## 1.9.0
 
 - Project is now English + Simplified Chinese bilingual. Bangla was
