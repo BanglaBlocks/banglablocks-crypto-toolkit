@@ -270,6 +270,13 @@ body[data-view="campaigns"] footer{display:none}
 .camp .src:hover{color:var(--accent)}
 .socialrow.bottom{margin:1.6rem 0 .4rem}
 @media(max-width:600px){.campgrid{grid-template-columns:1fr}.btn.campaign{padding:.75rem .95rem;font-size:.9rem}}
+
+/* ===== v2.2.1 Tools view: card grid first, one tool at a time ===== */
+.toolsgrid{margin-top:1.1rem}
+.toolnav{display:flex;gap:.6rem;flex-wrap:wrap;align-items:center}
+.toolnav .homebtn{margin:1rem 0 .2rem}
+.backbtn{display:inline-flex;align-items:center;gap:.45rem;margin:1rem 0 .2rem;padding:.62rem 1.25rem;border-radius:999px;border:1.5px solid rgba(56,189,248,.65);background:rgba(56,189,248,.10);color:var(--accent2);font:inherit;font-weight:700;font-size:.98rem;cursor:pointer}
+.backbtn:active{background:rgba(56,189,248,.25)}
 </style></head><body><main>
 <nav><div class="brand" onclick="showView('home')" title="Home">Redwanul<span>.</span><svg class="brandlogo" width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:7px;flex:0 0 auto;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.5)"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg></div>
 <div class="langswitch" role="group" aria-label="Language / ভাষা / 语言"><button type="button" data-lang="en" onclick="applyLang('en',true)">EN</button><button type="button" data-lang="bn" onclick="applyLang('bn',true)">বাংলা</button><button type="button" data-lang="zh" onclick="applyLang('zh',true)">中文</button></div>
@@ -281,30 +288,32 @@ body[data-view="campaigns"] footer{display:none}
 </header>
 
 <section class="features reveal" aria-label="Features">
-<button class="feature" onclick="showTab('glossary',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg></div><h3>Glossary</h3><span class="go">→</span></button>
-<button class="feature" onclick="showTab('scam',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M12 2.5 4.5 5v6c0 5 3.2 8.7 7.5 10.5C16.3 19.7 19.5 16 19.5 11V5L12 2.5Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></div><h3>Scam checker</h3><span class="go">→</span></button>
-<button class="feature" onclick="showTab('link',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg></div><h3>Scam-link checker</h3><span class="go">→</span></button>
-<button class="feature" onclick="showTab('converter',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><circle cx="9" cy="9" r="6.5"/><path d="M9 5.8v6.4M6.9 7.4c.5-.7 1.2-1 2.1-1 1.2 0 2.1.7 2.1 1.6 0 2.2-4.2 1.2-4.2 3.4 0 .9.9 1.6 2.1 1.6.9 0 1.6-.3 2.1-1"/><path d="M15.5 15.2a6.5 6.5 0 1 0 3.6 5.6M19.6 14.6v4h-4"/></svg></div><h3>Coin converter</h3><span class="go">→</span></button>
-<button class="feature" onclick="showTab('quiz',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.2c.3-1 1.4-1.7 2.8-1.7 1.7 0 3 1 3 2.4 0 1.9-2.9 2.1-2.9 3.9"/><circle cx="12.1" cy="16.4" r=".6" fill="#38bdf8" stroke="none"/></svg></div><h3>Quiz game</h3><span class="go">→</span></button>
-<button class="feature" onclick="showTab('circuit',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx=".8"/><path d="M9.5 7V3.5M14.5 7V3.5M9.5 20.5V17M14.5 20.5V17M7 9.5H3.5M7 14.5H3.5M20.5 9.5H17M20.5 14.5H17"/></svg></div><h3>Circuit simulator</h3><span class="go">→</span></button>
+<button class="feature" onclick="showTab('glossary',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg1)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg1" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg></div><h3>Glossary</h3><span class="go">→</span></button>
+<button class="feature" onclick="showTab('scam',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg2)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg2" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M12 2.5 4.5 5v6c0 5 3.2 8.7 7.5 10.5C16.3 19.7 19.5 16 19.5 11V5L12 2.5Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></div><h3>Scam checker</h3><span class="go">→</span></button>
+<button class="feature" onclick="showTab('link',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg3)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg3" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg></div><h3>Scam-link checker</h3><span class="go">→</span></button>
+<button class="feature" onclick="showTab('converter',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg4)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg4" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><circle cx="9" cy="9" r="6.5"/><path d="M9 5.8v6.4M6.9 7.4c.5-.7 1.2-1 2.1-1 1.2 0 2.1.7 2.1 1.6 0 2.2-4.2 1.2-4.2 3.4 0 .9.9 1.6 2.1 1.6.9 0 1.6-.3 2.1-1"/><path d="M15.5 15.2a6.5 6.5 0 1 0 3.6 5.6M19.6 14.6v4h-4"/></svg></div><h3>Coin converter</h3><span class="go">→</span></button>
+<button class="feature" onclick="showTab('quiz',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg5)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg5" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.2c.3-1 1.4-1.7 2.8-1.7 1.7 0 3 1 3 2.4 0 1.9-2.9 2.1-2.9 3.9"/><circle cx="12.1" cy="16.4" r=".6" fill="#38bdf8" stroke="none"/></svg></div><h3>Quiz game</h3><span class="go">→</span></button>
+<button class="feature" onclick="showTab('circuit',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg6)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg6" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx=".8"/><path d="M9.5 7V3.5M14.5 7V3.5M9.5 20.5V17M14.5 20.5V17M7 9.5H3.5M7 14.5H3.5M20.5 9.5H17M20.5 14.5H17"/></svg></div><h3>Circuit simulator</h3><span class="go">→</span></button>
 </section>
 <div class="socialrow bottom"><a class="social x" href="https://x.com/RedwanulWeb3" target="_blank" rel="noopener" aria-label="X @RedwanulWeb3"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@RedwanulWeb3</span></a><a class="social tg" href="https://t.me/redwanul777" target="_blank" rel="noopener" aria-label="Telegram @redwanul777"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ffffff" opacity=".22"/><path fill="#fff" d="M17.472 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635Z" transform="translate(-1.2 .6) scale(.95)"/></svg><span>@redwanul777</span></a></div>
 </div>
 
 <div class="view" id="view-tools">
+<div id="toolHome">
 <button type="button" class="homebtn" onclick="showView('home')">← <span>Home</span></button>
-<section class="tabs reveal" id="tools">
-<div class="tabbar" role="tablist" aria-label="Toolkit tools">
-<div class="tab-indicator" id="tabIndicator"></div>
-<button class="tab" role="tab" id="tab-glossary" aria-selected="true" onclick="showTab('glossary')">📖 Glossary</button>
-<button class="tab" role="tab" id="tab-scam" aria-selected="false" onclick="showTab('scam')">🛡️ Scam checker</button>
-<button class="tab" role="tab" id="tab-link" aria-selected="false" onclick="showTab('link')">🔗 Link checker</button>
-<button class="tab" role="tab" id="tab-converter" aria-selected="false" onclick="showTab('converter')">🧮 Converter</button>
-<button class="tab" role="tab" id="tab-quiz" aria-selected="false" onclick="showTab('quiz')">🎮 Quiz</button>
-<button class="tab" role="tab" id="tab-circuit" aria-selected="false" onclick="showTab('circuit')">🔌 Circuit simulator</button>
+<section class="features toolsgrid" aria-label="Tools">
+<button class="feature" onclick="openTool('glossary')"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg7" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V4a2 2 0 0 0-2-2H6.5A2.5 2.5 0 0 0 4 4.5v15Z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/><path d="M9 7h7M9 11h5"/></svg></div><h3>Glossary</h3><span class="go">→</span></button>
+<button class="feature" onclick="openTool('scam')"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg8)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg8" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M12 2.5 4.5 5v6c0 5 3.2 8.7 7.5 10.5C16.3 19.7 19.5 16 19.5 11V5L12 2.5Z"/><path d="m8.8 11.8 2.2 2.2 4.2-4.4"/></svg></div><h3>Scam checker</h3><span class="go">→</span></button>
+<button class="feature" onclick="openTool('link')"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg9)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg9" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M10 14a5 5 0 0 0 7.1 0l2.4-2.4a5 5 0 0 0-7.1-7.1L11 5.9"/><path d="M14 10a5 5 0 0 0-7.1 0L4.5 12.4a5 5 0 0 0 7.1 7.1L13 18.1"/></svg></div><h3>Scam-link checker</h3><span class="go">→</span></button>
+<button class="feature" onclick="openTool('converter')"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg10)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg10" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><circle cx="9" cy="9" r="6.5"/><path d="M9 5.8v6.4M6.9 7.4c.5-.7 1.2-1 2.1-1 1.2 0 2.1.7 2.1 1.6 0 2.2-4.2 1.2-4.2 3.4 0 .9.9 1.6 2.1 1.6.9 0 1.6-.3 2.1-1"/><path d="M15.5 15.2a6.5 6.5 0 1 0 3.6 5.6M19.6 14.6v4h-4"/></svg></div><h3>Coin converter</h3><span class="go">→</span></button>
+<button class="feature" onclick="openTool('quiz')"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg11)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg11" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.2c.3-1 1.4-1.7 2.8-1.7 1.7 0 3 1 3 2.4 0 1.9-2.9 2.1-2.9 3.9"/><circle cx="12.1" cy="16.4" r=".6" fill="#38bdf8" stroke="none"/></svg></div><h3>Quiz game</h3><span class="go">→</span></button>
+<button class="feature" onclick="openTool('circuit')"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg12)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg12" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx=".8"/><path d="M9.5 7V3.5M14.5 7V3.5M9.5 20.5V17M14.5 20.5V17M7 9.5H3.5M7 14.5H3.5M20.5 9.5H17M20.5 14.5H17"/></svg></div><h3>Circuit simulator</h3><span class="go">→</span></button>
+</section>
 </div>
+<div id="toolPanels" hidden>
+<div class="toolnav"><button type="button" class="backbtn" onclick="showToolsGrid()">← <span>Back to Tools</span></button><button type="button" class="homebtn" onclick="showView('home')">← <span>Home</span></button></div>
 
-<div class="panel active" id="panel-glossary" role="tabpanel">
+<div class="panel" id="panel-glossary" role="tabpanel">
 <div class="card"><h2>Glossary</h2>
 <input id="termSearch" type="search" placeholder="Search all 44 words, e.g. nand, seed, bem…" oninput="filterTerms()">
 <div class="chips" id="catChips">
@@ -391,7 +400,7 @@ other logic gate.</small>
 <small id="latchmsg">SET stores 1, RESET stores 0, holding keeps the
 previous bit — that holding is the memory.</small></div>
 </div>
-</section>
+</div>
 </div>
 
 <div class="view" id="view-tapeout">
@@ -472,7 +481,7 @@ let LANG=(function(){try{const s=localStorage.getItem('rw-lang');
   const n=(navigator.language||'en').toLowerCase();
   return n.indexOf('zh')===0?'zh':(n.indexOf('bn')===0?'bn':'en');})();
 const I18N={
-"Home":["হোম","主页"],"Tools":["টুলস","工具"],"Free · Open Source · 3 languages":["ফ্রি · ওপেন সোর্স · ৩টি ভাষা","免费 · 开源 · 三种语言"],
+"Home":["হোম","主页"],"Back to Tools":["টুলসে ফিরে যাও","返回工具"],"Tools":["টুলস","工具"],"Free · Open Source · 3 languages":["ফ্রি · ওপেন সোর্স · ৩টি ভাষা","免费 · 开源 · 三种语言"],
 "Try the tools":["টুলস ব্যবহার করো","试用工具"],"TapeOut Campaign":["টেপআউট ক্যাম্পেইন","TapeOut 活动"],"Campaigns":["ক্যাম্পেইন","活动"],"Proof of Design":["প্রুফ অব ডিজাইন","设计证明"],
 "glossary terms":["শব্দের অর্থ","个术语"],"languages":["ভাষা","种语言"],"tests passing":["টেস্ট পাস","个测试通过"],"licensed":["লাইসেন্স","许可证"],
 "By":["তৈরি করেছেন","作者"],"· Docs:":["· ডকস:","· 文档："],
@@ -636,30 +645,33 @@ const SCAM_NAMES={'Guaranteed profit':['নিশ্চিত লাভের �
 'Free claim pressure':['ফ্রি দাবির চাপ','免费领取施压'],'Fake admin DM':['ভুয়া অ্যাডমিন DM','假管理员私信'],'Unlock fee':['আনলক ফি','解锁费']};
 function scamName(n){return LANG==='en'?n:(SCAM_NAMES[n]?SCAM_NAMES[n][LANG==='bn'?0:1]:n);}
 
-/* Tabs: clicking a tab (or a feature card) slides the indicator and
-   fades the matching tool panel in. */
-function showView(name){
+/* Tools: nav Tools shows ONLY the card grid (icon + name, like home).
+   Tapping a card opens that one tool panel alone, with Back to Tools.
+   Home cards / footer links open the panel directly via showTab. */
+function showView(name,keepTool){
   if(!document.getElementById('view-'+name))name='home';
   document.body.dataset.view=name;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
   document.querySelectorAll('nav .links a').forEach(a=>a.classList.toggle('on',a.id==='nav-'+name));
+  if(name==='tools'&&!keepTool)resetToolsGrid();
   window.scrollTo(0,0);
   try{history.replaceState(null,'','#'+name);}catch(e){}
-  if(name==='tools')requestAnimationFrame(moveIndicator);
 }
-function showTab(name,scroll){
-  document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.id==='tab-'+name?'true':'false'));
+function resetToolsGrid(){
+  document.getElementById('toolHome').style.display='';
+  document.getElementById('toolPanels').hidden=true;
+  document.querySelectorAll('.panel').forEach(p=>p.classList.remove('active'));
+}
+function showToolsGrid(){showView('tools');}
+function openTool(name){
+  if(!document.getElementById('panel-'+name))return;
+  showView('tools',true);
+  document.getElementById('toolHome').style.display='none';
+  document.getElementById('toolPanels').hidden=false;
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
-  if(scroll)showView('tools');
-  requestAnimationFrame(moveIndicator);
+  window.scrollTo(0,0);
 }
-function moveIndicator(){
-  const tab=document.querySelector('.tab[aria-selected="true"]');
-  const ind=document.getElementById('tabIndicator');
-  if(tab&&ind){ind.style.left=tab.offsetLeft+'px';ind.style.width=tab.offsetWidth+'px';}
-}
-window.addEventListener('resize',moveIndicator);
-moveIndicator();
+function showTab(name){openTool(name);}
 
 /* Content is visible by default (no scroll-reveal hiding: tall sections on
    phones may never reach a visibility threshold and would stay blank). */
@@ -1097,7 +1109,6 @@ function applyLang(lang,save){
   convert();emission();renderGate();
   document.getElementById('latchmsg').textContent=S().latchDefault;
   check(false);checkLink(false);renderCampaigns();
-  setTimeout(moveIndicator,60);
 }
 applyLang(LANG,false);
 (function(){const v=(location.hash||'').replace('#','');
