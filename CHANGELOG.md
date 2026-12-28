@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.2.2
+
+- Tool card order (home + Tools grid): Scam-link checker first,
+  Coin converter second, then Glossary, Scam checker, Quiz game,
+  Circuit simulator.
+
 ## 2.2.1
 
 - Tools view restructured: tapping Tools now shows only the six
