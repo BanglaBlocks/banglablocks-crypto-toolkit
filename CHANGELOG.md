@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.9.0
+
+- Project is now English + Simplified Chinese bilingual. Bangla was
+  removed everywhere: website UI and glossary display, CLI output,
+  glossary/link-checker data fields, and the Bangla README, TapeOut
+  guide and glossary docs (deleted). All 44 terms and every tool
+  (link checker, scam checker, converter, quiz, gate builder,
+  emission chart, NAND/LATCH) are unchanged in behavior.
+
 ## 1.8.0
 
 - Web demo returned to the v1.6.1 dark design (the v1.7.0

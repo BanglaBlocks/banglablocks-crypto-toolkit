@@ -14,13 +14,13 @@
   <img src="assets/social-preview.png" alt="Redwanul Crypto Beginner Toolkit" width="100%">
 </p>
 
-<p align="center"><a href="README.md">English</a> &middot; <a href="README.bn.md">বাংলা</a> &middot; <strong>中文</strong> &middot; <a href="https://banglablocks.github.io/redwanul-crypto-toolkit/">网页演示</a> &middot; <a href="docs/faq.md">FAQ</a> &middot; <a href="docs/examples.md">示例</a></p>
+<p align="center"><a href="README.md">English</a> &middot; <strong>中文</strong> &middot; <a href="https://banglablocks.github.io/redwanul-crypto-toolkit/">网页演示</a> &middot; <a href="docs/faq.md">FAQ</a> &middot; <a href="docs/examples.md">示例</a></p>
 
 许多新手亏钱，并不是因为加密本身太难，而是因为语言晦涩难懂、骗局又做得像模像样。这个工具包教你看懂术语、识别骗局，并讲清 TapeOut 的「设计证明」（Proof of Design）挖矿等新概念——**没有炒作，没有收益承诺，也不是投资建议**。
 
 ## 功能
 
-- 📖 **术语表（EN + বাংলা + 中文）** — 44 个术语，每个一句话讲清——基础、安全，以及 TapeOut 词汇（NAND、LATCH、Circuit NFT、Proof of Design）
+- 📖 **术语表（EN + 中文）** — 44 个术语，每个一句话讲清——基础、安全，以及 TapeOut 词汇（NAND、LATCH、Circuit NFT、Proof of Design）
 - 🛡️ **骗局检测器** — 粘贴任何「机会/邀约」的文字；9 条危险信号规则，给出 0–100 风险分数和通俗易懂的解释
 - 🔗 **诈骗链接检测器** — 粘贴任何链接；只检查地址本身（离线，绝不访问该链接），识别仿冒品牌域名、隐藏目的地和诱饵词，并用中文解释
 - 🎓 **小测验** — 由术语表生成的可复现新手测验——分享同一个种子，朋友拿到的是同一套题
@@ -130,10 +130,10 @@ Daily emission after 9 year(s): ~1,800 $BEM/day
 
 ## 文档
 
-- [TapeOut 与 $BEM 新手指南（中文）](docs/tapeout-guide.zh.md)——用简单的话讲清设计证明（[English](docs/tapeout-guide.md) · [বাংলা](docs/tapeout-guide.bn.md)）
+- [TapeOut 与 $BEM 新手指南（中文）](docs/tapeout-guide.zh.md)——用简单的话讲清设计证明（[English](docs/tapeout-guide.md)）
 - [网页演示：术语表、骗局检测、链接检测、NAND/LATCH 模拟器](docs/index.html)
 - 可打印安全海报：[PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
-- [中文术语表](docs/glossary.zh.md) · [English Glossary](docs/glossary.md) · [বাংলা Glossary](docs/bangla-glossary.md)
+- [中文术语表](docs/glossary.zh.md) · [English Glossary](docs/glossary.md)
 - [防诈骗安全清单](docs/scam-checklist.md)
 
 ## 项目结构
@@ -141,7 +141,7 @@ Daily emission after 9 year(s): ~1,800 $BEM/day
 ```
 redwanul_toolkit/
   converter.py   # validated coin -> USDT arithmetic (Decimal, no floats)
-  glossary.py    # 44 EN/BN/ZH terms with search + categories
+  glossary.py    # 44 EN/ZH terms with search + categories
   quiz.py        # reproducible quiz generated from the glossary
   circuit.py     # NAND truth table + SR latch basics
   scam.py        # red-flag rules engine + manual checklist
@@ -152,8 +152,8 @@ redwanul_toolkit/
 tests/
   test_toolkit.py
 docs/
-  tapeout-guide.md (+ .bn.md, .zh.md), glossary.md, bangla-glossary.md,
-  glossary.zh.md, scam-checklist.md, faq.md, examples.md,
+  tapeout-guide.md (+ .zh.md), glossary.md, glossary.zh.md,
+  scam-checklist.md, faq.md, examples.md,
   index.html (web demo + simulator)
 assets/
   social-preview.png, demo.gif, demo.png, architecture.png,
@@ -172,9 +172,8 @@ python -m unittest discover -s tests -v
 
 - [x] 新手测验模式（`redwanul-toolkit quiz`）
 - [x] 电路设计基础：NAND 真值表 + LATCH 存储（`redwanul-toolkit circuit`）
-- [x] 可打印的一页安全海报（EN + বাংলা）：[PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
+- [x] 可打印的一页安全海报（EN + 中文）：[PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
 - [x] 动画演示 GIF + 网页演示中的可交互 NAND/LATCH 模拟器
-- [x] 完整的孟加拉文 TapeOut 指南（[docs/tapeout-guide.bn.md](docs/tapeout-guide.bn.md)）
 - [x] 简体中文 README、TapeOut 指南和术语表（本页、[docs/tapeout-guide.zh.md](docs/tapeout-guide.zh.md)、[docs/glossary.zh.md](docs/glossary.zh.md)）
 - [x] 诈骗链接检测器（`redwanul-toolkit link-check`）+ 可交互的标签页网页演示
 - [ ] 社区贡献的更多翻译

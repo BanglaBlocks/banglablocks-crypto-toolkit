@@ -27,7 +27,7 @@ python -m redwanul_toolkit link-check "http://binance-login-verify.xyz/claim"
 
 The link checker reads only the address (it never visits the site) and
 flags lookalike brand domains, hidden destinations, shorteners, lure
-words and other fake-site tricks, explained in English, Bangla and
+words and other fake-site tricks, explained in English and
 Chinese. A low score is never a safety guarantee — type official
 addresses yourself.
 

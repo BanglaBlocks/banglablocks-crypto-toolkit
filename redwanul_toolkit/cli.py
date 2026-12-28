@@ -61,7 +61,6 @@ def _cmd_glossary(args: argparse.Namespace) -> int:
     for term in terms:
         print(f"{term.name} [{term.category}]")
         print(f"  EN: {term.english}")
-        print(f"  BN: {term.bangla}")
         print(f"  ZH: {term.chinese}")
     return 0
 
@@ -96,7 +95,6 @@ def _cmd_link_check(args: argparse.Namespace) -> int:
         for flag in flags:
             print(f"  - {flag.name}")
             print(f"    EN: {flag.explanation}")
-            print(f"    BN: {flag.bangla}")
             print(f"    ZH: {flag.chinese}")
         print("Do not connect your wallet or type a password on this site "
               "until you verify the address letter by letter.")
@@ -171,7 +169,7 @@ def _cmd_circuit(args: argparse.Namespace) -> int:
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         prog="redwanul-toolkit",
-        description="Free crypto beginner toolkit: glossary (EN/BN/ZH), scam and "
+        description="Free crypto beginner toolkit: glossary (EN/ZH), scam and "
                     "link checkers, "
                     "coin converter, and a TapeOut / $BEM explainer.",
     )
@@ -186,7 +184,7 @@ def build_parser() -> argparse.ArgumentParser:
     p_convert.add_argument("--fee", help="deduct this percentage fee, e.g. 0.1")
     p_convert.set_defaults(func=_cmd_convert)
 
-    p_glossary = sub.add_parser("glossary", help="look up a crypto term (EN + Bangla + 中文)")
+    p_glossary = sub.add_parser("glossary", help="look up a crypto term (EN + 中文)")
     p_glossary.add_argument("query", nargs="?", help="word to search for, e.g. seed")
     p_glossary.add_argument("--category", choices=categories(), help="filter by category")
     p_glossary.set_defaults(func=_cmd_glossary)

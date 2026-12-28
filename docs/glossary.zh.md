@@ -1,7 +1,7 @@
 # 术语表（简体中文）
 
 由 `redwanul_toolkit/glossary.py` 生成——请修改代码，不要直接修改本文件。
-English: [glossary.md](glossary.md) · বাংলা: [bangla-glossary.md](bangla-glossary.md) · [中文 README](../README.zh.md)
+English: [glossary.md](glossary.md) · [中文 README](../README.zh.md)
 
 ## 基础（Basics）
 

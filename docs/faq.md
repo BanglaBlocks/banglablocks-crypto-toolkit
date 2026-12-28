@@ -14,8 +14,8 @@ known pattern matched. Always run the manual checklist in
 and LATCH transistors; taping out mints a Circuit NFT that mines $BEM under
 Proof of Design. See the [beginner guide](tapeout-guide.md).
 
-**Why Bangla?** Because beginners learn fastest in their own language, and
-most crypto vocabulary is never explained in Bangla.
+**Why English + Chinese?** Because beginners learn fastest in a language
+they read well, and most crypto vocabulary is never explained simply.
 
 **How do I contribute a term?** Add it to `redwanul_toolkit/glossary.py` with an
-English and a Bangla one-liner, then run the tests. See CONTRIBUTING.md.
+English and a Chinese one-liner, then run the tests. See CONTRIBUTING.md.

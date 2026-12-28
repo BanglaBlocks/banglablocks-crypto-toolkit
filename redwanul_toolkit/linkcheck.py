@@ -74,17 +74,16 @@ _HOMOGLYPH_FIXES = str.maketrans({"0": "o", "1": "l", "3": "e", "5": "s"})
 
 @dataclass(frozen=True)
 class LinkFlag:
-    """One warning sign found in a link, explained in three languages."""
+    """One warning sign found in a link, explained in English and Chinese."""
 
     name: str
     explanation: str
-    bangla: str
     chinese: str
     severity: int = 15  # 0-100 teaching score, not a safety guarantee
 
 
-def _flag(name: str, en: str, bn: str, zh: str, severity: int) -> LinkFlag:
-    return LinkFlag(name=name, explanation=en, bangla=bn, chinese=zh,
+def _flag(name: str, en: str, zh: str, severity: int) -> LinkFlag:
+    return LinkFlag(name=name, explanation=en, chinese=zh,
                     severity=severity)
 
 
@@ -149,8 +148,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Not HTTPS",
             "The address uses http, not https, so the connection is not "
             "encrypted. Real exchanges and wallets use https.",
-            "Address-এ https নেই, http আছে — connection নিরাপদ নয়। "
-            "আসল exchange/wallet সবসময় https ব্যবহার করে।",
             "该地址使用 http 而非 https，连接未加密。真正的交易所和钱包都使用 https。",
             20))
     elif parsed.scheme not in ("https",):
@@ -158,8 +155,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Unusual link type",
             f"The link starts with '{parsed.scheme}://' instead of https://. "
             "That is not how normal websites are opened.",
-            f"Link শুরু হয়েছে '{parsed.scheme}://' দিয়ে, https:// দিয়ে নয়। "
-            "সাধারণ website এভাবে খোলে না।",
             f"该链接以「{parsed.scheme}://」开头，而不是 https://，这不是打开普通网站的方式。",
             40))
 
@@ -169,8 +164,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Raw IP address",
             "The site hides behind a number address instead of a name. "
             "Real services use a readable domain name.",
-            "Site-এর নামের বদলে শুধু সংখ্যার address। আসল service-এর "
-            "পড়া যায় এমন domain নাম থাকে।",
             "该网站用一串数字地址代替域名。真正的服务都有可读的域名。",
             35))
     except ValueError:
@@ -181,8 +174,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Punycode (hidden characters)",
             "The domain contains 'xn--', meaning hidden foreign characters "
             "are disguised to look like a familiar name.",
-            "Domain-এ 'xn--' আছে, মানে লুকানো অন্য ভাষার অক্ষর দিয়ে "
-            "পরিচিত নামের মতো সাজানো হয়েছে।",
             "域名中含有「xn--」，说明隐藏的外文字母被伪装成熟悉的名称。",
             35))
     elif not host.isascii():
@@ -190,8 +181,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Lookalike characters in domain",
             "The domain uses non-English letters that can look identical "
             "to English ones (a classic fake-site trick).",
-            "Domain-এ ইংরেজি নয় এমন অক্ষর আছে, যেগুলো দেখতে ইংরেজি "
-            "অক্ষরের মতোই লাগতে পারে — fake site-এর পুরনো কৌশল।",
             "域名使用了非英文字母，看起来可能与英文字母一模一样——这是假网站的经典手法。",
             40))
 
@@ -200,8 +189,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Hidden real destination (@ trick)",
             "Everything before '@' is decoration; the browser really goes "
             "to the part after it. Scammers hide the true site this way.",
-            "'@'-এর আগের অংশটা শুধু সাজানো; browser আসলে যায় '@'-এর "
-            "পরের অংশে। Scammer-রা এভাবে আসল site লুকায়।",
             "「@」前面的部分只是装饰，浏览器真正打开的是「@」后面的地址。骗子常用这招隐藏真实网站。",
             35))
 
@@ -210,8 +197,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Shortened link (destination hidden)",
             "A link shortener hides where you will really land. Never "
             "connect a wallet after following a shortened link.",
-            "Short link আসল গন্তব্য লুকিয়ে রাখে। এমন link থেকে গিয়ে "
-            "কখনো wallet connect করো না।",
             "短链接隐藏了真正的目的地。千万不要通过短链接打开的页面连接钱包。",
             25))
 
@@ -221,8 +206,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Suspicious domain ending",
             f"'.{tld}' endings are cheap and very common on throwaway "
             "scam sites. Real brands rarely use them.",
-            f"'.{tld}' দিয়ে শেষ হওয়া domain সস্তা, আর ভুয়া scam site-এ "
-            "খুব বেশি দেখা যায়। আসল brand সাধারণত এগুলো ব্যবহার করে না।",
             f"「.{tld}」结尾的域名很便宜，在一次性诈骗网站上非常常见。真正的品牌很少使用。",
             15))
 
@@ -231,8 +214,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Too many subdomains",
             "The address stacks many names before the real domain. The "
             "real site is only the last part; the rest is decoration.",
-            "আসল domain-এর আগে অনেক নাম সাজানো আছে। আসল site শুধু "
-            "শেষের অংশটা, বাকিটা সাজানো।",
             "真实域名前面堆了很多名字。真正的网站只是最后那部分，前面都是装饰。",
             20))
 
@@ -246,8 +227,6 @@ def check_link(url: str) -> list[LinkFlag]:
                     "Lookalike brand domain",
                     f"This domain imitates '{brand}' but is not the real "
                     f"{' or '.join(domains)}. Check every letter yourself.",
-                    f"এই domain '{brand}'-এর মতো সাজানো, কিন্তু আসল "
-                    f"{' বা '.join(domains)} নয়। প্রতিটা অক্ষর নিজে মিলিয়ে দেখো।",
                     f"该域名在模仿「{brand}」，但并不是真正的 "
                     f"{' 或 '.join(domains)}。请逐个字母核对。",
                     45))
@@ -260,8 +239,6 @@ def check_link(url: str) -> list[LinkFlag]:
                     "Brand name hidden in an unrelated site",
                     "A famous brand name appears in the subdomain or page "
                     "path, but the real domain belongs to someone else.",
-                    "বিখ্যাত brand-এর নাম subdomain বা page-এর ঠিকানায় আছে, "
-                    "কিন্তু আসল domain অন্য কারো।",
                     "知名品牌的名字出现在子域名或页面路径里，但真实域名属于别人。",
                     40))
 
@@ -270,8 +247,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Free-hosting page (anyone can publish)",
             "Anyone can publish a page on this hosting in minutes, "
             "including scammers copying a real site's design.",
-            "এই hosting-এ যে কেউ মিনিটে page বানাতে পারে, আসল site-এর "
-            "design নকল করা scammer-ও।",
             "任何人都可以在这种免费托管上几分钟发布页面，包括抄袭真网站设计的骗子。",
             20))
 
@@ -284,8 +259,6 @@ def check_link(url: str) -> list[LinkFlag]:
             + ", ".join(sorted(set(lure_hits))[:3])
             + " in the address itself are bait: real sites do not need "
             "to promise 'claim/free/bonus' in their domain.",
-            "Address-এর ভিতরেই 'claim/free/bonus' জাতীয় লোভ দেখানো শব্দ "
-            "আছে। আসল site-এর domain-এ এসব লেখার দরকার হয় না।",
             "地址本身含有 claim/free/bonus 这类诱饵词。真正的网站不需要在域名里承诺这些。",
             15))
 
@@ -295,8 +268,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Messy domain name",
             "Real brand domains are short and clean. Many digits or "
             "hyphens usually mean a throwaway registration.",
-            "আসল brand-এর domain ছোট আর পরিষ্কার হয়। অনেক সংখ্যা বা "
-            "hyphen মানে সাধারণত অল্পদিনের ভুয়া registration।",
             "真正的品牌域名简短干净。很多数字或连字符通常意味着临时注册的假域名。",
             15))
 
@@ -305,8 +276,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Very long / random-looking address",
             "Unusually long addresses with random letter strings are "
             "often generated to dodge blocklists.",
-            "অস্বাভাবিক লম্বা, এলোমেলো অক্ষরের address সাধারণত blocklist "
-            "এড়াতে বানানো হয়।",
             "异常长、带随机字符串的地址，通常是为了躲避黑名单而生成的。",
             10))
 
@@ -318,7 +287,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Broken port in address",
             "The address contains an invalid port number, which normal "
             "website links do not have.",
-            "Address-এ ভুল port number আছে, সাধারণ website link-এ এমন থাকে না।",
             "地址中含有无效的端口号，普通网站链接不会这样。",
             20))
     if port and port not in (80, 443):
@@ -326,8 +294,6 @@ def check_link(url: str) -> list[LinkFlag]:
             "Unusual port number",
             f"The link forces port {port}. Normal websites use the "
             "standard port and do not show one.",
-            f"Link-এ জোর করে port {port} দেওয়া আছে। সাধারণ website-এ "
-            "port দেখানো থাকে না।",
             f"该链接强制使用 {port} 端口。普通网站使用标准端口，不会显示端口号。",
             20))
 

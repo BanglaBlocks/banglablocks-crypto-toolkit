@@ -1,8 +1,8 @@
 <h1 align="center">Redwanul Crypto Beginner Toolkit</h1>
 
-<p align="center"><strong>Crypto, explained simply &mdash; in English, Bangla, and Chinese.</strong></p>
+<p align="center"><strong>Crypto, explained simply &mdash; in English and Chinese.</strong></p>
 
-<p align="center">By <a href="https://x.com/RedwanulWeb3"><strong>Redwanul (@RedwanulWeb3)</strong></a> &mdash; from Bangladesh to the blockchain. Free and open source.</p>
+<p align="center">By <a href="https://x.com/RedwanulWeb3"><strong>Redwanul (@RedwanulWeb3)</strong></a> &mdash; free and open source.</p>
 
 <p align="center">
   <a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml"><img src="https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
@@ -14,15 +14,15 @@
   <img src="assets/social-preview.png" alt="Redwanul Crypto Beginner Toolkit" width="100%">
 </p>
 
-<p align="center"><strong>English</strong> &middot; <a href="README.bn.md">বাংলা</a> &middot; <a href="README.zh.md">中文</a> &middot; <a href="https://banglablocks.github.io/redwanul-crypto-toolkit/">Web demo</a> &middot; <a href="docs/faq.md">FAQ</a> &middot; <a href="docs/examples.md">Examples</a></p>
+<p align="center"><strong>English</strong> &middot; <a href="README.zh.md">中文</a> &middot; <a href="https://banglablocks.github.io/redwanul-crypto-toolkit/">Web demo</a> &middot; <a href="docs/faq.md">FAQ</a> &middot; <a href="docs/examples.md">Examples</a></p>
 
 Many beginners lose money not because crypto is hard, but because the language is confusing and scams look professional. This toolkit teaches the words, flags the scams, and explains new ideas like TapeOut's Proof of Design mining — with **no hype, no profit promises, and no financial advice**.
 
 ## Features
 
-- 📖 **Glossary (EN + বাংলা + 中文)** — 44 terms explained in one line each — basics, safety, and TapeOut vocabulary (NAND, LATCH, Circuit NFT, Proof of Design)
+- 📖 **Glossary (EN + 中文)** — 44 terms explained in one line each — basics, safety, and TapeOut vocabulary (NAND, LATCH, Circuit NFT, Proof of Design)
 - 🛡️ **Scam checker** — Paste any offer's text; 9 red-flag rules with a 0–100 risk score and plain-language explanations
-- 🔗 **Scam-link checker** — Paste any link; checks the address itself (offline, never visits it) for lookalike brand domains, hidden destinations and lure words, explained in EN + বাংলা + 中文
+- 🔗 **Scam-link checker** — Paste any link; checks the address itself (offline, never visits it) for lookalike brand domains, hidden destinations and lure words, explained in EN + 中文
 - 🎓 **Quiz** — Reproducible beginner quiz generated from the glossary — share a seed, same quiz for friends
 - 🔌 **Circuit basics** — NAND truth table + LATCH memory, the two blocks TapeOut designs are built from
 - 🧮 **Coin converter** — Offline coin → USDT arithmetic with strict input validation (no fake "live prices")
@@ -67,7 +67,7 @@ $ python -m redwanul_toolkit convert abc 50
 Error: amount must be a number, got 'abc'
 ```
 
-### Look up a term (English + Bangla + 中文)
+### Look up a term (English + 中文)
 
 ```bash
 $ python -m redwanul_toolkit glossary nand
@@ -136,10 +136,10 @@ Full beginner guide: [docs/tapeout-guide.md](docs/tapeout-guide.md).
 
 ## Documentation
 
-- [TapeOut & $BEM beginner guide](docs/tapeout-guide.md) — Proof of Design explained simply ([বাংলা](docs/tapeout-guide.bn.md) · [中文](docs/tapeout-guide.zh.md))
+- [TapeOut & $BEM beginner guide](docs/tapeout-guide.md) — Proof of Design explained simply ([中文](docs/tapeout-guide.zh.md))
 - [Web demo: 44-term glossary search, scam + link checkers with twin lights, converter, quiz, NAND/LATCH simulator, emission calculator](docs/index.html)
 - Printable safety poster: [PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
-- [Glossary](docs/glossary.md) · [বাংলা Glossary](docs/bangla-glossary.md) · [中文术语表](docs/glossary.zh.md)
+- [Glossary](docs/glossary.md) · [中文术语表](docs/glossary.zh.md)
 - [Scam safety checklist](docs/scam-checklist.md)
 
 ## Project structure
@@ -147,7 +147,7 @@ Full beginner guide: [docs/tapeout-guide.md](docs/tapeout-guide.md).
 ```
 redwanul_toolkit/
   converter.py   # validated coin -> USDT arithmetic (Decimal, no floats)
-  glossary.py    # 44 EN/BN/ZH terms with search + categories
+  glossary.py    # 44 EN/ZH terms with search + categories
   quiz.py        # reproducible quiz generated from the glossary
   circuit.py     # NAND truth table + SR latch basics
   scam.py        # red-flag rules engine + manual checklist
@@ -158,8 +158,7 @@ redwanul_toolkit/
 tests/
   test_toolkit.py
 docs/
-  tapeout-guide.md (+ .bn.md, .zh.md), glossary.md, bangla-glossary.md,
-  glossary.zh.md,
+  tapeout-guide.md (+ .zh.md), glossary.md, glossary.zh.md,
   scam-checklist.md, faq.md, examples.md, index.html (web demo + simulator)
 assets/
   social-preview.png, demo.gif, demo.png, architecture.png,
@@ -180,9 +179,8 @@ emission math, and every CLI command. CI runs them on Python 3.10–3.12.
 
 - [x] Beginner quiz mode (`redwanul-toolkit quiz`)
 - [x] Circuit-design basics: NAND truth table + LATCH memory (`redwanul-toolkit circuit`)
-- [x] Printable one-page safety poster (EN + Bangla + 中文): [PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
+- [x] Printable one-page safety poster (EN + 中文): [PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
 - [x] Animated demo GIF + interactive NAND/LATCH simulator in the web demo
-- [x] Full Bangla TapeOut guide ([docs/tapeout-guide.bn.md](docs/tapeout-guide.bn.md))
 - [x] Simplified Chinese README, TapeOut guide, and glossary ([README.zh.md](README.zh.md))
 - [x] Scam-link checker (`redwanul-toolkit link-check`) + interactive tabbed web demo
 - [ ] Translations contributed by the community

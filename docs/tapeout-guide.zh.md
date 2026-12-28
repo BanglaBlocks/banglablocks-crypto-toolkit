@@ -3,7 +3,7 @@
 *本文是 [Redwanul 加密新手工具包](../README.zh.md) 的一部分。仅供教育——
 不是投资建议，也没有价格预测。*
 
-[English](tapeout-guide.md) · [বাংলা](tapeout-guide.bn.md) · **中文**
+[English](tapeout-guide.md) · **中文**
 
 ## 一句话版本
 

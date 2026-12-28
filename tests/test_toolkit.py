@@ -32,7 +32,7 @@ class ConverterTests(unittest.TestCase):
 class GlossaryTests(unittest.TestCase):
     def test_every_term_is_complete(self):
         for term in TERMS:
-            self.assertTrue(term.name and term.english and term.bangla)
+            self.assertTrue(term.name and term.english and term.chinese)
             self.assertIn(term.category, categories())
 
     def test_no_duplicate_names(self):
@@ -149,12 +149,14 @@ class V2Tests(unittest.TestCase):
         self.assertEqual(main(["quiz", "--count", "3", "--answers"]), 0)
         self.assertEqual(main(["circuit"]), 0)
 
-    def test_web_demo_simulator_and_bangla_guide(self):
+    def test_web_demo_simulator_and_chinese_guide(self):
         root = pathlib.Path(__file__).resolve().parent.parent
         html = (root / "docs" / "index.html").read_text(encoding="utf-8")
         for marker in ("toggleNand", "function latch", "NAND(A,B)", "Q = 0"):
             self.assertIn(marker, html)
-        guide = (root / "docs" / "tapeout-guide.bn.md").read_text(encoding="utf-8")
+        self.assertFalse(any("\u0980" <= ch <= "\u09ff" for ch in html),
+                         "site must be English + Chinese only")
+        guide = (root / "docs" / "tapeout-guide.zh.md").read_text(encoding="utf-8")
         self.assertIn("Proof of Design", guide)
         self.assertIn("21,000,000", guide)
         for asset in ("demo.gif", "safety-poster.pdf"):
@@ -174,8 +176,7 @@ class ChineseLocalizationTests(unittest.TestCase):
     def test_chinese_docs_exist_and_link(self):
         root = pathlib.Path(__file__).resolve().parent.parent
         readme = (root / "README.zh.md").read_text(encoding="utf-8")
-        for marker in ("中文", "21,000,000", "7,200", "README.bn.md",
-                       "docs/tapeout-guide.zh.md", "docs/glossary.zh.md",
+        for marker in ("中文", "21,000,000", "7,200", "docs/tapeout-guide.zh.md", "docs/glossary.zh.md",
                        "assets/demo.gif"):
             self.assertIn(marker, readme)
         guide = (root / "docs" / "tapeout-guide.zh.md").read_text(encoding="utf-8")
@@ -219,10 +220,10 @@ class LinkCheckTests(unittest.TestCase):
         for url, expected in cases.items():
             self.assertIn(expected, {f.name for f in check_link(url)}, url)
 
-    def test_every_flag_is_trilingual_and_cli_works(self):
+    def test_every_flag_is_bilingual_and_cli_works(self):
         from redwanul_toolkit.linkcheck import check_link
         for flag in check_link("http://binance-login-verify.xyz/claim"):
-            self.assertTrue(flag.explanation and flag.bangla and flag.chinese)
+            self.assertTrue(flag.explanation and flag.chinese)
         self.assertEqual(
             main(["link-check", "http://binance-login-verify.xyz/claim"]), 0)
         self.assertEqual(main(["link-check", "https://www.binance.com"]), 0)

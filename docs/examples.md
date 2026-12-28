@@ -1,7 +1,7 @@
 # Examples & recipes
 
 ```bash
-# Learn one word, in English and Bangla
+# Learn one word, in English and Chinese
 python -m redwanul_toolkit glossary latch
 
 # Browse every safety term before trusting an offer

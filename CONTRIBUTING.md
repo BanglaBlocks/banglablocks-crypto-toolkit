@@ -7,8 +7,8 @@ most valuable contribution this project can receive.
 ## Ways to contribute
 
 - **Add a glossary term** in `redwanul_toolkit/glossary.py` with a one-line
-  English definition and a Bangla explanation.
-- **Improve a translation.** Natural, simple Bangla beats literal Bangla.
+  English definition and a Chinese explanation.
+- **Improve a translation.** Natural, simple Chinese beats literal translation.
 - **Add a scam pattern** to `redwanul_toolkit/scam.py` with a plain-language
   explanation, plus a test.
 - **Fix documentation** or add a beginner guide under `docs/`.

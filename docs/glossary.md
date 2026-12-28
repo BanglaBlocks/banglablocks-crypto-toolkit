@@ -1,6 +1,6 @@
 # Glossary (English)
 
-বাংলা: [bangla-glossary.md](bangla-glossary.md) · 中文: [glossary.zh.md](glossary.zh.md)
+中文: [glossary.zh.md](glossary.zh.md)
 
 Generated from `redwanul_toolkit/glossary.py` - edit the code, not this file.
 

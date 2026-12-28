@@ -26,14 +26,14 @@ _RULES: tuple[tuple[str, tuple[str, ...], str, int], ...] = (
     (
         "Guaranteed profit",
         ("guaranteed profit", "guaranteed return", "100% profit", "double your",
-         "risk-free", "risk free", "নিশ্চিত লাভ", "ডাবল"),
+         "risk-free", "risk free", ),
         "No honest investment can guarantee profit. This promise is the #1 scam sign.",
         35,
     ),
     (
         "Urgency pressure",
         ("act now", "only today", "limited time", "in 1 hour", "within an hour",
-         "hurry", "last chance", "এখনই", "আজকেই"),
+         "hurry", "last chance", ),
         "Scammers rush you so you cannot stop and verify.",
         15,
     ),
@@ -46,7 +46,7 @@ _RULES: tuple[tuple[str, tuple[str, ...], str, int], ...] = (
     (
         "Send-to-receive scheme",
         ("send 10", "send usdt", "send bnb", "send eth", "send btc",
-         "send and receive", "পাঠালে পাবেন", "পাঠাও"),
+         "send and receive", ),
         "Sending crypto to 'receive more back' is a classic theft pattern.",
         40,
     ),
