@@ -236,15 +236,48 @@ h1 .grad{background:linear-gradient(94deg,#00e6a3 0%,#38bdf8 52%,#a78bfa 100%);b
 .feature h3{font-family:'Space Grotesk','Noto Sans Bengali','Noto Sans SC',sans-serif;font-weight:700;font-size:1.16rem;letter-spacing:-.01em;margin:.8rem 0 0}
 .brand{font-family:'Bricolage Grotesque','Sora',sans-serif;font-size:1.32rem}
 @media(max-width:600px){h1{font-size:2.65rem}.feature{min-height:104px;padding:.95rem}.feature .icon{width:48px;height:48px;border-radius:15px}.feature h3{font-size:1.02rem}.social{padding:.5rem .85rem;font-size:.86rem}.socialrow{flex-wrap:nowrap;gap:.5rem}}
+
+/* ===== v2.2 TapeOut Campaign view ===== */
+.btn.campaign{display:inline-flex;align-items:center;gap:.6rem;background:linear-gradient(120deg,#f7c948,#e8a317);color:#2a1c00;box-shadow:0 12px 32px -10px rgba(247,201,72,.55)}
+.btn.campaign:hover{transform:translateY(-2px);box-shadow:0 18px 38px -10px rgba(247,201,72,.65)}
+.btn.campaign svg{flex:0 0 auto;border-radius:7px;box-shadow:0 2px 8px rgba(0,0,0,.35)}
+body[data-view="campaigns"] footer{display:none}
+.campfilters{display:flex;gap:.5rem;flex-wrap:wrap;margin:1rem 0 .4rem}
+.campsec{font-family:'JetBrains Mono',monospace;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin:1.8rem 0 .8rem;display:flex;align-items:center;gap:.7rem}
+.campsec:after{content:"";flex:1;height:1px;background:var(--line)}
+.campgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:1rem}
+.camp{position:relative;border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem 1.3rem;background:linear-gradient(165deg,#111a30,#0a101f 75%);display:flex;flex-direction:column;gap:.55rem;overflow:hidden}
+.camp:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--line)}
+.camp.st-live:before{background:linear-gradient(90deg,var(--accent),var(--accent2))}
+.camp.st-ending:before{background:linear-gradient(90deg,#f7c948,#f87171)}
+.camp.st-ongoing:before{background:linear-gradient(90deg,var(--accent2),#a78bfa)}
+.camp.st-ended{opacity:.72}
+.camp h3{margin:0;font-size:1.05rem;line-height:1.35}
+.camp .reward{font-family:'Sora',sans-serif;font-weight:800;font-size:1.18rem;letter-spacing:-.02em;background:linear-gradient(92deg,#f7c948,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
+.camp .meta{color:var(--muted);font-size:.88rem;line-height:1.55}
+.camp .meta b{color:var(--text);font-weight:600}
+.pill{display:inline-flex;align-items:center;gap:.4rem;font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;padding:.3rem .7rem;border-radius:999px;border:1px solid var(--line);color:var(--muted);width:fit-content}
+.pill .dot{width:8px;height:8px;border-radius:50%;background:currentColor}
+.pill.live{color:var(--accent);border-color:rgba(0,217,154,.55);background:rgba(0,217,154,.09)}
+.pill.live .dot{animation:pulseWarn 1.3s ease-in-out infinite;box-shadow:0 0 10px rgba(0,217,154,.9)}
+.pill.ending{color:#f7c948;border-color:rgba(247,201,72,.55);background:rgba(247,201,72,.09)}
+.pill.ending .dot{animation:pulseWarn .9s ease-in-out infinite;box-shadow:0 0 10px rgba(247,201,72,.9)}
+.pill.ongoing{color:var(--accent2);border-color:rgba(56,189,248,.5);background:rgba(56,189,248,.08)}
+.pill.ended{color:#8b98b3}
+.countdown{font-family:'JetBrains Mono',monospace;font-size:.92rem;font-weight:600;color:var(--accent);background:rgba(0,217,154,.08);border:1px dashed rgba(0,217,154,.45);border-radius:12px;padding:.55rem .8rem;text-align:center;font-variant-numeric:tabular-nums}
+.countdown.ending{color:#f7c948;background:rgba(247,201,72,.08);border-color:rgba(247,201,72,.5)}
+.camp .src{margin-top:auto;display:inline-flex;align-items:center;gap:.4rem;font-weight:700;font-size:.92rem;color:var(--accent2);text-decoration:none;padding-top:.3rem}
+.camp .src:hover{color:var(--accent)}
+.socialrow.bottom{margin:1.6rem 0 .4rem}
+@media(max-width:600px){.campgrid{grid-template-columns:1fr}.btn.campaign{padding:.75rem .95rem;font-size:.9rem}}
 </style></head><body><main>
 <nav><div class="brand" onclick="showView('home')" title="Home">Redwanul<span>.</span><svg class="brandlogo" width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:7px;flex:0 0 auto;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.5)"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg></div>
 <div class="langswitch" role="group" aria-label="Language / ভাষা / 语言"><button type="button" data-lang="en" onclick="applyLang('en',true)">EN</button><button type="button" data-lang="bn" onclick="applyLang('bn',true)">বাংলা</button><button type="button" data-lang="zh" onclick="applyLang('zh',true)">中文</button></div>
-<div class="links"><a href="#home" id="nav-home" onclick="showView('home');return false">Home</a><a href="#tools" id="nav-tools" onclick="showView('tools');return false">Tools</a><a href="#tapeout" id="nav-tapeout" onclick="showView('tapeout');return false">TapeOut</a></div></nav>
+<div class="links"><a href="#home" id="nav-home" onclick="showView('home');return false">Home</a><a href="#tools" id="nav-tools" onclick="showView('tools');return false">Tools</a><a href="#tapeout" id="nav-tapeout" onclick="showView('tapeout');return false">TapeOut</a><a href="#campaigns" id="nav-campaigns" onclick="showView('campaigns');return false">Campaigns</a></div></nav>
 <div class="view active" id="view-home">
 <header class="hero">
 <h1 data-i18n-html="heroTitle">Crypto, explained <span class="grad">simply.</span></h1>
-<div class="cta"><a class="btn primary" href="#tools" onclick="showView('tools');return false">Try the tools</a><a class="btn tapeout" href="#tapeout" onclick="showView('tapeout');return false"><svg width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:7px"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg><span class="tlabel"><span>TapeOut</span></span></a></div>
-<div class="socialrow"><a class="social x" href="https://x.com/RedwanulWeb3" target="_blank" rel="noopener" aria-label="X @RedwanulWeb3"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@RedwanulWeb3</span></a><a class="social tg" href="https://t.me/redwanul777" target="_blank" rel="noopener" aria-label="Telegram @redwanul777"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ffffff" opacity=".22"/><path fill="#fff" d="M17.472 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635Z" transform="translate(-1.2 .6) scale(.95)"/></svg><span>@redwanul777</span></a></div>
+<div class="cta"><a class="btn campaign" href="#campaigns" onclick="showView('campaigns');return false"><svg width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#f4f3ef"/><path transform="translate(212 260) scale(0.5882)" fill="#192b53" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg><span>TapeOut Campaign</span></a><a class="btn tapeout" href="#tapeout" onclick="showView('tapeout');return false"><svg width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:7px"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg><span class="tlabel"><span>TapeOut</span></span></a></div>
 </header>
 
 <section class="features reveal" aria-label="Features">
@@ -255,6 +288,7 @@ h1 .grad{background:linear-gradient(94deg,#00e6a3 0%,#38bdf8 52%,#a78bfa 100%);b
 <button class="feature" onclick="showTab('quiz',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.2c.3-1 1.4-1.7 2.8-1.7 1.7 0 3 1 3 2.4 0 1.9-2.9 2.1-2.9 3.9"/><circle cx="12.1" cy="16.4" r=".6" fill="#38bdf8" stroke="none"/></svg></div><h3>Quiz game</h3><span class="go">→</span></button>
 <button class="feature" onclick="showTab('circuit',true)"><div class="icon"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="url(#icg)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="icg" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#00e6a3"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><rect x="7" y="7" width="10" height="10" rx="2"/><rect x="10.2" y="10.2" width="3.6" height="3.6" rx=".8"/><path d="M9.5 7V3.5M14.5 7V3.5M9.5 20.5V17M14.5 20.5V17M7 9.5H3.5M7 14.5H3.5M20.5 9.5H17M20.5 14.5H17"/></svg></div><h3>Circuit simulator</h3><span class="go">→</span></button>
 </section>
+<div class="socialrow bottom"><a class="social x" href="https://x.com/RedwanulWeb3" target="_blank" rel="noopener" aria-label="X @RedwanulWeb3"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231 5.451-6.231Zm-1.161 17.52h1.833L7.084 4.126H5.117l11.966 15.644Z"/></svg><span>@RedwanulWeb3</span></a><a class="social tg" href="https://t.me/redwanul777" target="_blank" rel="noopener" aria-label="Telegram @redwanul777"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="12" fill="#ffffff" opacity=".22"/><path fill="#fff" d="M17.472 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635Z" transform="translate(-1.2 .6) scale(.95)"/></svg><span>@redwanul777</span></a></div>
 </div>
 
 <div class="view" id="view-tools">
@@ -410,6 +444,20 @@ Verified protocol parameters, simplified for learning — not a price prediction
 
 <p><small>Full toolkit: 44-term glossary, quiz, converter, scam checker, link checker, TapeOut explainer.</small></p>
 </div>
+
+<div class="view" id="view-campaigns">
+<button type="button" class="homebtn" onclick="showView('home')">← <span>Home</span></button>
+<div class="sechead"><span class="no">03 / CAMPAIGNS</span><h2>TapeOut Campaign</h2></div>
+<p style="color:var(--muted);max-width:62ch" id="campIntro">Every TapeOut ecosystem campaign in one place — live now, ongoing, and past. Rewards, deadlines and official source links.</p>
+<div class="campfilters" id="campFilters">
+<button class="chip on" data-cf="all" onclick="setCampFilter('all',this)">All</button>
+<button class="chip" data-cf="live" onclick="setCampFilter('live',this)">Live now</button>
+<button class="chip" data-cf="ongoing" onclick="setCampFilter('ongoing',this)">Ongoing</button>
+<button class="chip" data-cf="past" onclick="setCampFilter('past',this)">Past</button>
+</div>
+<div id="campList"></div>
+<p style="margin-top:1.6rem"><small id="campNote">Always confirm details on the official source before taking part. Education only — not financial advice.</small></p>
+</div>
 <footer><div class="cols">
 <div><b>Tools</b><br><a href="#tools" onclick="showTab('glossary',true);return false">Glossary</a><br><a href="#tools" onclick="showTab('scam',true);return false">Scam checker</a><br><a href="#tools" onclick="showTab('link',true);return false">Link checker</a><br><a href="#tools" onclick="showTab('converter',true);return false">Converter</a><br><a href="#tools" onclick="showTab('quiz',true);return false">Quiz</a></div>
 <div><b>Languages</b><br>English<br>বাংলা<br>中文</div>
@@ -425,7 +473,7 @@ let LANG=(function(){try{const s=localStorage.getItem('rw-lang');
   return n.indexOf('zh')===0?'zh':(n.indexOf('bn')===0?'bn':'en');})();
 const I18N={
 "Home":["হোম","主页"],"Tools":["টুলস","工具"],"Free · Open Source · 3 languages":["ফ্রি · ওপেন সোর্স · ৩টি ভাষা","免费 · 开源 · 三种语言"],
-"Try the tools":["টুলস ব্যবহার করো","试用工具"],"Proof of Design":["প্রুফ অব ডিজাইন","设计证明"],
+"Try the tools":["টুলস ব্যবহার করো","试用工具"],"TapeOut Campaign":["টেপআউট ক্যাম্পেইন","TapeOut 活动"],"Campaigns":["ক্যাম্পেইন","活动"],"Proof of Design":["প্রুফ অব ডিজাইন","设计证明"],
 "glossary terms":["শব্দের অর্থ","个术语"],"languages":["ভাষা","种语言"],"tests passing":["টেস্ট পাস","个测试通过"],"licensed":["লাইসেন্স","许可证"],
 "By":["তৈরি করেছেন","作者"],"· Docs:":["· ডকস:","· 文档："],
 "Glossary":["শব্দকোষ","术语表"],"44 terms, explained simply — tap to explore.":["৪৪টি শব্দ সহজভাবে বোঝানো — দেখতে ট্যাপ করো।","44 个术语，简单讲清 — 点击查看。"],
@@ -941,6 +989,80 @@ emission=function(){_emission();drawEmitChart(parseInt(document.getElementById('
 emission();
 
 
+
+/* ===== v2.2 TapeOut Campaign view ===== */
+const CAMPAIGNS=[
+{n:"TapeAI × SIMAN LABS Skill × Bot Creator Program",st:"ending",r:"50,000 TAI pool",w:"Dec 12–31, 2026 · ends 08:00 UTC+8",o:"@TapeAIAgent",u:"https://tapeai.store",d:"2026-12-31T00:00:00Z"},
+{n:"TapeOut Builder Camp Season 01",st:"live",r:"10,000 USDT grant pool",w:"Applications close Jan 11, 2027",o:"@TapeOutCF",u:"https://forms.gle/o1PuedsYyEwDryDx6",d:"2027-01-11T15:59:59Z"},
+{n:"TapeGit Holiday Giveaway — Git Push, Get a Gift",st:"live",r:"405 BEM · 2 BEM per project",w:"Deadline Jan 24, 2027 (UTC+8)",o:"@TapeOutCF",u:"https://tapegit.com",d:"2027-01-24T15:59:59Z"},
+{n:"TapeGit Open-Source Repositories — Daily BEM Donations",st:"ongoing",r:"Daily BEM + 20% fork revenue",w:"From Dec 24, 2026",o:"@Blonskr",u:"https://x.com/Blonskr/status/2135956958478971037"},
+{n:"Fab X Weekly Ecosystem Pool — $FAB Voting",st:"ongoing",r:"15% daily emission · 7,560/week",w:"From Dec 21, 2026",o:"@Fabx_global",u:"https://fabx.tech/en/deweb"},
+{n:"TapeLaunch × Fab X DeWeb Builder AI Credits",st:"ongoing",r:"Free AI credits + pool",w:"From Dec 21, 2026",o:"@TapeLaunch",u:"https://x.com/TapeLaunch/status/2134953164642382258"},
+{n:"TapeRelay Communication Node Registration",st:"ongoing",r:"Official node listing",w:"From Dec 19, 2026",o:"@Blonskr",u:"https://x.com/Blonskr/status/2134138654545334440"},
+{n:"TapeOut Circuit Challenge — Daily Puzzles",st:"ongoing",r:"Leaderboard",w:"From Dec 18, 2026",o:"@Kevin_ZX0",u:"https://tapecircuit.pages.dev/"},
+{n:"One City One Table EP.04 — Shenzhen Meetup",st:"ended",r:"Community meetup",w:"Dec 27, 2026",o:"@FelixWu88888",u:"https://x.com/FelixWu88888/status/2134566505241309415"},
+{n:"EmberWorldX Giveaway",st:"ended",r:"100 USDT",w:"Winners Dec 25, 2026",o:"@yaowenjiaozi_",u:"https://x.com/yaowenjiaozi_/status/2135968047039184987"},
+{n:"TapeOut Ecosystem Building Award",st:"ended",r:"2,000 BEM",w:"Announced Dec 25, 2026",o:"@Blonskr",u:"https://x.com/Blonskr/status/2136387502143586369"},
+{n:"Builder Camp EP.09 — X Spaces",st:"ended",r:"Community Spaces",w:"Dec 24, 2026",o:"@SIMANLABS",u:"https://x.com/i/spaces/1gqroQzvKmqrJX"},
+{n:"Developer Grants",st:"ended",r:"1,500 BEM (15 × 100)",w:"Dec 24, 2026",o:"@TapeOutCF",u:"https://x.com/TapeOutCF/status/2136019750920565225"},
+{n:"SIMAN LABS × TapeXNOME Giveaway",st:"ended",r:"Giveaway",w:"Winners Dec 22, 2026",o:"@SIMANLABS",u:"https://x.com/SIMANLABS/status/2135349720474087853"},
+{n:"X Layer × TapeOut Accelerate Hackathon",st:"ended",r:"100,000 USDT",w:"Winners Dec 23, 2026",o:"@XLayerOfficial",u:"https://web3.okx.com/xlayer/hackathon-voting"},
+{n:"TapeOut Hacker House #01 — Malaysia",st:"ended",r:"Hacker house · signup closed",w:"Event Jan 11–15, 2027",o:"@BruceBlue",u:"https://x.com/BruceBlue/status/2134234382403792953"},
+{n:"AlephTape Livestream Giveaway",st:"ended",r:"5 × 1 BEM",w:"Dec 17, 2026",o:"@alephtape",u:"https://x.com/alephtape/status/2133532659615944957"},
+{n:"TapeRelay Open-Source Example Incentive",st:"ended",r:"140 BEM",w:"Nov 23 – Dec 14, 2026",o:"@TapeOutCF",u:"https://x.com/TapeOutCF/status/2132813922092888143"}];
+const CAMP_T={
+ en:{live:"Live",ending:"Ending soon",ongoing:"Ongoing",ended:"Ended",now:"Now — live campaigns",on:"Ongoing",past:"Past campaigns",src:"Official source",by:"By",left:"left",endedTxt:"Ended",
+  intro:"Every TapeOut ecosystem campaign in one place — live now, ongoing, and past. Rewards, deadlines and official source links.",
+  note:"Always confirm details on the official source before taking part. Education only — not financial advice.",
+  filters:{all:"All",live:"Live now",ongoing:"Ongoing",past:"Past"}},
+ bn:{live:"লাইভ",ending:"শেষ হতে চলেছে",ongoing:"চলমান",ended:"শেষ",now:"এখন — লাইভ ক্যাম্পেইন",on:"চলমান",past:"আগের ক্যাম্পেইন",src:"অফিসিয়াল সূত্র",by:"আয়োজক",left:"বাকি",endedTxt:"শেষ",
+  intro:"TapeOut ecosystem-এর সব ক্যাম্পেইন এক জায়গায় — এখন লাইভ, চলমান, আর আগেরগুলো। Reward, deadline আর অফিসিয়াল লিংক সহ।",
+  note:"অংশ নেওয়ার আগে অফিসিয়াল সূত্রে details যাচাই করো। শুধু শিক্ষার জন্য — আর্থিক পরামর্শ নয়।",
+  filters:{all:"সব",live:"এখন লাইভ",ongoing:"চলমান",past:"আগের"}},
+ zh:{live:"进行中",ending:"即将结束",ongoing:"持续进行",ended:"已结束",now:"现在 — 进行中的活动",on:"持续进行",past:"往期活动",src:"官方来源",by:"主办方",left:"剩余",endedTxt:"已结束",
+  intro:"TapeOut 生态的所有活动都在这里 — 正在进行、持续进行和往期活动，含奖励、截止日期和官方链接。",
+  note:"参加前请务必在官方来源核实详情。仅供学习 — 不是投资建议。",
+  filters:{all:"全部",live:"进行中",ongoing:"持续进行",past:"往期"}}};
+let campFilter='all';
+function campCard(c){
+  const t=CAMP_T[LANG];
+  let h='<article class="camp st-'+c.st+'"><span class="pill '+c.st+'"><span class="dot"></span>'+t[c.st]+'</span>'
+    +'<h3>'+c.n+'</h3><div class="reward">'+c.r+'</div>'
+    +'<div class="meta">🗓 '+c.w+'<br>'+t.by+' <b>'+c.o+'</b></div>';
+  if(c.d)h+='<div class="countdown'+(c.st==='ending'?' ending':'')+'" data-deadline="'+c.d+'">…</div>';
+  h+='<a class="src" href="'+c.u+'" target="_blank" rel="noopener">'+t.src+' ↗</a></article>';
+  return h;
+}
+function renderCampaigns(){
+  const t=CAMP_T[LANG],el=document.getElementById('campList');if(!el)return;
+  document.getElementById('campIntro').textContent=t.intro;
+  document.getElementById('campNote').textContent=t.note;
+  document.querySelectorAll('#campFilters .chip').forEach(b=>{b.textContent=t.filters[b.dataset.cf];});
+  const groups=[['live',t.now,c=>c.st==='live'||c.st==='ending'],
+                ['ongoing',t.on,c=>c.st==='ongoing'],
+                ['past',t.past,c=>c.st==='ended']];
+  el.innerHTML=groups.filter(g=>campFilter==='all'||campFilter===g[0])
+    .map(g=>{const items=CAMPAIGNS.filter(g[2]);
+      return items.length?'<div class="campsec">'+g[1]+' · '+items.length+'</div><div class="campgrid">'+items.map(campCard).join('')+'</div>':'';}).join('');
+  tickCountdowns();
+}
+function setCampFilter(f,btn){
+  campFilter=f;
+  document.querySelectorAll('#campFilters .chip').forEach(b=>b.classList.toggle('on',b===btn));
+  renderCampaigns();
+}
+function tickCountdowns(){
+  const t=CAMP_T[LANG],now=Date.now();
+  document.querySelectorAll('.countdown[data-deadline]').forEach(el=>{
+    let ms=new Date(el.dataset.deadline).getTime()-now;
+    if(ms<=0){el.textContent=t.endedTxt;return;}
+    const d=Math.floor(ms/864e5),h=Math.floor(ms/36e5)%24,m=Math.floor(ms/6e4)%60,sec=Math.floor(ms/1e3)%60;
+    el.textContent='⏳ '+d+'d '+String(h).padStart(2,'0')+':'+String(m).padStart(2,'0')+':'+String(sec).padStart(2,'0')+' '+t.left;
+  });
+}
+setInterval(tickCountdowns,1000);
+renderCampaigns();
+
 /* Apply one language to the whole UI. Manual choice is remembered;
    first visit follows the browser language (zh* -> 中文, bn* -> বাংলা). */
 function applyLang(lang,save){
@@ -952,7 +1074,7 @@ function applyLang(lang,save){
   document.querySelectorAll('.langswitch button').forEach(b=>{
     b.classList.toggle('on',b.dataset.lang===lang);
     b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});
-  const skipSel='#termList,#quizBox,.status,.result,#gbTable,#sigSvg,#emitChart,.langswitch,script,style';
+  const skipSel='#termList,#quizBox,.status,.result,#gbTable,#sigSvg,#emitChart,#campList,#campIntro,#campNote,#campFilters,.langswitch,script,style';
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   for(const node of nodes){
@@ -974,11 +1096,11 @@ function applyLang(lang,save){
   if(quizQs.length)showQuizQ();
   convert();emission();renderGate();
   document.getElementById('latchmsg').textContent=S().latchDefault;
-  check(false);checkLink(false);
+  check(false);checkLink(false);renderCampaigns();
   setTimeout(moveIndicator,60);
 }
 applyLang(LANG,false);
 (function(){const v=(location.hash||'').replace('#','');
-  if(v==='tools'||v==='tapeout')showView(v);})();
+  if(v==='tools'||v==='tapeout'||v==='campaigns')showView(v);})();
 
 </script></main></body></html>
