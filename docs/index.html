@@ -60,7 +60,7 @@ small{color:var(--muted)}a{color:var(--accent2)}
 .term:hover{border-color:rgba(56,189,248,.55);transform:translateX(4px)}
 .term b{letter-spacing:-.01em}.term p{margin:.25rem 0;color:var(--muted);font-size:.93rem}
 .meter{height:10px;border-radius:99px;background:#0a0f1f;border:1px solid var(--line);overflow:hidden;margin:.6rem 0}
-.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--warn),var(--bad));transition:width .7s cubic-bezier(.22,.8,.3,1)}
+.meter{height:16px}.meter i{display:block;height:100%;width:0;border-radius:99px;background:var(--accent);transition:width .8s cubic-bezier(.22,.8,.3,1),background .35s}
 .result{white-space:pre-line;min-height:3.2rem;border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:.9rem 1rem;margin:.6rem 0}
 .hint{color:var(--accent);font-weight:600;font-size:.93rem;margin:.45rem 0 0}
 .status{display:flex;gap:1rem;align-items:center;border:2px solid var(--line);border-radius:16px;padding:1rem 1.1rem;margin:.8rem 0;background:var(--panel2)}
@@ -80,6 +80,18 @@ small{color:var(--muted)}a{color:var(--accent2)}
 @keyframes glowRed{0%,100%{box-shadow:0 0 12px rgba(248,113,113,.45)}50%{box-shadow:0 0 38px rgba(248,113,113,.95)}}
 @keyframes pulseRed{0%,100%{box-shadow:0 0 10px rgba(248,113,113,.6);transform:scale(1)}50%{box-shadow:0 0 34px rgba(248,113,113,1);transform:scale(1.09)}}
 @keyframes pulseWarn{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
+.lights{display:flex;gap:.7rem;flex:0 0 auto}
+.light{width:58px;text-align:center;font-size:.72rem;font-weight:700;color:var(--muted)}
+.light .bulb{width:54px;height:54px;margin:0 auto .25rem;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.55rem;font-weight:800;border:2px solid var(--line);background:#0a0f1f;opacity:.28;filter:grayscale(.8);transition:all .35s}
+.light.green .bulb{color:#03231a}
+.light.red .bulb{color:#3d0606}
+.light.green.lit{color:var(--accent)}
+.light.green.lit .bulb{background:radial-gradient(circle at 35% 30%,#7dffd4,var(--accent) 65%);opacity:1;filter:none;border-color:var(--accent);box-shadow:0 0 28px rgba(0,200,140,.95),0 0 60px rgba(0,200,140,.45);animation:pulseWarn 1.4s ease-in-out infinite}
+.light.red.lit{color:var(--bad)}
+.light.red.lit .bulb{background:radial-gradient(circle at 35% 30%,#ffb3b3,var(--bad) 65%);opacity:1;filter:none;border-color:var(--bad);animation:pulseRed .7s ease-in-out infinite}
+.bigpct{flex:0 0 auto;font-size:2.2rem;font-weight:800;letter-spacing:-.03em;font-variant-numeric:tabular-nums;line-height:1}
+.status.good .bigpct{color:var(--accent)}.status.warn .bigpct{color:var(--warn)}.status.bad .bigpct{color:var(--bad)}
+@media(max-width:600px){.status{flex-wrap:wrap}.bigpct{font-size:1.8rem}}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.shown{opacity:1;transform:none}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0 0}
@@ -227,21 +239,31 @@ renderTerms(terms);
 
 /* Big clear status banner: green tick = looks OK, yellow = careful,
    glowing red = danger. Shown for every result, including score 0. */
-function setStatus(id,score,noun){
+function setStatus(id,score,noun,meterId){
   const el=document.getElementById(id);if(!el)return;
-  if(score===null){el.hidden=true;el.innerHTML='';return;}
-  let cls,icon,title,sub;
-  if(score===0){cls='good';icon='✓';
-    title='Looks OK — Bhalo '+noun+' mone hocche ✓ 看起来没问题';
-    sub='Risk score 0/100. Tobu 100% guarantee na — official address nije type korai safest. (No warning signs found, but never a guarantee.)';}
-  else if(score<50){cls='warn';icon='⚠';
-    title='Be careful — Sabdhane! ⚠ 小心';
-    sub='Risk score '+score+'/100. Kichu warning sign ache — niche dekho, wallet connect koro na. (Some warning signs — check below.)';}
-  else{cls='bad';icon='🚨';
-    title='DANGER — Bipod! 🚨 危险';
-    sub='Risk score '+score+'/100. Ei '+noun+'-e jeyo na, wallet connect koro na, password dio na! (Do not open it, connect a wallet, or type a password.)';}
+  const meter=meterId?document.getElementById(meterId):null;
+  if(score===null){el.hidden=true;el.innerHTML='';if(meter)meter.style.width='0%';return;}
+  let cls,title,sub,fill,barColor,pctLabel;
+  if(score===0){cls='good';fill=100;barColor='var(--accent)';pctLabel='100%';
+    title='✓ Looks OK — Bhalo '+noun+' mone hocche ✓ 看起来没问题';
+    sub='Green light jolche! Risk score 0/100. Tobu 100% guarantee na — official address nije type korai safest.';}
+  else if(score<50){cls='warn';fill=score;barColor='var(--warn)';pctLabel=score+'%';
+    title='⚠ Be careful — Sabdhane! ⚠ 小心';
+    sub='Risk score '+score+'/100 — kichu warning sign ache, niche dekho. Wallet connect koro na.';}
+  else{cls='bad';fill=score;barColor='var(--bad)';pctLabel=score+'%';
+    title='🚨 DANGER — Bipod! Lal light jolche! 🚨 危险';
+    sub='Risk score '+score+'/100. Ei '+noun+'-e jeyo na, wallet connect koro na, password dio na!';}
   el.className='status '+cls;el.hidden=false;
-  el.innerHTML='<div class="bigicon">'+icon+'</div><div><div class="statustitle">'+title+'</div><div class="statussub">'+sub+'</div></div>';
+  el.innerHTML=
+    '<div class="lights">'+
+      '<div class="light green'+(cls==='good'?' lit':'')+'"><div class="bulb">✓</div>Bhalo</div>'+
+      '<div class="light red'+(cls!=='good'?' lit':'')+'"><div class="bulb">🚨</div>Kharap</div>'+
+    '</div>'+
+    '<div style="flex:1 1 180px"><div class="statustitle">'+title+'</div><div class="statussub">'+sub+'</div></div>'+
+    '<div class="bigpct">'+pctLabel+'</div>';
+  if(meter){meter.style.background=barColor;
+    /* animate from current width to the proportional fill */
+    requestAnimationFrame(()=>{meter.style.width=fill+'%';});}
 }
 
 /* Scam-offer checker */
@@ -251,16 +273,15 @@ const rules=[["guaranteed profit",35,"Guaranteed profit"],["double your",35,"Gua
 ["claim free",20,"Free claim pressure"],["admin will dm",25,"Fake admin DM"],
 ["unlock fee",35,"Unlock fee"]];
 function check(scroll){const raw=document.getElementById('offer').value.trim();
-if(!raw){setStatus('scamStatus',null);document.getElementById('scamMeter').style.width='0%';
+if(!raw){setStatus('scamStatus',null,'offer','scamMeter');document.getElementById('scamMeter').style.width='0%';
 document.getElementById('result').textContent='Result ekhane dekhabe. Uporer box-e offer paste koro — risk score automatic chole asbe.\n(Your result will appear here automatically when you paste.)';return;}
 const t=raw.toLowerCase();
 let score=0,names=[];for(const[p,s,n]of rules){if(t.includes(p)&&!names.includes(n)){names.push(n);score+=s;}}
 score=Math.min(100,score);
-document.getElementById('scamMeter').style.width=score+'%';
 document.getElementById('result').textContent=names.length?
 ("WARNING: "+names.join(", ")+" - risk score "+score+"/100. Do not send money or connect your wallet."):
 "No known red flags found. That is not a guarantee of safety.";
-setStatus('scamStatus',score,'offer');if(scroll)showResult('scamStatus');}
+setStatus('scamStatus',score,'offer','scamMeter');if(scroll)showResult('scamStatus');}
 
 /* Scam-link checker — mirrors redwanul_toolkit/linkcheck.py, offline only */
 const OFFICIAL={binance:["binance.com"],coinbase:["coinbase.com"],metamask:["metamask.io"],
@@ -281,11 +302,11 @@ for(let j=1;j<=b.length;j++){const cur=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]
 return row[b.length];}
 function checkLink(scroll){
   const raw=document.getElementById('linkInput').value.trim();
-  if(!raw){setStatus('linkStatus',null);document.getElementById('linkMeter').style.width='0%';
+  if(!raw){setStatus('linkStatus',null,'link','linkMeter');document.getElementById('linkMeter').style.width='0%';
     document.getElementById('linkResult').textContent='Result ekhane dekhabe. Uporer box-e link paste koro — risk score automatic chole asbe.\n(Your result will appear here automatically when you paste a link.)';return;}
   const out=document.getElementById('linkResult'),meter=document.getElementById('linkMeter');
   let u;try{u=new URL(raw.includes('://')?raw:'https://'+raw);}catch(e){
-    meter.style.width='0%';setStatus('linkStatus',25,'link');out.textContent='That does not look like a link. Paste the full address.';if(scroll)showResult('linkStatus');return;}
+    meter.style.width='0%';setStatus('linkStatus',25,'link','linkMeter');out.textContent='That does not look like a link. Paste the full address.';if(scroll)showResult('linkStatus');return;}
   const host=u.hostname.toLowerCase(),path=u.pathname.toLowerCase();
   const labels=host.split('.');
   let registrable=labels.slice(-2).join('.'),main=labels[labels.length-2]||labels[0];
@@ -317,13 +338,12 @@ function checkLink(scroll){
   if(raw.length>120||/\/[a-z0-9]{24,}/.test(path))add(10,'Very long / random-looking address');
   if(u.port&&!['80','443'].includes(u.port))add(20,'Unusual port number ('+u.port+')');
   const score=Math.min(100,flags.reduce((a,f)=>a+f[0],0));
-  meter.style.width=score+'%';
   out.textContent=flags.length?
     'WARNING: '+flags.length+' warning sign(s) — risk score '+score+'/100\n'+
     flags.map(f=>'• '+f[1]).join('\n')+
     '\nDo not connect your wallet or type a password here. Verify the address letter by letter.':
     'No known warning signs in this address — risk score 0/100.\nThat is not a guarantee of safety. Type official addresses yourself.';
-  setStatus('linkStatus',score,'link');if(scroll)showResult('linkStatus');
+  setStatus('linkStatus',score,'link','linkMeter');if(scroll)showResult('linkStatus');
 }
 
 /* Foolproof checking: run automatically on paste/typing (debounced),
