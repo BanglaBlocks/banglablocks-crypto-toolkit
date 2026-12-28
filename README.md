@@ -137,7 +137,7 @@ Full beginner guide: [docs/tapeout-guide.md](docs/tapeout-guide.md).
 ## Documentation
 
 - [TapeOut & $BEM beginner guide](docs/tapeout-guide.md) — Proof of Design explained simply ([বাংলা](docs/tapeout-guide.bn.md) · [中文](docs/tapeout-guide.zh.md))
-- [Web demo: tabbed glossary, scam checker, link checker, NAND/LATCH simulator](docs/index.html)
+- [Web demo: 44-term glossary search, scam + link checkers with twin lights, converter, quiz, NAND/LATCH simulator, emission calculator](docs/index.html)
 - Printable safety poster: [PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
 - [Glossary](docs/glossary.md) · [বাংলা Glossary](docs/bangla-glossary.md) · [中文术语表](docs/glossary.zh.md)
 - [Scam safety checklist](docs/scam-checklist.md)
