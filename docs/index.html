@@ -209,6 +209,7 @@ nav{flex-wrap:wrap}
    Android GPUs paint a black/blank screen on tap. Paint instantly. */
 .homebtn{display:inline-flex;align-items:center;gap:.45rem;margin:1rem 0 .2rem;padding:.62rem 1.25rem;border-radius:999px;border:1.5px solid rgba(0,217,154,.65);background:rgba(0,217,154,.10);color:var(--accent);font:inherit;font-weight:700;font-size:.98rem;cursor:pointer}
 .homebtn:active{background:rgba(0,217,154,.25)}
+body[data-view="tools"] footer,body[data-view="tapeout"] footer{display:none}
 .brand{cursor:pointer}
 nav .links a.on{color:var(--accent);font-weight:700}
 .hero{padding:2.6rem 0 1.4rem}
@@ -570,6 +571,7 @@ function scamName(n){return LANG==='en'?n:(SCAM_NAMES[n]?SCAM_NAMES[n][LANG==='b
    fades the matching tool panel in. */
 function showView(name){
   if(!document.getElementById('view-'+name))name='home';
+  document.body.dataset.view=name;
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
   document.querySelectorAll('nav .links a').forEach(a=>a.classList.toggle('on',a.id==='nav-'+name));
   window.scrollTo(0,0);
