@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.1
+
+- Tools view restructured: tapping Tools now shows only the six
+  tool cards (custom SVG icon + name, like the home page) — the
+  horizontal tab bar is gone. Tapping a card opens that one tool
+  alone with Back to Tools + Home buttons; home cards open the
+  tool panel directly. Card names and Back button localized
+  EN/বাংলা/中文. Fixed duplicate SVG gradient ids so card icons
+  render in every view.
+
 ## 2.2.0
 
 - New TapeOut Campaign view: all 18 researched ecosystem campaigns
