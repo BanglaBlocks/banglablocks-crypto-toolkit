@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.5.3
+
+- Web demo status design: twin indicator lights side by side — the
+  green light glows for a good result, the red light glows (pulsing)
+  for a bad one, the other stays dim — plus a proportional fill bar
+  (full green when good, red filled by how bad it is, full red at
+  worst) and a big percentage number. Applied to both checkers;
+  logic and risk scores unchanged.
+
 ## 1.5.2
 
 - Web demo: big clear status banner on both checkers — green ✓
