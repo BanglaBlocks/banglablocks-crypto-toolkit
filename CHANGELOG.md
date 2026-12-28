@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.1.4
+
+- Added the real TapeOut bowtie logo beside the "Redwanul."
+  wordmark in the top nav/header.
+
 ## 2.1.3
 
 - Replaced the generic chip icon on the TapeOut button with the
