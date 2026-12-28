@@ -1,0 +1,21 @@
+name: tests
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        python-version: ["3.10", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run unit tests and doctests
+        run: |
+          python -m unittest discover -s tests -v
+          python -c "import doctest, redwanul_toolkit.converter, redwanul_toolkit.glossary, redwanul_toolkit.scam, redwanul_toolkit.tapeout, redwanul_toolkit.circuit, redwanul_toolkit.quiz; [doctest.testmod(m, raise_on_error=True) for m in (redwanul_toolkit.converter, redwanul_toolkit.glossary, redwanul_toolkit.scam, redwanul_toolkit.tapeout, redwanul_toolkit.circuit, redwanul_toolkit.quiz)]"
