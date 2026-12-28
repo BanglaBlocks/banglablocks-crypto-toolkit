@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.1.3
+
+- Replaced the generic chip icon on the TapeOut button with the
+  real TapeOut logo (official mark from tapeout.net: navy bowtie
+  of two outlined chevrons on cream), also shown in the TapeOut
+  view header.
+
 ## 2.1.2
 
 - Removed the GitHub entry points from the website (hero
