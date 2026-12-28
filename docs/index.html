@@ -210,7 +210,7 @@ nav{flex-wrap:wrap}
 .homebtn{display:inline-flex;align-items:center;gap:.45rem;margin:1rem 0 .2rem;padding:.62rem 1.25rem;border-radius:999px;border:1.5px solid rgba(0,217,154,.65);background:rgba(0,217,154,.10);color:var(--accent);font:inherit;font-weight:700;font-size:.98rem;cursor:pointer}
 .homebtn:active{background:rgba(0,217,154,.25)}
 body[data-view="tools"] footer,body[data-view="tapeout"] footer{display:none}
-.brand{cursor:pointer}
+.brand{cursor:pointer;display:inline-flex;align-items:center;gap:.45rem}
 nav .links a.on{color:var(--accent);font-weight:700}
 .hero{padding:2.6rem 0 1.4rem}
 @media(max-width:600px){.hero{padding:1.2rem 0 .4rem}h1{font-size:2.35rem}.cta{margin-bottom:.9rem}.langs{margin-top:.7rem;font-size:.85rem}.features{margin:.8rem 0 .2rem;gap:.55rem}.feature{padding:.8rem}.feature .icon{width:34px;height:34px;font-size:1.05rem}.feature h3{margin:.45rem 0 .2rem;font-size:.94rem}.feature p{font-size:.8rem;line-height:1.4}footer{padding:1.2rem 0 0;margin-top:1.2rem}footer .cols{display:none}}
@@ -220,7 +220,7 @@ nav .links a.on{color:var(--accent);font-weight:700}
 .btn.tapeout .tlabel{display:flex;flex-direction:column;line-height:1.15}
 .btn.tapeout .tsub{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7ee8c3}
 </style></head><body><main>
-<nav><div class="brand" onclick="showView('home')" title="Home">Redwanul<span>.</span></div>
+<nav><div class="brand" onclick="showView('home')" title="Home">Redwanul<span>.</span><svg width="22" height="22" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:5px;flex:0 0 auto"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg></div>
 <div class="langswitch" role="group" aria-label="Language / ভাষা / 语言"><button type="button" data-lang="en" onclick="applyLang('en',true)">EN</button><button type="button" data-lang="bn" onclick="applyLang('bn',true)">বাংলা</button><button type="button" data-lang="zh" onclick="applyLang('zh',true)">中文</button></div>
 <div class="links"><a href="#home" id="nav-home" onclick="showView('home');return false">Home</a><a href="#tools" id="nav-tools" onclick="showView('tools');return false">Tools</a><a href="#tapeout" id="nav-tapeout" onclick="showView('tapeout');return false">TapeOut</a></div></nav>
 <div class="view active" id="view-home">
