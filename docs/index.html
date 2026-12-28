@@ -214,6 +214,11 @@ body[data-view="tools"] footer,body[data-view="tapeout"] footer{display:none}
 nav .links a.on{color:var(--accent);font-weight:700}
 .hero{padding:2.6rem 0 1.4rem}
 @media(max-width:600px){.hero{padding:1.2rem 0 .4rem}h1{font-size:2.35rem}.cta{margin-bottom:.9rem}.langs{margin-top:.7rem;font-size:.85rem}.features{margin:.8rem 0 .2rem;gap:.55rem}.feature{padding:.8rem}.feature .icon{width:34px;height:34px;font-size:1.05rem}.feature h3{margin:.45rem 0 .2rem;font-size:.94rem}.feature p{font-size:.8rem;line-height:1.4}footer{padding:1.2rem 0 0;margin-top:1.2rem}footer .cols{display:none}}
+.btn.tapeout{display:inline-flex;align-items:center;gap:.65rem;background:linear-gradient(135deg,#101c2e,#0b1424);border:1px solid rgba(0,230,163,.45);color:#eafff6;box-shadow:0 12px 32px -12px rgba(0,230,163,.45),inset 0 1px 0 rgba(255,255,255,.08);text-align:left}
+.btn.tapeout:hover{transform:translateY(-2px);border-color:#00e6a3;box-shadow:0 18px 38px -12px rgba(0,230,163,.6)}
+.btn.tapeout svg{flex:0 0 auto;filter:drop-shadow(0 0 6px rgba(0,230,163,.55))}
+.btn.tapeout .tlabel{display:flex;flex-direction:column;line-height:1.15}
+.btn.tapeout .tsub{font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:#7ee8c3}
 </style></head><body><main>
 <nav><div class="brand" onclick="showView('home')" title="Home">Redwanul<span>.</span></div>
 <div class="langswitch" role="group" aria-label="Language / ভাষা / 语言"><button type="button" data-lang="en" onclick="applyLang('en',true)">EN</button><button type="button" data-lang="bn" onclick="applyLang('bn',true)">বাংলা</button><button type="button" data-lang="zh" onclick="applyLang('zh',true)">中文</button></div>
@@ -221,8 +226,8 @@ nav .links a.on{color:var(--accent);font-weight:700}
 <div class="view active" id="view-home">
 <header class="hero">
 <h1 data-i18n-html="heroTitle">Crypto, explained <span class="grad">simply.</span></h1>
-<div class="cta"><a class="btn primary" href="#tools" onclick="showView('tools');return false">Try the tools</a></div>
-<p class="langs">By <a href="https://x.com/RedwanulWeb3">Redwanul (@RedwanulWeb3)</a> &middot; Docs: <a href="../README.md">English</a> &middot; <a href="../README.bn.md">বাংলা</a> &middot; <a href="../README.zh.md">中文</a></p>
+<div class="cta"><a class="btn primary" href="#tools" onclick="showView('tools');return false">Try the tools</a><a class="btn tapeout" href="#tapeout" onclick="showView('tapeout');return false"><svg width="26" height="26" viewBox="0 0 48 48" fill="none" aria-hidden="true"><rect x="13" y="13" width="22" height="22" rx="4" fill="#06281e" stroke="#00e6a3" stroke-width="2.5"/><rect x="20" y="20" width="8" height="8" rx="1.5" fill="#00e6a3"/><path d="M18 13V6M24 13V6M30 13V6M18 42v-7M24 42v-7M30 42v-7M13 18H6M13 24H6M13 30H6M42 18h-7M42 24h-7M42 30h-7" stroke="#00e6a3" stroke-width="2.5" stroke-linecap="round"/><circle cx="6" cy="24" r="2" fill="#7ee8c3"/><circle cx="42" cy="24" r="2" fill="#7ee8c3"/></svg><span class="tlabel"><span>TapeOut</span><span class="tsub">Proof of Design</span></span></a></div>
+<p class="langs">By <a href="https://x.com/RedwanulWeb3">Redwanul (@RedwanulWeb3)</a> &middot; English &middot; বাংলা &middot; 中文</p>
 </header>
 
 <section class="features reveal" aria-label="Features">
@@ -386,13 +391,12 @@ previous bit — that holding is the memory.</small></div>
 <small>Approximate teaching model: 7,200/day at first, halving roughly every 4 years, 21M hard cap.
 Verified protocol parameters, simplified for learning — not a price prediction, not financial advice.</small></div>
 
-<p><small>Full toolkit (44-term glossary, quiz, converter, scam checker, link checker, TapeOut explainer):
-<a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></small></p>
+<p><small>Full toolkit: 44-term glossary, quiz, converter, scam checker, link checker, TapeOut explainer.</small></p>
 </div>
 <footer><div class="cols">
 <div><b>Tools</b><br><a href="#tools" onclick="showTab('glossary',true);return false">Glossary</a><br><a href="#tools" onclick="showTab('scam',true);return false">Scam checker</a><br><a href="#tools" onclick="showTab('link',true);return false">Link checker</a><br><a href="#tools" onclick="showTab('converter',true);return false">Converter</a><br><a href="#tools" onclick="showTab('quiz',true);return false">Quiz</a></div>
-<div><b>Docs</b><br><a href="../README.md">English</a><br><a href="../README.bn.md">বাংলা</a><br><a href="../README.zh.md">中文</a></div>
-<div><b>Project</b><br><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a><br><a href="https://x.com/RedwanulWeb3">@RedwanulWeb3</a><br><a href="#tapeout" onclick="showView('tapeout');return false">TapeOut</a></div>
+<div><b>Languages</b><br>English<br>বাংলা<br>中文</div>
+<div><b>Project</b><br><a href="https://x.com/RedwanulWeb3">@RedwanulWeb3</a><br><a href="#tapeout" onclick="showView('tapeout');return false">TapeOut</a></div>
 </div>Education only — not financial advice. Built by Redwanul. Design is asset.</footer>
 <script>
 /* ===== v2.0.0 language switcher: EN | বাংলা | 中文 =====
@@ -404,7 +408,7 @@ let LANG=(function(){try{const s=localStorage.getItem('rw-lang');
   return n.indexOf('zh')===0?'zh':(n.indexOf('bn')===0?'bn':'en');})();
 const I18N={
 "Home":["হোম","主页"],"Tools":["টুলস","工具"],"Free · Open Source · 3 languages":["ফ্রি · ওপেন সোর্স · ৩টি ভাষা","免费 · 开源 · 三种语言"],
-"Try the tools":["টুলস ব্যবহার করো","试用工具"],
+"Try the tools":["টুলস ব্যবহার করো","试用工具"],"Proof of Design":["প্রুফ অব ডিজাইন","设计证明"],
 "glossary terms":["শব্দের অর্থ","个术语"],"languages":["ভাষা","种语言"],"tests passing":["টেস্ট পাস","个测试通过"],"licensed":["লাইসেন্স","许可证"],
 "By":["তৈরি করেছেন","作者"],"· Docs:":["· ডকস:","· 文档："],
 "Glossary":["শব্দকোষ","术语表"],"44 terms, explained simply — tap to explore.":["৪৪টি শব্দ সহজভাবে বোঝানো — দেখতে ট্যাপ করো।","44 个术语，简单讲清 — 点击查看。"],
