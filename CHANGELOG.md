@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.5.2
+
+- Web demo: big clear status banner on both checkers — green ✓
+  "Looks OK" for score 0, yellow ⚠ "Be careful" for some warning
+  signs, glowing red 🚨 "DANGER" for high risk — with English, Bangla
+  and Chinese text, so a good result is obvious instead of blank.
+  Checking logic and risk scores are unchanged.
+
 ## 1.5.1
 
 - Web demo UX fix: the scam checker and scam-link checker now run
