@@ -61,7 +61,8 @@ small{color:var(--muted)}a{color:var(--accent2)}
 .term b{letter-spacing:-.01em}.term p{margin:.25rem 0;color:var(--muted);font-size:.93rem}
 .meter{height:10px;border-radius:99px;background:#0a0f1f;border:1px solid var(--line);overflow:hidden;margin:.6rem 0}
 .meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--accent),var(--warn),var(--bad));transition:width .7s cubic-bezier(.22,.8,.3,1)}
-.result{white-space:pre-line}
+.result{white-space:pre-line;min-height:3.2rem;border:1px solid var(--line);border-radius:12px;background:var(--panel2);padding:.9rem 1rem;margin:.6rem 0}
+.hint{color:var(--accent);font-weight:600;font-size:.93rem;margin:.45rem 0 0}
 .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease}
 .reveal.shown{opacity:1;transform:none}
 footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0 0}
@@ -105,10 +106,12 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0 0}
 
 <div class="panel" id="panel-scam" role="tabpanel">
 <div class="card" id="scam"><h2>Scam checker</h2>
-<textarea id="offer" rows="3" placeholder="Paste an offer, e.g. Send 10 USDT, get 100 back in 1 hour!"></textarea>
-<p><button class="action" onclick="check()">Check red flags</button></p>
+<textarea id="offer" rows="3" placeholder="Paste an offer here, e.g. Send 10 USDT, get 100 back in 1 hour!"></textarea>
+<p class="hint">👆 Paste korlei result automatic asbe — button chapte hobe na. (Paste and the result appears automatically.)</p>
+<p><button class="action" onclick="check(true)">Check red flags</button></p>
 <div class="meter"><i id="scamMeter"></i></div>
-<p class="result" id="result"></p>
+<p class="result" id="result" aria-live="polite">Result ekhane dekhabe. Uporer box-e offer paste koro — risk score automatic chole asbe.
+(Your result will appear here automatically when you paste.)</p>
 <small>A clean result never means "safe". Always verify at official sources.</small></div>
 </div>
 
@@ -116,11 +119,14 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0 0}
 <div class="card" id="linkcheck"><h2>Scam-link checker</h2>
 <p>Paste a link and check its <em>address</em> for fake-site tricks — lookalike
 brand domains, hidden destinations, lure words. This page never visits the link.</p>
-<input id="linkInput" type="text" placeholder="e.g. http://binance-login-verify.xyz/claim">
-<p><button class="action" onclick="checkLink()">Check this link</button>
-<button class="action" onclick="document.getElementById('linkInput').value='https://www.binance.com/en';checkLink()">Try a real one</button></p>
+<input id="linkInput" type="text" inputmode="url" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Paste link here, e.g. http://binance-login-verify.xyz/claim">
+<p class="hint">👆 Link paste korlei result automatic asbe — button chapte hobe na. (Paste a link and the result appears automatically.)</p>
+<p><button class="action" onclick="checkLink(true)">Check this link</button>
+<button class="action" onclick="document.getElementById('linkInput').value='http://binance-login-verify.xyz/claim';checkLink(true)">Try a fake one</button>
+<button class="action" onclick="document.getElementById('linkInput').value='https://www.binance.com/en';checkLink(true)">Try a real one</button></p>
 <div class="meter"><i id="linkMeter"></i></div>
-<p class="result" id="linkResult"></p>
+<p class="result" id="linkResult" aria-live="polite">Result ekhane dekhabe. Uporer box-e link paste koro — risk score automatic chole asbe.
+(Your result will appear here automatically when you paste a link.)</p>
 <small>A clean result never means "safe". Safest habit: type the official
 address yourself instead of following links from messages.</small></div>
 </div>
@@ -206,13 +212,17 @@ const rules=[["guaranteed profit",35,"Guaranteed profit"],["double your",35,"Gua
 ["send usdt",40,"Send-to-receive"],["send 10",40,"Send-to-receive"],
 ["claim free",20,"Free claim pressure"],["admin will dm",25,"Fake admin DM"],
 ["unlock fee",35,"Unlock fee"]];
-function check(){const t=document.getElementById('offer').value.toLowerCase();
+function check(scroll){const raw=document.getElementById('offer').value.trim();
+if(!raw){document.getElementById('scamMeter').style.width='0%';
+document.getElementById('result').textContent='Result ekhane dekhabe. Uporer box-e offer paste koro — risk score automatic chole asbe.\n(Your result will appear here automatically when you paste.)';return;}
+const t=raw.toLowerCase();
 let score=0,names=[];for(const[p,s,n]of rules){if(t.includes(p)&&!names.includes(n)){names.push(n);score+=s;}}
 score=Math.min(100,score);
 document.getElementById('scamMeter').style.width=score+'%';
 document.getElementById('result').textContent=names.length?
 ("WARNING: "+names.join(", ")+" - risk score "+score+"/100. Do not send money or connect your wallet."):
-"No known red flags found. That is not a guarantee of safety.";}
+"No known red flags found. That is not a guarantee of safety.";
+if(scroll)showResult('result');}
 
 /* Scam-link checker — mirrors redwanul_toolkit/linkcheck.py, offline only */
 const OFFICIAL={binance:["binance.com"],coinbase:["coinbase.com"],metamask:["metamask.io"],
@@ -231,11 +241,13 @@ let row=[...Array(b.length+1).keys()];
 for(let i=1;i<=a.length;i++){let prev=row[0];row[0]=i;
 for(let j=1;j<=b.length;j++){const cur=Math.min(row[j]+1,row[j-1]+1,prev+(a[i-1]!==b[j-1]?1:0));prev=row[j];row[j]=cur;}}
 return row[b.length];}
-function checkLink(){
+function checkLink(scroll){
   const raw=document.getElementById('linkInput').value.trim();
+  if(!raw){document.getElementById('linkMeter').style.width='0%';
+    document.getElementById('linkResult').textContent='Result ekhane dekhabe. Uporer box-e link paste koro — risk score automatic chole asbe.\n(Your result will appear here automatically when you paste a link.)';return;}
   const out=document.getElementById('linkResult'),meter=document.getElementById('linkMeter');
   let u;try{u=new URL(raw.includes('://')?raw:'https://'+raw);}catch(e){
-    meter.style.width='0%';out.textContent='That does not look like a link. Paste the full address.';return;}
+    meter.style.width='0%';out.textContent='That does not look like a link. Paste the full address.';if(scroll)showResult('linkResult');return;}
   const host=u.hostname.toLowerCase(),path=u.pathname.toLowerCase();
   const labels=host.split('.');
   let registrable=labels.slice(-2).join('.'),main=labels[labels.length-2]||labels[0];
@@ -273,7 +285,28 @@ function checkLink(){
     flags.map(f=>'• '+f[1]).join('\n')+
     '\nDo not connect your wallet or type a password here. Verify the address letter by letter.':
     'No known warning signs in this address — risk score 0/100.\nThat is not a guarantee of safety. Type official addresses yourself.';
+  if(scroll)showResult('linkResult');
 }
+
+/* Foolproof checking: run automatically on paste/typing (debounced),
+   Enter also checks, and explicit checks scroll the result into view
+   so it is visible on mobile. Logic and scores are unchanged. */
+function showResult(id){
+  const el=document.getElementById(id);if(!el)return;
+  const r=el.getBoundingClientRect();
+  if(r.top<0||r.bottom>window.innerHeight)
+    el.scrollIntoView({behavior:'smooth',block:'center'});
+}
+function debounce(fn,ms){let t;return function(){clearTimeout(t);t=setTimeout(fn,ms);};}
+const linkInputEl=document.getElementById('linkInput');
+const offerEl=document.getElementById('offer');
+let linkPasted=false,offerPasted=false;
+linkInputEl.addEventListener('paste',()=>{linkPasted=true;});
+offerEl.addEventListener('paste',()=>{offerPasted=true;});
+linkInputEl.addEventListener('input',debounce(()=>{checkLink(linkPasted);linkPasted=false;},350));
+offerEl.addEventListener('input',debounce(()=>{check(offerPasted);offerPasted=false;},350));
+linkInputEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();checkLink(true);}});
+offerEl.addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();check(true);}});
 
 /* Circuit simulator */
 let nandA=0,nandB=0,q=0;
