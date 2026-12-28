@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.2.0
+
+- New TapeOut Campaign view: all 18 researched ecosystem campaigns
+  (live with countdowns, ongoing, past) with status pills, rewards,
+  deadlines, organizers and official source links; All/Live/Ongoing/
+  Past filters; UI localized EN/বাংলা/中文. Own design.
+- Hero "Try the tools" button replaced by a gold TapeOut Campaign
+  button carrying the official tapeout.net navy-on-cream mark;
+  X/Telegram social pills moved to the bottom of the home page.
+
 ## 2.1.5
 
 - Premium hero typography (Bricolage Grotesque; heavier BN/ZH
