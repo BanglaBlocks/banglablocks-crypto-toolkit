@@ -154,8 +154,13 @@ class V2Tests(unittest.TestCase):
         html = (root / "docs" / "index.html").read_text(encoding="utf-8")
         for marker in ("toggleNand", "function latch", "NAND(A,B)", "Q = 0"):
             self.assertIn(marker, html)
-        self.assertFalse(any("\u0980" <= ch <= "\u09ff" for ch in html),
-                         "site must be English + Chinese only")
+        # v2.0.0: prominent EN | বাংলা | 中文 switcher, one language at a time
+        for marker in ('class="langswitch"', 'data-lang="en"', 'data-lang="bn"',
+                       'data-lang="zh"', 'function applyLang', "localStorage",
+                       "navigator.language"):
+            self.assertIn(marker, html)
+        self.assertTrue(any("\u0980" <= ch <= "\u09ff" for ch in html),
+                        "Bangla translations must be present for the switcher")
         guide = (root / "docs" / "tapeout-guide.zh.md").read_text(encoding="utf-8")
         self.assertIn("Proof of Design", guide)
         self.assertIn("21,000,000", guide)
