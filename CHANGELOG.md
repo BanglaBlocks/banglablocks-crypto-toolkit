@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.8.0
+
+- Web demo returned to the v1.6.1 dark design (the v1.7.0
+  fabrication-sheet look was rejected in review) and polished to a
+  premium standard: Sora/Inter/JetBrains Mono type system, refined
+  hero with grid glow and stats strip, gradient feature cards with
+  icon tiles and hover lift, pill buttons, consistent 20px radius
+  and soft shadows throughout.
+- TapeOut feature area from v1.7.0 kept and restyled into the dark
+  design: 5-step process, verified spec grid, NAND gate builder
+  with live truth table and signal diagram, $BEM emission/halving
+  chart. All tools unchanged and verified.
+
 ## 1.7.0
 
 - Web demo design system rebuilt as a "fabrication sheet": warm paper,
