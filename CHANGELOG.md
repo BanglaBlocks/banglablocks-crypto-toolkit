@@ -1,5 +1,15 @@
 # Changelog
 
+## 1.6.0
+
+- Web demo expanded to a full advanced site: sticky blurred nav,
+  animated gradient hero, animated stat counters, feature cards, and
+  seven tool tabs — full 44-term glossary search with category filter,
+  scam checker, scam-link checker (twin green/red lights, proportional
+  bar, big percentage, auto-check on paste), coin converter calculator,
+  quiz mini-game, NAND/LATCH circuit simulator, and a TapeOut emission
+  calculator. Premium dark theme, mobile responsive, trilingual.
+
 ## 1.5.3
 
 - Web demo status design: twin indicator lights side by side — the
