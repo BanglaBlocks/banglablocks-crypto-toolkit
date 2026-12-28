@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.7.0
+
+- Web demo design system rebuilt as a "fabrication sheet": warm paper,
+  ink and copper, blueprint grid, monospace spec labels, numbered
+  sections, a NAND+LATCH chip-die diagram and ruled index rows instead
+  of generic cards/gradients/emoji icons. All tools unchanged.
+- TapeOut section upgraded into a feature area: 5-step tape-out
+  process (design → build → tape out → Circuit NFT → mine $BEM),
+  verified spec grid (21M cap, ~7,200/day, ~4yr halving, BNB Chain),
+  an interactive gate builder (NOT/AND/OR/XOR wired from NAND only,
+  live truth table + signal-path diagram), and a $BEM emission /
+  halving chart synced to the emission calculator.
+
 ## 1.6.1
 
 - Fixed mobile scrolling on the web demo: removed scroll-reveal hiding
