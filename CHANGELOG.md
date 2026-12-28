@@ -1,5 +1,15 @@
 # Changelog
 
+## 2.1.0
+
+- App-like views: HOME (hero + feature cards, fits one screen),
+  TOOLS and TAPEOUT are separate views reached by tapping cards/nav;
+  the home page no longer scrolls down into everything. Logo returns
+  home, active nav is highlighted, #tools / #tapeout deep links work.
+- Hero cleaned up: eyebrow badge, subtitle paragraph and stats strip
+  removed. Scroll fixed: no global smooth-scroll or snap, native
+  touch scroll speed, view switches start at the top.
+
 ## 2.0.0
 
 - Website language switcher: a prominent **EN | বাংলা | 中文** pill
