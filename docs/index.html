@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<!-- v2.0.0 language switcher EN | বাংলা | 中文 (one language at a time, auto-detect) on v1.8 premium dark design -->
+<!-- v2.1.1 black-screen fix + Home buttons; v2.0.0 language switcher EN | বাংলা | 中文 (one language at a time, auto-detect) on v1.8 premium dark design -->
 <title>Redwanul Crypto Beginner Toolkit — Crypto, explained simply</title>
 <meta name="description" content="Free open-source crypto beginner toolkit in English, Bangla and Chinese with a language switcher: 44-term glossary, scam checker, scam-link checker, TapeOut / $BEM explainer and an interactive NAND + LATCH circuit simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -13,7 +13,7 @@
 html{scroll-padding-top:76px}body{overflow-x:clip}section[id],.card[id]{scroll-margin-top:76px}
 body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Bengali','Noto Sans SC','Noto Sans CJK SC',sans-serif;background:radial-gradient(900px 480px at 50% -120px,rgba(0,200,140,.16),transparent 60%),radial-gradient(700px 420px at 85% 0,rgba(56,189,248,.10),transparent 55%),var(--bg);color:var(--text);margin:0;line-height:1.6;-webkit-font-smoothing:antialiased}
 main{max-width:920px;margin:auto;padding:0 1.25rem 3rem}
-nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;font-size:.92rem;background:rgba(7,11,22,.82);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid rgba(36,49,79,.6)}
+nav{position:sticky;top:0;z-index:50;display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 0;font-size:.92rem;background:rgba(7,11,22,.97);border-bottom:1px solid rgba(36,49,79,.6)}
 .brand{font-weight:800;letter-spacing:-.02em;font-size:1.05rem}.brand span{color:var(--accent)}
 nav .links a{color:var(--muted);text-decoration:none;margin-left:1rem;transition:color .2s}nav .links a:hover{color:var(--text)}
 .hero{text-align:center;padding:3.2rem 0 2.2rem}
@@ -62,7 +62,7 @@ footer a{color:var(--muted);text-decoration:none}footer a:hover{color:var(--acce
 .tab[aria-selected="true"]{color:#03231a}
 .tab-indicator{position:absolute;top:.35rem;bottom:.35rem;border-radius:10px;background:linear-gradient(92deg,var(--accent),#00dd9c);transition:left .35s cubic-bezier(.4,0,.2,1),width .35s cubic-bezier(.4,0,.2,1)}
 .panel{display:none}
-.panel.active{display:block;animation:panelIn .45s cubic-bezier(.22,.8,.3,1)}
+.panel.active{display:block}
 @keyframes panelIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.5rem;margin:1.1rem 0}
 h2{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;margin:.1rem 0 .7rem}
@@ -121,7 +121,7 @@ footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0 0}
 :focus-visible{outline:2px solid var(--accent2);outline-offset:3px;border-radius:6px}
 body{background:radial-gradient(1000px 520px at 50% -160px,rgba(0,217,154,.17),transparent 62%),radial-gradient(760px 460px at 88% -40px,rgba(56,189,248,.12),transparent 55%),radial-gradient(700px 500px at 8% 38%,rgba(167,139,250,.07),transparent 60%),var(--bg);letter-spacing:-.006em}
 main{max-width:1060px;padding:0 1.4rem 3.5rem}
-nav{padding:1rem 0;background:rgba(6,10,20,.78);border-bottom:1px solid rgba(34,48,78,.55)}
+nav{padding:1rem 0;background:rgba(6,10,20,.97);border-bottom:1px solid rgba(34,48,78,.55)}
 .brand{font-family:'Sora',sans-serif;font-size:1.18rem}
 nav .links a{font-weight:500;padding:.4rem .2rem}
 .hero{padding:4.6rem 0 2.6rem;position:relative}
@@ -203,7 +203,12 @@ nav{flex-wrap:wrap}
 @media(max-width:640px){nav{gap:.55rem}.langswitch{order:2;margin-left:auto}.langswitch button{padding:.4rem .8rem;font-size:.9rem}nav .links{order:3;width:100%;display:flex;gap:1.1rem}nav .links a{margin-left:0}}
 
 /* ===== v2.1 app-like views: HOME / TOOLS / TAPEOUT, tap to navigate ===== */
-.view{display:none}.view.active{display:block;animation:panelIn .4s cubic-bezier(.22,.8,.3,1)}
+.view{display:none}.view.active{display:block}
+/* v2.1.1 fix: NO transform/opacity entrance animation on .view/.panel.
+   The tools view is ~6000px tall; animating that layer made low-end
+   Android GPUs paint a black/blank screen on tap. Paint instantly. */
+.homebtn{display:inline-flex;align-items:center;gap:.45rem;margin:1rem 0 .2rem;padding:.62rem 1.25rem;border-radius:999px;border:1.5px solid rgba(0,217,154,.65);background:rgba(0,217,154,.10);color:var(--accent);font:inherit;font-weight:700;font-size:.98rem;cursor:pointer}
+.homebtn:active{background:rgba(0,217,154,.25)}
 .brand{cursor:pointer}
 nav .links a.on{color:var(--accent);font-weight:700}
 .hero{padding:2.6rem 0 1.4rem}
@@ -211,7 +216,7 @@ nav .links a.on{color:var(--accent);font-weight:700}
 </style></head><body><main>
 <nav><div class="brand" onclick="showView('home')" title="Home">Redwanul<span>.</span></div>
 <div class="langswitch" role="group" aria-label="Language / ভাষা / 语言"><button type="button" data-lang="en" onclick="applyLang('en',true)">EN</button><button type="button" data-lang="bn" onclick="applyLang('bn',true)">বাংলা</button><button type="button" data-lang="zh" onclick="applyLang('zh',true)">中文</button></div>
-<div class="links"><a href="#tools" id="nav-tools" onclick="showView('tools');return false">Tools</a><a href="#tapeout" id="nav-tapeout" onclick="showView('tapeout');return false">TapeOut</a><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></div></nav>
+<div class="links"><a href="#home" id="nav-home" onclick="showView('home');return false">Home</a><a href="#tools" id="nav-tools" onclick="showView('tools');return false">Tools</a><a href="#tapeout" id="nav-tapeout" onclick="showView('tapeout');return false">TapeOut</a><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></div></nav>
 <div class="view active" id="view-home">
 <header class="hero">
 <h1 data-i18n-html="heroTitle">Crypto, explained <span class="grad">simply.</span></h1>
@@ -230,6 +235,7 @@ nav .links a.on{color:var(--accent);font-weight:700}
 </div>
 
 <div class="view" id="view-tools">
+<button type="button" class="homebtn" onclick="showView('home')">← <span>Home</span></button>
 <section class="tabs reveal" id="tools">
 <div class="tabbar" role="tablist" aria-label="Toolkit tools">
 <div class="tab-indicator" id="tabIndicator"></div>
@@ -332,6 +338,7 @@ previous bit — that holding is the memory.</small></div>
 </div>
 
 <div class="view" id="view-tapeout">
+<button type="button" class="homebtn" onclick="showView('home')">← <span>Home</span></button>
 <div class="sechead"><span class="no">02 / TAPEOUT</span><h2>TapeOut &amp; $BEM</h2><span class="bn">Circuits</span></div>
 <div class="card reveal" id="tapeout"><h2>Proof of Design, hands-on</h2>
 <p data-i18n-html="tapeIntro">On TapeOut you do not buy a mining machine — you <b>design</b> one. Circuits are built on-chain from two transistor types, <b>NAND</b> (thinking) and <b>LATCH</b> (remembering). Taping out burns the components and mints a <b>Circuit NFT</b> that mines <b>$BEM</b>.</p>
@@ -395,7 +402,7 @@ let LANG=(function(){try{const s=localStorage.getItem('rw-lang');
   const n=(navigator.language||'en').toLowerCase();
   return n.indexOf('zh')===0?'zh':(n.indexOf('bn')===0?'bn':'en');})();
 const I18N={
-"Tools":["টুলস","工具"],"Free · Open Source · 3 languages":["ফ্রি · ওপেন সোর্স · ৩টি ভাষা","免费 · 开源 · 三种语言"],
+"Home":["হোম","主页"],"Tools":["টুলস","工具"],"Free · Open Source · 3 languages":["ফ্রি · ওপেন সোর্স · ৩টি ভাষা","免费 · 开源 · 三种语言"],
 "Try the tools":["টুলস ব্যবহার করো","试用工具"],"View on GitHub":["GitHub-এ দেখো","在 GitHub 查看"],
 "glossary terms":["শব্দের অর্থ","个术语"],"languages":["ভাষা","种语言"],"tests passing":["টেস্ট পাস","个测试通过"],"licensed":["লাইসেন্স","许可证"],
 "By":["তৈরি করেছেন","作者"],"· Docs:":["· ডকস:","· 文档："],
@@ -562,17 +569,18 @@ function scamName(n){return LANG==='en'?n:(SCAM_NAMES[n]?SCAM_NAMES[n][LANG==='b
 /* Tabs: clicking a tab (or a feature card) slides the indicator and
    fades the matching tool panel in. */
 function showView(name){
+  if(!document.getElementById('view-'+name))name='home';
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
   document.querySelectorAll('nav .links a').forEach(a=>a.classList.toggle('on',a.id==='nav-'+name));
   window.scrollTo(0,0);
   try{history.replaceState(null,'','#'+name);}catch(e){}
-  if(name==='tools')setTimeout(moveIndicator,60);
+  if(name==='tools')requestAnimationFrame(moveIndicator);
 }
 function showTab(name,scroll){
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-selected',t.id==='tab-'+name?'true':'false'));
   document.querySelectorAll('.panel').forEach(p=>p.classList.toggle('active',p.id==='panel-'+name));
-  moveIndicator();
   if(scroll)showView('tools');
+  requestAnimationFrame(moveIndicator);
 }
 function moveIndicator(){
   const tab=document.querySelector('.tab[aria-selected="true"]');
