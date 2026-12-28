@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.3.1
+
+- Premium hero typography: larger Bricolage headline with an
+  italic Fraunces serif accent on "simply.", a short elegant
+  localized tagline (EN/বাংলা/中文) under the headline and a
+  small TapeOut-mark ornament. Clean, no clutter.
+
 ## 2.3.0
 
 - Home hero now has four premium buttons in a 2x2 grid: TapeOut
