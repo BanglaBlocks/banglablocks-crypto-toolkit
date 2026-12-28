@@ -1,19 +1,54 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Redwanul Crypto Beginner Toolkit</title>
+<title>Redwanul Crypto Beginner Toolkit — Crypto, explained simply</title>
+<meta name="description" content="Free open-source crypto beginner toolkit in English, Bangla and Chinese: 44-term glossary, scam checker, TapeOut / $BEM explainer and an interactive NAND + LATCH circuit simulator.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box} body{font-family:system-ui,'Noto Sans Bengali','Noto Sans CJK SC',sans-serif;background:#0a0e1c;color:#ebf0fa;margin:0;padding:2rem;line-height:1.6} @media(max-width:600px){body{padding:1rem} h1{font-size:1.5rem} button{margin:.25rem 0}}
-main{max-width:760px;margin:auto} h1{color:#00c88c} .card{background:#11182b;border:1px solid #2a3a5f;border-radius:14px;padding:1.2rem;margin:1rem 0}
-input,textarea{width:100%;padding:.7rem;border-radius:8px;border:1px solid #2a3a5f;background:#0a0e1c;color:#ebf0fa}
-button{background:#00c88c;color:#04241a;border:0;padding:.7rem 1.2rem;border-radius:8px;font-weight:700;cursor:pointer;max-width:100%} table{max-width:100%}
-small{color:#a0afc8}
+:root{--bg:#070b16;--panel:#10172a;--line:#24314f;--text:#f2f5fc;--muted:#a7b4cc;--accent:#00c88c;--accent2:#38bdf8}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans Bengali','Noto Sans SC','Noto Sans CJK SC',sans-serif;background:radial-gradient(900px 480px at 50% -120px,rgba(0,200,140,.16),transparent 60%),radial-gradient(700px 420px at 85% 0,rgba(56,189,248,.10),transparent 55%),var(--bg);color:var(--text);margin:0;line-height:1.6;-webkit-font-smoothing:antialiased}
+main{max-width:860px;margin:auto;padding:0 1.25rem 3rem}
+nav{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1.1rem 0;font-size:.92rem}
+.brand{font-weight:800;letter-spacing:-.02em}.brand span{color:var(--accent)}
+nav .links a{color:var(--muted);text-decoration:none;margin-left:1rem}nav .links a:hover{color:var(--text)}
+.hero{text-align:center;padding:3.2rem 0 2.4rem}
+.eyebrow{display:inline-block;font-size:.78rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,200,140,.45);border-radius:999px;padding:.32rem .85rem;margin-bottom:1.4rem;background:rgba(0,200,140,.07)}
+h1{font-size:clamp(2.4rem,1.6rem + 4.5vw,4.3rem);font-weight:800;line-height:1.04;letter-spacing:-.033em;text-wrap:balance;margin:0 auto 1.15rem;max-width:16ch}
+h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.subtitle{font-size:clamp(1.05rem,1rem + .5vw,1.3rem);color:var(--muted);max-width:54ch;margin:0 auto 1.8rem;text-wrap:pretty}
+.cta{display:flex;gap:.8rem;justify-content:center;flex-wrap:wrap;margin-bottom:2rem}
+.btn{display:inline-block;padding:.8rem 1.5rem;border-radius:10px;font-weight:600;font-size:.98rem;text-decoration:none;letter-spacing:.01em}
+.btn.primary{background:var(--accent);color:#03231a}.btn.primary:hover{background:#00dd9c}
+.btn.ghost{border:1px solid var(--line);color:var(--text)}.btn.ghost:hover{border-color:var(--accent)}
+.stats{display:flex;gap:2.2rem;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:.9rem}
+.stats b{display:block;font-size:1.35rem;color:var(--text);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.langs{margin-top:1.6rem;font-size:.92rem;color:var(--muted)}.langs a{color:var(--accent2);text-decoration:none}.langs a:hover{text-decoration:underline}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1.5rem;margin:1.1rem 0}
+h2{font-size:1.45rem;font-weight:700;letter-spacing:-.02em;margin:.1rem 0 .7rem}
+h3{font-size:1.08rem;font-weight:600;letter-spacing:-.01em;margin:1.2rem 0 .5rem}
+input,textarea{width:100%;padding:.75rem .9rem;border-radius:10px;border:1px solid var(--line);background:#0a0f1f;color:var(--text);font:inherit}
+button{background:var(--accent);color:#03231a;border:0;padding:.65rem 1.15rem;border-radius:9px;font-weight:600;cursor:pointer;font:inherit;font-size:.95rem;margin:.2rem .3rem .2rem 0}
+button:hover{background:#00dd9c}
+table{border-collapse:collapse;margin:.6rem 0}th,td{border:1px solid var(--line);padding:.45rem .9rem;text-align:center}
+small{color:var(--muted)}a{color:var(--accent2)}
+footer{text-align:center;color:var(--muted);font-size:.9rem;padding:2rem 0 0}
+@media(max-width:600px){.hero{padding:2rem 0 1.6rem}nav .links a{margin-left:.7rem}.stats{gap:1.3rem}.card{padding:1.15rem}}
 </style></head><body><main>
-<h1>Redwanul Crypto Beginner Toolkit</h1>
-<p>By Redwanul (<a href="https://x.com/RedwanulWeb3">@RedwanulWeb3</a>)</p>
-<p>Crypto explained simply - English + Bangla + 中文. Free, open source, education only.</p>
-<p><small>Docs: <a href="../README.md">English</a> · <a href="../README.bn.md">বাংলা</a> · <a href="../README.zh.md">中文 README</a> · <a href="tapeout-guide.zh.md">TapeOut 中文指南</a> · <a href="glossary.zh.md">中文术语表</a></small></p>
-<div class="card"><h2>Scam checker (demo)</h2>
+<nav><div class="brand">Redwanul<span>.</span></div>
+<div class="links"><a href="#simulator">Simulator</a><a href="#scam">Scam checker</a><a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></div></nav>
+<header class="hero">
+<div class="eyebrow">Free &middot; Open Source &middot; English + বাংলা + 中文</div>
+<h1>Crypto, explained <span class="grad">simply.</span></h1>
+<p class="subtitle">The Redwanul Crypto Beginner Toolkit teaches the words, flags the scams, and explains TapeOut&rsquo;s Proof of Design mining &mdash; in English, Bangla, and Chinese. No hype, no profit promises.</p>
+<div class="cta"><a class="btn primary" href="#simulator">Try the circuit simulator</a><a class="btn ghost" href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">View on GitHub</a></div>
+<div class="stats"><div><b>44</b>glossary terms</div><div><b>3</b>languages</div><div><b>23</b>tests passing</div><div><b>MIT</b>licensed</div></div>
+<p class="langs">By <a href="https://x.com/RedwanulWeb3">Redwanul (@RedwanulWeb3)</a> &middot; Docs: <a href="../README.md">English</a> &middot; <a href="../README.bn.md">বাংলা</a> &middot; <a href="../README.zh.md">中文 README</a> &middot; <a href="tapeout-guide.zh.md">TapeOut 中文指南</a> &middot; <a href="glossary.zh.md">中文术语表</a></p>
+</header>
+<div class="card" id="scam"><h2>Scam checker (demo)</h2>
 <textarea id="offer" rows="3" placeholder="Paste an offer, e.g. Send 10 USDT, get 100 back in 1 hour!"></textarea>
 <p><button onclick="check()">Check red flags</button></p><p id="result"></p>
 <small>A clean result never means "safe". Always verify at official sources.</small></div>
@@ -22,7 +57,7 @@ small{color:#a0afc8}
 <li>Simulate and test</li><li>Tape out: Circuit NFT is minted</li>
 <li>The Circuit NFT mines $BEM under Proof of Design</li></ol>
 <p>$BEM: 21M max supply, ~7,200/day at first, halving roughly every 4 years.</p></div>
-<div class="card"><h2>Circuit simulator — NAND + LATCH</h2>
+<div class="card" id="simulator"><h2>Circuit simulator — NAND + LATCH</h2>
 <p>TapeOut designs are built from NAND gates (thinking) and LATCHes
 (remembering). Try them here — no install needed.</p>
 <h3>NAND gate</h3>
@@ -46,6 +81,7 @@ other logic gate.</small>
 previous bit — that holding is the memory.</small></div>
 <p><small>Full toolkit (44-term EN/BN/ZH glossary, quiz, converter, scam checker, TapeOut explainer):
 <a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit">GitHub</a></small></p>
+<footer>Education only &mdash; not financial advice. Built by Redwanul, from Bangladesh to the blockchain.</footer>
 <script>
 const rules=[["guaranteed profit",35,"Guaranteed profit"],["double your",35,"Guaranteed profit"],
 ["act now",15,"Urgency"],["in 1 hour",15,"Urgency"],["seed phrase",50,"Seed phrase request"],

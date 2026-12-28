@@ -1,17 +1,20 @@
-# Redwanul Crypto Beginner Toolkit 🇧🇩
+<h1 align="center">Redwanul Crypto Beginner Toolkit</h1>
 
-By **Redwanul** ([@RedwanulWeb3](https://x.com/RedwanulWeb3)) — crypto explained simply, from Bangladesh to the blockchain.
+<p align="center"><strong>Crypto, explained simply &mdash; in English, Bangla, and Chinese.</strong></p>
 
+<p align="center">By <a href="https://x.com/RedwanulWeb3"><strong>Redwanul (@RedwanulWeb3)</strong></a> &mdash; from Bangladesh to the blockchain. Free and open source.</p>
 
-[![tests](https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+<p align="center">
+  <a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml"><img src="https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+"></a>
+</p>
 
-**Crypto explained simply for beginners — in English, Bangla, and Simplified Chinese. Free and open source.**
+<p align="center">
+  <img src="assets/social-preview.png" alt="Redwanul Crypto Beginner Toolkit" width="100%">
+</p>
 
-![Redwanul social preview](assets/social-preview.png)
-
-**English** · [বাংলা](README.bn.md) · [中文](README.zh.md) · [Web demo](docs/index.html) · [FAQ](docs/faq.md) · [Examples](docs/examples.md)
+<p align="center"><strong>English</strong> &middot; <a href="README.bn.md">বাংলা</a> &middot; <a href="README.zh.md">中文</a> &middot; <a href="https://banglablocks.github.io/redwanul-crypto-toolkit/">Web demo</a> &middot; <a href="docs/faq.md">FAQ</a> &middot; <a href="docs/examples.md">Examples</a></p>
 
 Many beginners lose money not because crypto is hard, but because the language is confusing and scams look professional. This toolkit teaches the words, flags the scams, and explains new ideas like TapeOut's Proof of Design mining — with **no hype, no profit promises, and no financial advice**.
 

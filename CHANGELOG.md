@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.4.2
+
+- Professional headline typography: redesigned web-demo hero (Inter +
+  Noto Sans Bengali/SC, eyebrow badge, large tight-tracked headline with
+  gradient accent, subtitle, CTA buttons, stats row) and centered title
+  blocks with badges/tagline across the English, Bangla and Chinese
+  READMEs.
+
 ## 1.4.1
 
 - Final QA: regenerated all visuals (social preview, architecture, demo

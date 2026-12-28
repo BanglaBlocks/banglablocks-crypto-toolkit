@@ -1,16 +1,20 @@
-# Redwanul 加密新手工具包 🇧🇩
+<h1 align="center">Redwanul 加密新手工具包</h1>
 
-作者：**Redwanul**（[@RedwanulWeb3](https://x.com/RedwanulWeb3)）——从孟加拉国到区块链，用简单的话讲清加密。
+<p align="center"><strong>用简单的话讲清加密 &mdash; 英文、孟加拉文、简体中文。</strong></p>
 
-[![tests](https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml/badge.svg)](https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](pyproject.toml)
+<p align="center">作者：<a href="https://x.com/RedwanulWeb3"><strong>Redwanul (@RedwanulWeb3)</strong></a> &mdash; 从孟加拉国到区块链。免费、开源。</p>
 
-**用简单的话为新手讲清加密——提供英文、孟加拉文和简体中文文档。免费、开源。**
+<p align="center">
+  <a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml"><img src="https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+"></a>
+</p>
 
-![Redwanul social preview](assets/social-preview.png)
+<p align="center">
+  <img src="assets/social-preview.png" alt="Redwanul Crypto Beginner Toolkit" width="100%">
+</p>
 
-[English](README.md) · [বাংলা](README.bn.md) · **中文** · [网页演示](docs/index.html) · [FAQ](docs/faq.md) · [示例](docs/examples.md)
+<p align="center"><a href="README.md">English</a> &middot; <a href="README.bn.md">বাংলা</a> &middot; <strong>中文</strong> &middot; <a href="https://banglablocks.github.io/redwanul-crypto-toolkit/">网页演示</a> &middot; <a href="docs/faq.md">FAQ</a> &middot; <a href="docs/examples.md">示例</a></p>
 
 许多新手亏钱，并不是因为加密本身太难，而是因为语言晦涩难懂、骗局又做得像模像样。这个工具包教你看懂术语、识别骗局，并讲清 TapeOut 的「设计证明」（Proof of Design）挖矿等新概念——**没有炒作，没有收益承诺，也不是投资建议**。
 

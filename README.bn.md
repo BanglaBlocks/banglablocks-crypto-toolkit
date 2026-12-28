@@ -1,11 +1,20 @@
-# Redwanul Crypto Beginner Toolkit 🇧🇩
+<h1 align="center">Redwanul Crypto Beginner Toolkit</h1>
 
-তৈরি করেছেন **Redwanul** ([@RedwanulWeb3](https://x.com/RedwanulWeb3))।
+<p align="center"><strong>Crypto সহজ ভাষায় &mdash; English, বাংলা আর 中文।</strong></p>
 
+<p align="center">তৈরি করেছেন <a href="https://x.com/RedwanulWeb3"><strong>Redwanul (@RedwanulWeb3)</strong></a>। Free এবং open source।</p>
 
-**Crypto সহজ ভাষায় — English, বাংলা আর 中文 (Chinese)। Free এবং open source।**
+<p align="center">
+  <a href="https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml"><img src="https://github.com/BanglaBlocks/redwanul-crypto-toolkit/actions/workflows/tests.yml/badge.svg" alt="tests"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-yellow.svg" alt="License: MIT"></a>
+  <a href="pyproject.toml"><img src="https://img.shields.io/badge/python-3.10%2B-blue.svg" alt="Python 3.10+"></a>
+</p>
 
-[English](README.md) · **বাংলা** · [中文](README.zh.md)
+<p align="center">
+  <img src="assets/social-preview.png" alt="Redwanul Crypto Beginner Toolkit" width="100%">
+</p>
+
+<p align="center"><a href="README.md">English</a> &middot; <strong>বাংলা</strong> &middot; <a href="README.zh.md">中文</a> &middot; <a href="https://banglablocks.github.io/redwanul-crypto-toolkit/">Web demo</a></p>
 
 অনেক beginner টাকা হারায় crypto কঠিন বলে নয়, ভাষা বুঝতে না পেরে আর
 scam-কে আসল মনে করে। এই toolkit শব্দগুলো শেখায়, scam-এর লক্ষণ ধরিয়ে
