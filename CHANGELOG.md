@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.3
+
+- Campaigns page: removed the "03 / CAMPAIGNS" eyebrow; professional
+  polish — larger display heading, cleaner intro, Sora card titles,
+  refined spacing/hierarchy, pill source buttons, hover lift.
+
 ## 2.5.2
 
 - Tools page names: replaced Syne with clean, readable Sora semibold/
