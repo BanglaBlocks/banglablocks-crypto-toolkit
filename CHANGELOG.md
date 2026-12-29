@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.0.1
+
+- Coin converter price is now read-only: only the live price
+  auto-fills (plus Refresh); manual price typing/MANUAL mode
+  removed. If the live fetch fails, an OFFLINE notice shows and
+  the last known (or fallback) price stays displayed read-only.
+  Amount remains editable. Localized EN/Bangla/Chinese.
+
 ## 3.0.0
 
 - Coin converter live upgrade: 12 coins (BEM, BTC, ETH, BNB, SOL,
