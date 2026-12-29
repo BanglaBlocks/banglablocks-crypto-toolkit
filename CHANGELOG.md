@@ -1,5 +1,13 @@
 # Changelog
 
+## 3.2.5
+
+- Final pre-submit audit: README updated to current features
+  (live converter, TapeOut hub, campaigns, history videos, games,
+  TapeAI), stale "calculated offline" converter text corrected,
+  repo description refreshed. Full QA pass: all views/tools/games
+  at 4x CPU throttle (~60 fps), links/assets verified live.
+
 ## 3.2.4
 
 - Deep game-lag fix after extended simulated play of every game:
