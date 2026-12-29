@@ -25,8 +25,12 @@ Many beginners lose money not because crypto is hard, but because the language i
 - 🔗 **Scam-link checker** — Paste any link; checks the address itself (offline, never visits it) for lookalike brand domains, hidden destinations and lure words, explained in your chosen language
 - 🎓 **Quiz** — Reproducible beginner quiz generated from the glossary — share a seed, same quiz for friends
 - 🔌 **Circuit basics** — NAND truth table + LATCH memory, the two blocks TapeOut designs are built from
-- 🧮 **Coin converter** — Offline coin → USDT arithmetic with strict input validation (no fake "live prices")
-- ⚡ **TapeOut / $BEM explainer** — The 5-step TapeOut flow plus the $BEM emission schedule and halving calculator
+- 🧮 **Coin converter** — 12 coins with real logos, live prices (CoinGecko + DexScreener for $BEM) and an exchange/wallet fee comparison; the CLI converter does validated offline arithmetic
+- ⚡ **TapeOut / $BEM hub** — Live $BEM price, the 5-step TapeOut flow, emission schedule and halving calculator, 15 ecosystem projects with their X links, and the people behind TapeOut
+- 🏆 **TapeOut Campaigns** — 18 live, ongoing and past ecosystem campaigns with rewards, deadlines, countdowns and official source links
+- 📜 **TapeOut History** — The full story from Behemoth to today, with videos playing inline (creator credit + source links)
+- 🎮 **Games** — Quiz, Ryan BEM Run, Ryan vs Blonskr fighting, Circuit Rush and BEM Miner, all built into the site
+- 🤖 **TapeAI agent** — A floating assistant that answers TapeOut, $BEM, campaign and scam-safety questions in EN / বাংলা / 中文
 
 ![Animated demo: glossary, scam checker, TapeOut explainer](assets/demo.gif)
 
@@ -137,7 +141,7 @@ Full beginner guide: [docs/tapeout-guide.md](docs/tapeout-guide.md).
 ## Documentation
 
 - [TapeOut & $BEM beginner guide](docs/tapeout-guide.md) — Proof of Design explained simply ([বাংলা](docs/tapeout-guide.bn.md) · [中文](docs/tapeout-guide.zh.md))
-- [Web demo: 44-term glossary search, scam + link checkers with twin lights, converter, quiz, NAND/LATCH simulator, emission calculator](docs/index.html)
+- [Web demo: glossary, scam + link checkers, live converter, TapeOut hub, campaigns, history with videos, games and TapeAI](docs/index.html)
 - Printable safety poster: [PNG](assets/safety-poster.png) · [PDF](assets/safety-poster.pdf)
 - [Glossary](docs/glossary.md) · [বাংলা শব্দকোষ](docs/bangla-glossary.md) · [中文术语表](docs/glossary.zh.md)
 - [Scam safety checklist](docs/scam-checklist.md)
