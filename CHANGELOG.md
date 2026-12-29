@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.2
+
+- Ecosystem project cards now use real X profile pictures
+  (docs/assets/projects/*.jpg) instead of letter monograms;
+  TapeRelay/TapeXNOME keep monograms (no confirmed handle).
+  Home TapeOut Campaign button uses navy-on-cream official logo.
+  Cartoon emoji icons removed site-wide (headings, hints, quick
+  links, history lead-ins, countdown, game UI).
+
 ## 3.2.1
 
 - People of TapeOut now uses the real X profile pictures
