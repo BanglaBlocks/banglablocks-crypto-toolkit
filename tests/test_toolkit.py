@@ -233,6 +233,13 @@ class V2Tests(unittest.TestCase):
             self.assertTrue((DOCS / "assets" / "projects" / (handle + ".jpg")).exists(), handle)
         for emo in ("👆","🏃","🥊","🎬","⏳","🏆","🧰"):
             self.assertNotIn(emo, html)
+        # v3.2.3 game-lag fix + QA pass
+        for marker in ("perfTick", "GQ=0.5", "gctx(", "visibilitychange",
+                       "_suspended", "liveFailAt", "rw-fight-best",
+                       "rw-cr-best", "rw-quiz-best", "m.lifetime"):
+            self.assertIn(marker, html)
+        for emo in ("📖","🛡","🔗","🧮","🚨","🎉","🗓","🤖","👛","🎨","📜","✅","❌","⏰","⏸"):
+            self.assertNotIn(emo, html)
         # v2.7.0 History + v2.8.0 in-page video playback, pro games
         self.assertNotIn("04 / HISTORY", html)
         for marker in ('class="histhero"', 'id="histStats"',
