@@ -1,5 +1,15 @@
 # Changelog
 
+## 3.2.0
+
+- TapeOut view rebuilt as the main hub: live $BEM price card
+  (DexScreener), stats, quick links, 5-step how-it-works,
+  NAND/LATCH explainer, ecosystem grid (15 projects with category
+  tags and X handles), people cards (Blonskr, Martian Ryan,
+  BruceBlue, Felix Wu, Kevin, Redwanul) with character avatars,
+  and an FAQ accordion. Numbered eyebrow removed. Gate builder
+  and emission chart kept. EN/বাংলা/中文 throughout.
+
 ## 3.1.0
 
 - Coin converter now uses real official coin logos (color SVG icon
