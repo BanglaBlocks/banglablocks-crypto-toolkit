@@ -502,6 +502,9 @@ body.tapeai-left #tapeaiPanel{left:18px;right:auto}
 .vfacade .vlabel{background:rgba(5,8,18,.72);padding:.35rem .7rem;border-radius:999px}
 a.vfacade{text-decoration:none}
 .vvideo{display:block;width:100%;aspect-ratio:16/9;background:#000;border:0}
+.tl .vlead{margin:.9rem 0 .55rem;font-weight:700;color:#e8eefc}
+.tl .vcard{margin:0 0 .9rem}
+.tl .vmeta h3{font-size:1rem}
 .vmeta{padding:1rem 1.15rem 1.1rem}
 .vmeta h3{font-family:'Sora','Noto Sans Bengali','Noto Sans SC',sans-serif;font-size:1rem;line-height:1.4;margin:0 0 .35rem}
 .vmeta p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.55}
@@ -765,7 +768,6 @@ Verified protocol parameters, simplified for learning — not a price prediction
 <div class="histstats" id="histStats"></div>
 </div>
 <div class="timeline" id="histList"></div>
-<section class="histvideos" id="histVideos"></section>
 <p style="margin-top:1.4rem"><small id="histNote"></small></p>
 </div>
 <footer><div class="cols">
@@ -1403,7 +1405,7 @@ const HIST=[
     bn:"তরুণ ডেভেলপার Blonskr কাজ শুরু করেন এবং Behemoth তৈরি করেন — BNB Chain-এ চলা একটি 4-bit CPU। প্রমাণ হলো, প্রসেসর অন-চেইনেও থাকতে পারে।",
     zh:"年轻开发者 Blonskr 开始建设，打造了 Behemoth — 一颗运行在 BNB Chain 上的 4 位 CPU，证明处理器也可以存在于链上。"},
  tag:{en:"The beginning",bn:"শুরু",zh:"起点"}},
-{icon:"circuit",up:0,when:{en:"Aug 2026",bn:"আগস্ট ২০২৬",zh:"2026 年 8 月"},
+{icon:"circuit",up:0,vid:0,when:{en:"Aug 2026",bn:"আগস্ট ২০২৬",zh:"2026 年 8 月"},
  t:{en:"TapeOut protocol is born",bn:"TapeOut প্রোটোকলের জন্ম",zh:"TapeOut 协议诞生"},
  d:{en:"Design digital circuits on-chain from two building blocks: NAND (thinking) and LATCH (remembering). Taping out burns the components and mints a Circuit NFT that acts as your miner — mining by Proof of Design, not raw hashpower.",
     bn:"দুটি ব্লক দিয়ে অন-চেইনে ডিজিটাল সার্কিট ডিজাইন করো: NAND (চিন্তা) আর LATCH (মনে রাখা)। টেপ আউট করলে কম্পোনেন্ট বার্ন হয়ে Circuit NFT তৈরি হয়, সেটাই তোমার miner — Proof of Design দিয়ে মাইনিং, শুধু hashpower দিয়ে নয়।",
@@ -1427,19 +1429,19 @@ const HIST=[
     bn:"১০০,০০০ USDT-এর হ্যাকাথনে নির্মাতারা TapeOut সার্কিট দিয়ে তৈরি করেন। ২৩ ডিসেম্বর ২০২৬ বিজয়ীদের নাম ঘোষণা হয় — আজকের অনেক ecosystem project এখান থেকেই শুরু।",
     zh:"一场 100,000 USDT 的黑客松邀请建设者基于 TapeOut 电路创作。2026 年 12 月 23 日公布获奖者 — 今天许多生态项目都从这里起步。"},
  tag:{en:"100,000 USDT pool",bn:"১০০,০০০ USDT পুল",zh:"100,000 USDT 奖池"}},
-{icon:"sprout",up:0,when:{en:"Dec 2026",bn:"ডিসেম্বর ২০২৬",zh:"2026 年 12 月"},
+{icon:"sprout",up:0,vid:2,when:{en:"Dec 2026",bn:"ডিসেম্বর ২০২৬",zh:"2026 年 12 月"},
  t:{en:"The ecosystem grows",bn:"Ecosystem বড় হয়",zh:"生态成长"},
  d:{en:"New pieces arrive: TapeGit (open-source repositories on-chain), TapeLaunch, TapeAI, Fab X and TapeRelay. Developer grants of 1,500 BEM are confirmed on Dec 24, and a 2,000 BEM Ecosystem Building Award follows on Dec 25.",
     bn:"নতুন নতুন অংশ আসে: TapeGit (অন-চেইনে ওপেন-সোর্স রিপোজিটরি), TapeLaunch, TapeAI, Fab X আর TapeRelay। ২৪ ডিসেম্বর ১,৫০০ BEM developer grant নিশ্চিত হয়, ২৫ ডিসেম্বর আসে ২,০০০ BEM Ecosystem Building Award।",
     zh:"新成员陆续到来：TapeGit（链上开源仓库）、TapeLaunch、TapeAI、Fab X 和 TapeRelay。12 月 24 日确认 1,500 BEM 开发者资助，12 月 25 日又颁发 2,000 BEM 生态建设奖。"},
  tag:{en:"TapeGit · TapeAI · Fab X",bn:"TapeGit · TapeAI · Fab X",zh:"TapeGit · TapeAI · Fab X"}},
-{icon:"gift",up:0,when:{en:"Dec 24–25, 2026",bn:"২৪–২৫ ডিসেম্বর ২০২৬",zh:"2026 年 12 月 24–25 日"},
+{icon:"gift",up:0,vid:3,when:{en:"Dec 24–25, 2026",bn:"২৪–২৫ ডিসেম্বর ২০২৬",zh:"2026 年 12 月 24–25 日"},
  t:{en:"TapeGit Holiday Giveaway",bn:"TapeGit Holiday Giveaway",zh:"TapeGit 节日赠礼"},
  d:{en:"A Christmas gift for open-source developers: publish your GitHub project in full on TapeGit and reply with both links. The pool grows from 100 to 405 BEM in one day — 2 BEM per selected project, deadline Jan 24, 2027.",
     bn:"ওপেন-সোর্স ডেভেলপারদের জন্য ক্রিসমাস উপহার: GitHub project পুরোপুরি TapeGit-এ publish করে দুটি লিংকসহ reply দাও। এক দিনেই পুল ১০০ থেকে বেড়ে ৪০৫ BEM হয় — প্রতি selected project ২ BEM, deadline ২৪ জানুয়ারি ২০২৭।",
     zh:"送给开源开发者的圣诞礼物：把你的 GitHub 项目完整发布到 TapeGit，并回复两个链接。奖池一天内从 100 增至 405 BEM — 每个入选项目 2 BEM，截止日期 2027 年 1 月 24 日。"},
  tag:{en:"405 BEM pool",bn:"৪০৫ BEM পুল",zh:"405 BEM 奖池"}},
-{icon:"swarm",up:0,when:{en:"Nov 30, 2026",bn:"৩০ নভেম্বর ২০২৬",zh:"2026 年 11 月 30 日"},
+{icon:"swarm",up:0,vid:1,when:{en:"Nov 30, 2026",bn:"৩০ নভেম্বর ২০২৬",zh:"2026 年 11 月 30 日"},
  t:{en:"TapeSwarm announced",bn:"TapeSwarm ঘোষণা",zh:"TapeSwarm 发布"},
  d:{en:"Blonskr announces TapeSwarm: a cluster of AI agents that search for better circuit designs together, coordinated with $BEM bounties and staking — design work itself becomes a swarm.",
     bn:"Blonskr TapeSwarm ঘোষণা করেন: AI agent-দের একটি cluster একসাথে আরও ভালো circuit design খোঁজে, $BEM bounty আর staking দিয়ে সমন্বয় হয় — design কাজটাই হয়ে যায় swarm।",
@@ -1508,15 +1510,19 @@ rocket:'<path d="M12 15c5-4 6.5-9.5 6.5-12.5C15.5 2.5 10 4 6 9l-1.5 5L9 12.5z"/>
 function histIcon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(HIST_ICONS[k]||HIST_ICONS.circuit)+'</svg>';}
 const HIST_VIDEOS=[
 {url:"https://x.com/mdabdurrahim98/status/2129215403004223605",handle:"@mdabdurrahim98",name:"Vexora",mp4:"https://video.twimg.com/amplify_video/2129214973171949568/vid/avc1/1280x720/KeMPh8waO9OIxsmy.mp4?tag=29",poster:"https://pbs.twimg.com/amplify_video_thumb/2129214973171949568/img/Aq92WQXolrOCtemz.jpg?name=orig",
+ lead:{en:"🎬 Watch how it works — a community video explains the whole idea in about a minute:",bn:"🎬 কীভাবে কাজ করে দেখো — community-র ভিডিওতে পুরো ধারণাটা প্রায় এক মিনিটে:",zh:"🎬 看看它如何运作 — 社区视频用约一分钟讲清整个想法:"},
  t:{en:"TapeOut explained — community video",bn:"TapeOut ব্যাখ্যা — community ভিডিও",zh:"TapeOut 讲解 — 社区视频"},
  d:{en:"A community explainer video on TapeOut and Proof of Design, shared Dec 5, 2026.",bn:"TapeOut আর Proof of Design নিয়ে community-র ব্যাখ্যা ভিডিও, ৫ ডিসেম্বর ২০২৬ শেয়ার করা।",zh:"社区制作的 TapeOut 与设计证明讲解视频，分享于 2026 年 12 月 5 日。"}},
 {url:"https://x.com/Blonskr/status/2127237934940135785",handle:"@Blonskr",name:"Blonskr",mp4:"https://video.twimg.com/amplify_video/2127154293589651456/vid/avc1/1134x720/P0l_SqpX8i96rM6B.mp4?tag=29",poster:"https://pbs.twimg.com/amplify_video_thumb/2127154293589651456/img/F8I01-ot7-TxjmEU.jpg?name=orig",
+ lead:{en:"🎬 Hear it from the founder — Blonskr's own TapeSwarm announcement video:",bn:"🎬 প্রতিষ্ঠাতার নিজের মুখে শোনো — Blonskr-এর TapeSwarm ঘোষণার ভিডিও:",zh:"🎬 听创始人亲自讲 — Blonskr 的 TapeSwarm 发布视频:"},
  t:{en:"Blonskr announces TapeSwarm",bn:"Blonskr-এর TapeSwarm ঘোষণা",zh:"Blonskr 发布 TapeSwarm"},
  d:{en:"The founder's own post introducing TapeSwarm, the AI agent cluster for circuit design.",bn:"প্রতিষ্ঠাতার নিজের post — circuit design-এর জন্য AI agent cluster TapeSwarm-এর পরিচিতি।",zh:"创始人亲自发布的帖子，介绍用于电路设计的 AI 智能体集群 TapeSwarm。"}},
 {url:"https://x.com/TapeOutCF/status/2136019750920565225",handle:"@TapeOutCF",name:"TapeOut Community Foundation",
+ lead:{en:"📣 The foundation's own post confirming the grants:",bn:"📣 Grant নিশ্চিত করে foundation-এর নিজের post:",zh:"📣 基金会确认资助的原帖:"},
  t:{en:"Developer grants — 1,500 BEM",bn:"Developer grant — ১,৫০০ BEM",zh:"开发者资助 — 1,500 BEM"},
  d:{en:"The foundation confirms 1,500 BEM in developer grants for ecosystem builders.",bn:"Foundation ecosystem নির্মাতাদের জন্য ১,৫০০ BEM developer grant নিশ্চিত করে।",zh:"基金会确认向生态建设者发放 1,500 BEM 开发者资助。"}},
 {url:"https://x.com/TapeOutCF/status/2136266727482962398",handle:"@TapeOutCF",name:"TapeOut Community Foundation",
+ lead:{en:"📣 Read the original campaign post from the foundation:",bn:"📣 Foundation-এর আসল campaign post-টা পড়ো:",zh:"📣 阅读基金会的活动原帖:"},
  t:{en:"TapeGit Holiday Giveaway campaign",bn:"TapeGit Holiday Giveaway campaign",zh:"TapeGit 节日赠礼活动"},
  d:{en:"The original campaign post: publish your open-source project on TapeGit, 405 BEM pool.",bn:"আসল campaign post: ওপেন-সোর্স project TapeGit-এ publish করো, ৪০৫ BEM পুল।",zh:"活动原帖：把你的开源项目发布到 TapeGit，奖池 405 BEM。"}}];
 function playHistVideo(btn,mp4,poster){
@@ -1525,17 +1531,9 @@ function playHistVideo(btn,mp4,poster){
   const v=box.querySelector('video');
   if(v){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}
 }
-function renderHistory(){
-  const el=document.getElementById('histList');if(!el)return;
-  const T=HIST_T[LANG];
-  document.getElementById('histIntro').textContent=T.intro;
-  document.getElementById('histNote').textContent=T.note;
-  document.getElementById('histStats').innerHTML=T.stats.map(x=>'<div class="hstat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
-  el.innerHTML=HIST.map(h=>'<article class="tl'+(h.up?' upcoming':'')+'"><div class="node" aria-hidden="true">'+histIcon(h.icon)+'</div>'
-    +'<div class="when">'+h.when[LANG]+'</div><h3>'+h.t[LANG]+'</h3><p>'+h.d[LANG]+'</p>'
-    +'<span class="tag">'+h.tag[LANG]+'</span></article>').join('');
-  document.getElementById('histVideos').innerHTML='<h2>'+T.vtitle+'</h2><p class="vsub">'+T.vsub+'</p><div class="vgrid">'
-    +HIST_VIDEOS.map(v=>'<article class="vcard"><div>'+(v.mp4
+function histVideoCard(v,T){
+  return '<p class="vlead">'+v.lead[LANG]+'</p>'
+    +'<article class="vcard"><div>'+(v.mp4
       ?'<button type="button" class="vfacade" onclick="playHistVideo(this,\''+v.mp4+'\',\''+v.poster+'\')" aria-label="Play: '+v.t[LANG]+'">'
         +'<img class="vposter" src="'+v.poster+'" alt="" loading="lazy">'
         +'<span class="play"><svg viewBox="0 0 24 24" fill="#1a1205" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>'
@@ -1546,8 +1544,18 @@ function renderHistory(){
       +'</div>'
       +'<div class="vmeta"><h3>'+v.t[LANG]+'</h3><p>'+v.d[LANG]+'</p>'
       +'<div class="vcredit"><span>'+T.by+' <b>'+v.name+' '+v.handle+'</b></span>'
-      +'<a href="'+v.url+'" target="_blank" rel="noopener noreferrer">'+T.source+'</a></div></div></article>').join('')
-    +'</div>';
+      +'<a href="'+v.url+'" target="_blank" rel="noopener noreferrer">'+T.source+'</a></div></div></article>';
+}
+function renderHistory(){
+  const el=document.getElementById('histList');if(!el)return;
+  const T=HIST_T[LANG];
+  document.getElementById('histIntro').textContent=T.intro;
+  document.getElementById('histNote').textContent=T.note;
+  document.getElementById('histStats').innerHTML=T.stats.map(x=>'<div class="hstat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+  el.innerHTML=HIST.map(h=>'<article class="tl'+(h.up?' upcoming':'')+'"><div class="node" aria-hidden="true">'+histIcon(h.icon)+'</div>'
+    +'<div class="when">'+h.when[LANG]+'</div><h3>'+h.t[LANG]+'</h3><p>'+h.d[LANG]+'</p>'
+    +(h.vid!==undefined?histVideoCard(HIST_VIDEOS[h.vid],T):'')
+    +'<span class="tag">'+h.tag[LANG]+'</span></article>').join('');
 }
 renderHistory();
 
@@ -1562,7 +1570,7 @@ function applyLang(lang,save){
   document.querySelectorAll('.langswitch button').forEach(b=>{
     b.classList.toggle('on',b.dataset.lang===lang);
     b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});
-  const skipSel='#tapeaiFab,#tapeaiPanel,#termList,#quizBox,.status,.result,#gbTable,#sigSvg,#emitChart,#campList,#campIntro,#campNote,#campFilters,#histList,#histIntro,#histNote,#histStats,#histVideos,.langswitch,script,style';
+  const skipSel='#tapeaiFab,#tapeaiPanel,#termList,#quizBox,.status,.result,#gbTable,#sigSvg,#emitChart,#campList,#campIntro,#campNote,#campFilters,#histList,#histIntro,#histNote,#histStats,.langswitch,script,style';
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   for(const node of nodes){
