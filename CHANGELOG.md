@@ -1,5 +1,22 @@
 # Changelog
 
+## 2.7.0
+
+- TapeOut History page professionally redesigned: removed the
+  "04 / HISTORY" eyebrow, added a hero panel with the TapeOut mark and
+  a stats strip (21M hard cap, 7,200/day, NAND + LATCH, BNB Chain),
+  polished timeline cards with SVG icon nodes (no emoji), all in
+  EN/বাংলা/中文.
+- Five more verified history entries (13 total): TapeSwarm announced
+  Nov 30, 2026 by Blonskr, cross-chain expansion, Fab X mining $FAB
+  7,200/day on X Layer, TAPELIQUID (first TapeOut DEX, Accelerate
+  winner), and the TapeFly play-to-earn game.
+- New "Watch the story" videos section: four real X posts (Vexora's
+  TapeOut explainer, Blonskr's TapeSwarm announcement, developer
+  grants, TapeGit campaign) as premium play cards. Tapping loads the
+  X embed lazily (no autoplay); every card credits its creator with a
+  "Source on X" link.
+
 ## 2.6.0
 
 - Games hub now has five playable games (no more "Coming soon" slots),
