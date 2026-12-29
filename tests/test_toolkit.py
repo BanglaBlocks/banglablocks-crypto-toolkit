@@ -181,6 +181,13 @@ class V2Tests(unittest.TestCase):
                        "crStart", "minerTap", "stopAllGames"):
             self.assertIn(marker, html)
         self.assertNotIn("gamecard soon", html)
+        # v2.9.0 professional tool interiors + all history videos local
+        for marker in ('class="toolhead"', 'class="tlogo"', 'id="linkReasons"',
+                       'id="linkHistory"', 'id="coinRow"', 'id="azBar"',
+                       'id="flagGrid"', 'id="scamGauge"', 'data-best="run"',
+                       'id="pbTable"', "renderToolPro", "pickCoin"):
+            self.assertIn(marker, html)
+        self.assertNotIn("Watch on X", html)
         # v2.7.0 History + v2.8.0 in-page video playback, pro games
         self.assertNotIn("04 / HISTORY", html)
         for marker in ('class="histhero"', 'id="histStats"',
@@ -193,8 +200,10 @@ class V2Tests(unittest.TestCase):
                        "assets/videos/tapeswarm-blonskr.jpg",
                        "https://x.com/mdabdurrahim98/status/2129215403004223605",
                        "https://x.com/Blonskr/status/2127237934940135785",
-                       "https://x.com/TapeOutCF/status/2136266727482962398",
-                       "https://x.com/TapeOutCF/status/2136019750920565225",
+                       "https://x.com/AB_geniuss/status/2137420640512876734",
+                       "https://x.com/fruitfly_world/status/2131789425570890199",
+                       "assets/videos/tapeliquid-howto-ab.mp4",
+                       "assets/videos/tapefly-fruitfly.mp4",
                        "Source on X"):
             self.assertIn(marker, html)
         # v2.5.0: Tools redesign, Games hub, draggable smaller TapeAI
