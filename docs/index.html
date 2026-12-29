@@ -316,6 +316,46 @@ html[lang="en"] #view-home h1 .grad{font-family:'Fraunces',serif;font-style:ital
 .heroorn:before,.heroorn:after{content:"";height:1px;width:64px;background:linear-gradient(90deg,transparent,rgba(0,217,154,.7))}
 .heroorn:after{background:linear-gradient(90deg,rgba(0,217,154,.7),transparent)}
 @media(max-width:600px){#view-home h1{font-size:3.35rem}.herotag{margin:.95rem auto 1.5rem;font-size:1rem;padding:0 .4rem}}
+
+/* ===== v2.4 TapeAI floating agent widget ===== */
+#tapeaiFab{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:90;display:flex;align-items:center;gap:.55rem;border:0;cursor:pointer;font:inherit;padding:.45rem 1rem .45rem .45rem;border-radius:999px;background:linear-gradient(135deg,#ffe066,#f7c948 55%,#e8a317);color:#2a1c00;font-weight:800;font-size:.95rem;box-shadow:0 16px 38px -10px rgba(247,201,72,.75),0 6px 18px rgba(0,0,0,.45);transition:transform .2s,opacity .2s}
+#tapeaiFab:hover{transform:translateY(-2px) scale(1.03)}
+#tapeaiFab .fabmark{position:relative;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff7d6,#f7c948 70%);display:flex;align-items:center;justify-content:center;box-shadow:inset 0 0 0 2px rgba(255,255,255,.65)}
+#tapeaiFab .fabmark svg{border-radius:6px}
+#tapeaiFab .spark{position:absolute;top:-4px;right:-4px;font-size:.95rem;line-height:1;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+#tapeaiFab:before{content:"";position:absolute;inset:-5px;border-radius:999px;border:2px solid rgba(247,201,72,.65);animation:tapeaiPulse 2.2s ease-out infinite;pointer-events:none}
+@keyframes tapeaiPulse{0%{transform:scale(.96);opacity:.9}70%{transform:scale(1.14);opacity:0}100%{transform:scale(1.14);opacity:0}}
+body.tapeai-open #tapeaiFab{opacity:0;pointer-events:none;transform:translateY(8px) scale(.92)}
+#tapeaiPanel{position:fixed;right:18px;bottom:calc(18px + env(safe-area-inset-bottom));z-index:91;width:min(400px,calc(100vw - 24px));height:min(600px,calc(100dvh - 110px));display:flex;flex-direction:column;border-radius:24px;overflow:hidden;background:linear-gradient(170deg,#121c33,#0a101f 78%);border:1px solid rgba(247,201,72,.45);box-shadow:0 34px 80px -20px rgba(0,0,0,.85),0 0 0 1px rgba(255,255,255,.04);transform:translateY(24px) scale(.97);opacity:0;pointer-events:none;transition:transform .28s cubic-bezier(.22,.8,.3,1),opacity .22s}
+#tapeaiPanel.open{transform:none;opacity:1;pointer-events:auto}
+.tapeai-head{display:flex;align-items:center;gap:.7rem;padding:.9rem 1rem;background:linear-gradient(120deg,rgba(247,201,72,.20),rgba(0,217,154,.12));border-bottom:1px solid rgba(247,201,72,.35)}
+.tapeai-head .hmark{width:42px;height:42px;border-radius:50%;background:radial-gradient(circle at 32% 28%,#fff7d6,#f7c948 72%);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.tapeai-head .hmark svg{border-radius:5px}
+.tapeai-head h3{margin:0;font-family:'Sora','Noto Sans Bengali','Noto Sans SC',sans-serif;font-size:1.05rem;line-height:1.2}
+.tapeai-head .sub{display:flex;align-items:center;gap:.4rem;color:var(--muted);font-size:.8rem}
+.tapeai-head .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 9px rgba(0,217,154,.95)}
+#tapeaiClose{margin-left:auto;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--text);font-size:1.05rem;cursor:pointer;line-height:1}
+#tapeaiClose:hover{border-color:#f7c948;color:#f7c948}
+#tapeaiMsgs{flex:1;overflow-y:auto;padding:1rem;display:flex;flex-direction:column;gap:.65rem;overscroll-behavior:contain}
+.tmsg{max-width:86%;padding:.68rem .9rem;border-radius:17px;font-size:.93rem;line-height:1.55;white-space:pre-line;word-wrap:break-word}
+.tmsg a{color:var(--accent2);font-weight:600}
+.tmsg.bot{align-self:flex-start;background:#16223d;border:1px solid var(--line);border-bottom-left-radius:6px}
+.tmsg.me{align-self:flex-end;background:linear-gradient(120deg,#00e6a3,#00c88c);color:#03231a;font-weight:550;border-bottom-right-radius:6px}
+.tmsg.typing{display:flex;gap:.32rem;align-items:center;padding:.85rem 1rem}
+.tmsg.typing i{width:8px;height:8px;border-radius:50%;background:#f7c948;animation:tapeaiDot 1s ease-in-out infinite}
+.tmsg.typing i:nth-child(2){animation-delay:.15s}.tmsg.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tapeaiDot{0%,100%{transform:translateY(0);opacity:.45}50%{transform:translateY(-5px);opacity:1}}
+#tapeaiChips{display:flex;gap:.45rem;flex-wrap:wrap;padding:.2rem 1rem .7rem}
+#tapeaiChips button{border:1px solid rgba(247,201,72,.55);background:rgba(247,201,72,.09);color:#ffe9a8;font:inherit;font-size:.82rem;font-weight:600;padding:.42rem .8rem;border-radius:999px;cursor:pointer}
+#tapeaiChips button:hover{background:rgba(247,201,72,.2)}
+.tapeai-input{display:flex;gap:.55rem;padding:.8rem;border-top:1px solid var(--line);background:rgba(6,10,20,.65)}
+#tapeaiText{flex:1;border-radius:999px;padding:.72rem 1.05rem}
+#tapeaiSend{flex:0 0 auto;width:47px;height:47px;border-radius:50%;border:0;cursor:pointer;background:linear-gradient(135deg,#ffe066,#e8a317);color:#2a1c00;font-size:1.15rem;font-weight:800;box-shadow:0 10px 24px -8px rgba(247,201,72,.8)}
+#tapeaiSend:active{transform:scale(.94)}
+@media(max-width:600px){#tapeaiFab{right:14px;bottom:calc(14px + env(safe-area-inset-bottom))}#tapeaiPanel{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));width:auto;height:min(78dvh,640px);border-radius:22px}}
+@media(prefers-reduced-motion:reduce){#tapeaiFab:before{animation:none}}
+main{padding-bottom:7.5rem}@media(max-width:600px){#view-home .socialrow.bottom{margin-bottom:4.6rem}}
+
 </style></head><body><main>
 <nav><div class="brand" onclick="showView('home')" title="Home">Redwanul<span>.</span><svg class="brandlogo" width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:7px;flex:0 0 auto;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.5)"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg></div>
 <div class="langswitch" role="group" aria-label="Language / ভাষা / 语言"><button type="button" data-lang="en" onclick="applyLang('en',true)">EN</button><button type="button" data-lang="bn" onclick="applyLang('bn',true)">বাংলা</button><button type="button" data-lang="zh" onclick="applyLang('zh',true)">中文</button></div>
@@ -1195,7 +1235,7 @@ function applyLang(lang,save){
   document.querySelectorAll('.langswitch button').forEach(b=>{
     b.classList.toggle('on',b.dataset.lang===lang);
     b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});
-  const skipSel='#termList,#quizBox,.status,.result,#gbTable,#sigSvg,#emitChart,#campList,#campIntro,#campNote,#campFilters,#histList,#histIntro,#histNote,.langswitch,script,style';
+  const skipSel='#tapeaiFab,#tapeaiPanel,#termList,#quizBox,.status,.result,#gbTable,#sigSvg,#emitChart,#campList,#campIntro,#campNote,#campFilters,#histList,#histIntro,#histNote,.langswitch,script,style';
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   for(const node of nodes){
@@ -1218,9 +1258,177 @@ function applyLang(lang,save){
   convert();emission();renderGate();
   document.getElementById('latchmsg').textContent=S().latchDefault;
   check(false);checkLink(false);renderCampaigns();renderHistory();
+  if(window.renderTapeAI)renderTapeAI();
 }
 applyLang(LANG,false);
 (function(){const v=(location.hash||'').replace('#','');
   if(v==='tools'||v==='tapeout'||v==='campaigns'||v==='history')showView(v);})();
 
-</script></main></body></html>
+</script></main><button id="tapeaiFab" type="button" aria-label="Open TapeAI Agent" aria-haspopup="dialog"><span class="fabmark"><svg width="26" height="26" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg><span class="spark" aria-hidden="true">✨</span></span><span>TapeAI</span></button>
+<section id="tapeaiPanel" role="dialog" aria-modal="false" aria-label="TapeAI Agent" hidden>
+<div class="tapeai-head"><div class="hmark"><svg width="25" height="25" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg></div>
+<div><h3 id="tapeaiTitle">TapeAI Agent</h3><div class="sub"><span class="dot"></span><span id="tapeaiOnline">Online · answers offline</span></div></div>
+<button id="tapeaiClose" type="button" aria-label="Close">✕</button></div>
+<div id="tapeaiMsgs" aria-live="polite"></div>
+<div id="tapeaiChips"></div>
+<form class="tapeai-input" id="tapeaiForm"><input id="tapeaiText" type="text" autocomplete="off" maxlength="300" placeholder="Ask about TapeOut, $BEM, campaigns…"><button id="tapeaiSend" type="submit" aria-label="Send">➤</button></form>
+</section>
+<script>
+/* ===== v2.4 TapeAI agent: offline rule-based assistant (no external API) ===== */
+const TAPEAI_UI={
+ en:{online:'Online · answers offline',ph:'Ask about TapeOut, $BEM, campaigns…',
+  greet:'Hi! I am TapeAI ✨ Ask me about TapeOut, $BEM, Proof of Design, campaigns, or scam safety.\nEducation only — not financial advice, and I never predict prices.',
+  chips:['What is TapeOut?','TapeGit campaign','How do I mine $BEM?','Check a scam link'],
+  fallback:'I do not know that yet. Try asking about:\n• What is TapeOut?\n• $BEM and Proof of Design\n• TapeGit campaign (405 BEM)\n• NAND and LATCH\n• Scam-link safety\n• TapeOut history'},
+ bn:{online:'অনলাইন · অফলাইনে উত্তর দেয়',ph:'TapeOut, $BEM, campaign নিয়ে জিজ্ঞেস করো…',
+  greet:'হ্যালো! আমি TapeAI ✨ TapeOut, $BEM, Proof of Design, campaign বা scam safety নিয়ে জিজ্ঞেস করো।\nশুধু শিক্ষার জন্য — আর্থিক পরামর্শ নয়, আমি কখনো দামের পূর্বাভাস দিই না।',
+  chips:['TapeOut কী?','TapeGit campaign','কীভাবে $BEM মাইন করব?','Scam link যাচাই'],
+  fallback:'এটা আমি এখনো জানি না। এইগুলো জিজ্ঞেস করে দেখো:\n• TapeOut কী?\n• $BEM আর Proof of Design\n• TapeGit campaign (405 BEM)\n• NAND আর LATCH\n• Scam-link safety\n• TapeOut-এর ইতিহাস'},
+ zh:{online:'在线 · 离线回答',ph:'问问 TapeOut、$BEM、活动…',
+  greet:'你好！我是 TapeAI ✨ 可以问我 TapeOut、$BEM、设计证明、活动或防诈骗。\n仅供学习 — 不是投资建议，我从不预测价格。',
+  chips:['什么是 TapeOut？','TapeGit 活动','如何挖 $BEM？','检查诈骗链接'],
+  fallback:'这个我还不知道。可以试着问：\n• 什么是 TapeOut？\n• $BEM 和设计证明\n• TapeGit 活动（405 BEM）\n• NAND 和 LATCH\n• 诈骗链接安全\n• TapeOut 历史'}};
+const TAPEAI_KB=[
+{p:100,k:['price','prediction','predict','moon','pump','invest','buy bem','sell','দাম','কিনব','বিনিয়োগ','价格','预测','投资','买'],
+ a:{en:'I cannot predict prices or give financial advice. $BEM is a young, volatile token — do your own research, never invest money you cannot afford to lose, and beware anyone promising guaranteed profit: that is a scam sign.',
+    bn:'আমি দামের পূর্বাভাস বা আর্থিক পরামর্শ দিতে পারি না। $BEM নতুন ও অস্থির token — নিজে research করো, হারালে ক্ষতি হবে এমন টাকা কখনো লাগিও না, আর নিশ্চিত লাভের প্রতিশ্রুতি দিলে সাবধান: ওটা scam-এর চিহ্ন।',
+    zh:'我不能预测价格，也不能给投资建议。$BEM 是年轻且波动大的代币 — 请自己做研究，绝不要投入输不起的钱；任何承诺保证收益的人都是诈骗信号。'}},
+{p:95,k:['seed phrase','seed','private key','recovery phrase','সিড','প্রাইভেট কি','助记词','私钥'],
+ a:{en:'⚠️ NEVER share your seed phrase or private key with anyone — not support, not an admin, not a website. Whoever has it owns your wallet. Real support will never ask for it.',
+    bn:'⚠️ Seed phrase বা private key কখনো কাউকে দিও না — support, admin, website কাউকেই না। যার কাছে এটা আছে, wallet তারই। আসল support কখনো এটা চায় না।',
+    zh:'⚠️ 绝不要把助记词或私钥告诉任何人 — 客服、管理员、网站都不行。谁拿到它，谁就拥有你的钱包。真正的客服永远不会索要。'}},
+{p:90,k:['tapegit','405','holiday giveaway','git push'],
+ a:{en:'🎁 TapeGit Holiday Giveaway: 405 BEM pool, 2 BEM per selected project. Deadline Jan 24, 2027 (UTC+8).\nHow to join: 1) Publish your GitHub open-source project in full on tapegit.com 2) Reply under the original @TapeOutCF campaign post with your GitHub link + TapeGit link + a short intro 3) Like + repost the post and follow @TapeOutCF and @Blonskr.\nRewards are first come, first served after verification — do not wait for the last day!',
+    bn:'🎁 TapeGit Holiday Giveaway: 405 BEM পুল, প্রতি selected project 2 BEM। Deadline 24 জানুয়ারি 2027 (UTC+8)।\nযোগ দিতে: 1) GitHub open-source project পুরোপুরি tapegit.com-এ publish করো 2) @TapeOutCF-এর original campaign post-এর নিচে GitHub link + TapeGit link + ছোট intro দিয়ে reply দাও 3) Post like + repost করো, @TapeOutCF আর @Blonskr-কে follow করো।\nReward first come, first served — শেষ দিনের অপেক্ষা করো না!',
+    zh:'🎁 TapeGit 节日赠礼：405 BEM 奖池，每个入选项目 2 BEM。截止日期 2027 年 1 月 24 日（UTC+8）。\n参与方式：1) 在 tapegit.com 完整发布你的 GitHub 开源项目 2) 在 @TapeOutCF 原活动帖下回复 GitHub 链接 + TapeGit 链接 + 简短介绍 3) 点赞 + 转发帖子，并关注 @TapeOutCF 和 @Blonskr。\n奖励先到先得，核实后发放 — 不要等到最后一天！'}},
+{p:88,k:['builder camp','grant','10000','10,000'],
+ a:{en:'🏕️ TapeOut Builder Camp Season 01: 10,000 USDT developer grant pool. Applications close Jan 11, 2027. Organized by TapeOut Community Foundation × SIMAN LABS × TapeUP. See the Campaigns page on this site for the source link.',
+    bn:'🏕️ TapeOut Builder Camp Season 01: 10,000 USDT developer grant পুল। আবেদন শেষ 11 জানুয়ারি 2027। আয়োজক TapeOut Community Foundation × SIMAN LABS × TapeUP। Source link এই site-এর Campaigns page-এ আছে।',
+    zh:'🏕️ TapeOut Builder Camp 第一季：10,000 USDT 开发者资助奖池。申请于 2027 年 1 月 11 日截止。由 TapeOut Community Foundation × SIMAN LABS × TapeUP 主办。来源链接见本站活动页。'}},
+{p:86,k:['tapeai program','skill','bot creator','50000','50,000','tai'],
+ a:{en:'🤖 TapeAI × SIMAN LABS Skill × Bot Creator Program: 50,000 TAI prize pool, ending Dec 31, 2026 at 08:00 (UTC+8) — ending soon! Source: https://tapeai.store',
+    bn:'🤖 TapeAI × SIMAN LABS Skill × Bot Creator Program: 50,000 TAI prize পুল, শেষ 31 ডিসেম্বর 2026 সকাল 08:00 (UTC+8) — শীঘ্রই শেষ হচ্ছে! Source: https://tapeai.store',
+    zh:'🤖 TapeAI × SIMAN LABS Skill × Bot 创作者计划：50,000 TAI 奖池，2026 年 12 月 31 日 08:00（UTC+8）截止 — 即将结束！来源：https://tapeai.store'}},
+{p:84,k:['campaign','reward','ক্যাম্পেইন','রিওয়ার্ড','活动','奖励'],
+ a:{en:'🎁 Live campaigns now:\n• TapeGit Holiday Giveaway — 405 BEM, 2 per project, deadline Jan 24, 2027\n• Builder Camp Season 01 — 10,000 USDT grants, closes Jan 11, 2027\n• TapeAI Skill × Bot Program — 50,000 TAI, ends Dec 31, 2026\nTap "TapeOut Campaign" on the home page to see all 18 campaigns with countdowns.',
+    bn:'🎁 এখন live campaign:\n• TapeGit Holiday Giveaway — 405 BEM, প্রতি project 2, deadline 24 জানুয়ারি 2027\n• Builder Camp Season 01 — 10,000 USDT grant, শেষ 11 জানুয়ারি 2027\n• TapeAI Skill × Bot Program — 50,000 TAI, শেষ 31 ডিসেম্বর 2026\nসব 18টা campaign countdown সহ দেখতে home page-এর "TapeOut Campaign" button-এ tap করো।',
+    zh:'🎁 当前进行中的活动：\n• TapeGit 节日赠礼 — 405 BEM，每项目 2 BEM，截止 2027 年 1 月 24 日\n• Builder Camp 第一季 — 10,000 USDT 资助，2027 年 1 月 11 日截止\n• TapeAI Skill × Bot 计划 — 50,000 TAI，2026 年 12 月 31 日结束\n点击首页的“TapeOut Campaign”按钮查看全部 18 个活动和倒计时。'}},
+{p:82,k:['link checker','scam link','check a link','check link','fake link','লিংক','链接','诈骗链接'],
+ a:{en:'🔗 Use the Scam-link checker in Tools: paste the link (do not open it!) and it checks the address offline — lookalike brand domains, hidden destinations, lure words. Green light = no warning signs, red light = danger. It never visits the link. Safest habit: type official addresses yourself.',
+    bn:'🔗 Tools-এর Scam-link checker ব্যবহার করো: link paste করো (খুলো না!) — এটা offline-এ ঠিকানা যাচাই করে: ভুয়া brand domain, লুকানো গন্তব্য, লোভের শব্দ। সবুজ বাতি = বিপদের চিহ্ন নেই, লাল বাতি = বিপদ। এটা কখনো link-এ যায় না। সবচেয়ে নিরাপদ: অফিসিয়াল ঠিকানা নিজে type করো।',
+    zh:'🔗 使用工具里的诈骗链接检测器：粘贴链接（不要打开！），它会离线检查地址 — 仿冒品牌域名、隐藏目的地、诱饵词。绿灯 = 无危险信号，红灯 = 危险。它绝不会访问该链接。最安全的习惯：自己输入官方地址。'}},
+{p:80,k:['scam','offer','guaranteed','double','স্ক্যাম','অফার','诈骗','优惠'],
+ a:{en:'🛡️ Scam red flags: guaranteed profit, "send 10 get 100 back", urgency ("only today!"), asking for seed phrase, fake support DMs. Paste any offer into the Scam checker in Tools to see its risk score. A clean result is never a guarantee of safety.',
+    bn:'🛡️ Scam-এর চিহ্ন: নিশ্চিত লাভ, "10 পাঠাও 100 ফেরত পাও", তাড়াহুড়া ("শুধু আজকেই!"), seed phrase চাওয়া, ভুয়া support DM। যেকোনো offer Tools-এর Scam checker-এ paste করে risk score দেখো। পরিষ্কার ফলাফল মানেই নিরাপদ নয়।',
+    zh:'🛡️ 诈骗信号：保证收益、“发 10 返 100”、催促（“仅限今天！”）、索要助记词、假客服私信。把任何优惠粘贴到工具的诈骗检测器里查看风险评分。结果干净也不等于安全。'}},
+{p:78,k:['converter','convert','usdt','কনভার্টার','换算'],
+ a:{en:'🧮 The Coin converter in Tools works offline: type the amount, the price per coin in USDT, and an optional fee %. It never fetches or invents a live price — always check the real price on a trusted exchange.',
+    bn:'🧮 Tools-এর Coin converter offline কাজ করে: পরিমাণ, প্রতি coin-এর USDT দাম, আর চাইলে fee % লেখো। এটা কখনো live দাম আনে না বা বানায় না — আসল দাম বিশ্বস্ত exchange-এ দেখো।',
+    zh:'🧮 工具里的币种换算器离线工作：输入数量、每币 USDT 价格和可选手续费 %。它从不抓取或编造实时价格 — 务必在可信交易所查看真实价格。'}},
+{p:76,k:['wallet','ওয়ালেট','钱包'],
+ a:{en:'👛 A wallet stores your keys and lets you hold and send crypto. Your seed phrase IS the wallet — anyone with it can take everything. Never share it, and double-check addresses before sending.',
+    bn:'👛 Wallet তোমার key রাখে, crypto ধরে রাখা আর পাঠানো যায়। Seed phrase-ই আসল wallet — যার কাছে আছে সে সব নিতে পারে। কখনো share করো না, পাঠানোর আগে ঠিকানা যাচাই করো।',
+    zh:'👛 钱包保存你的密钥，让你持有和发送加密资产。助记词就是钱包本身 — 谁拿到它，谁就能拿走一切。绝不要分享，发送前务必核对地址。'}},
+{p:74,k:['blockchain','ব্লকচেইন','区块链'],
+ a:{en:'⛓️ A blockchain is a public record book shared and verified by many computers. Once written, records are very hard to change — that is why TapeOut circuits taped out on-chain become permanent assets.',
+    bn:'⛓️ Blockchain হলো সবার জন্য খোলা হিসাবের খাতা, অনেক computer মিলে যাচাই করে। একবার লেখা হলে বদলানো খুব কঠিন — তাই TapeOut circuit on-chain-এ tape out হলে তা স্থায়ী সম্পদ হয়।',
+    zh:'⛓️ 区块链是由许多计算机共同维护和验证的公开账本。一旦写入就很难更改 — 所以 TapeOut 电路在链上流片后会成为永久资产。'}},
+{p:72,k:['mine','mining','how to tape','tape out steps','মাইন','挖矿','如何挖'],
+ a:{en:'⛏️ Mining on TapeOut = designing. Steps: 1) Design — arrange NAND + LATCH blocks on the canvas 2) Build — simulate and test the logic 3) Tape out — finalize, components are burned 4) Circuit NFT — your circuit is minted on-chain 5) Mine $BEM — it earns under Proof of Design. Try the circuit simulator in Tools first!',
+    bn:'⛏️ TapeOut-এ mining মানে design করা। ধাপ: 1) Design — canvas-এ NAND + LATCH সাজাও 2) Build — simulate করে logic পরীক্ষা করো 3) Tape out — চূড়ান্ত করো, component burn হয় 4) Circuit NFT — circuit on-chain-এ mint হয় 5) Mine $BEM — Proof of Design-এ আয় করে। আগে Tools-এর circuit simulator চেষ্টা করো!',
+    zh:'⛏️ 在 TapeOut 挖矿就是设计。步骤：1) 设计 — 在画布上排列 NAND + LATCH 2) 构建 — 模拟并测试逻辑 3) 流片 — 定版，组件被销毁 4) Circuit NFT — 电路在链上铸造 5) 挖 $BEM — 通过设计证明获得收益。先试试工具里的电路模拟器！'}},
+{p:70,k:['proof of design','pod','প্রুফ অব ডিজাইন','设计证明'],
+ a:{en:'🎨 Proof of Design (PoD): instead of burning electricity like Bitcoin mining, you prove you designed a working circuit. The taped-out circuit NFT becomes the miner and earns $BEM. Design is asset!',
+    bn:'🎨 Proof of Design (PoD): Bitcoin mining-এর মতো বিদ্যুৎ পোড়ানোর বদলে তুমি প্রমাণ করো তুমি কাজের circuit design করেছ। Tape out করা Circuit NFT-ই miner হয়, $BEM আয় করে। Design is asset!',
+    zh:'🎨 设计证明（PoD）：不像比特币挖矿那样消耗电力，你证明自己设计出了能工作的电路。流片后的 Circuit NFT 成为矿机，赚取 $BEM。设计即资产！'}},
+{p:68,k:['bem','token','supply','halving','emission','টোকেন','代币'],
+ a:{en:'🪙 $BEM is TapeOut\'s reward token on BNB Chain. Hard cap 21,000,000. Initial emission ~7,200/day, halving roughly every 4 years. The contract is sealed (no owner). You earn it by designing circuits — Proof of Design, not hashpower.',
+    bn:'🪙 $BEM হলো BNB Chain-এ TapeOut-এর reward token। Hard cap 21,000,000। শুরুর emission দিনে ~7,200, প্রায় 4 বছরে halving। Contract sealed (কোনো owner নেই)। Circuit design করেই এটা আয় হয় — Proof of Design, hashpower নয়।',
+    zh:'🪙 $BEM 是 TapeOut 在 BNB Chain 上的奖励代币。硬上限 21,000,000。初始发行约每天 7,200，约每 4 年减半。合约已封存（无所有者）。靠设计电路赚取 — 设计证明，而非算力。'}},
+{p:66,k:['nand','latch','gate','circuit','গেট','সার্কিট','逻辑门','电路'],
+ a:{en:'🔌 TapeOut circuits are built from two blocks: NAND (thinking — output 0 only when both inputs are 1) and LATCH (remembering — holds 1 bit). NAND alone can build every other gate: NOT, AND, OR, XOR. Try the Gate builder in the TapeOut page!',
+    bn:'🔌 TapeOut circuit দুটি block দিয়ে তৈরি: NAND (চিন্তা — দুই input-ই 1 হলেই output 0) আর LATCH (মনে রাখা — 1 bit ধরে রাখে)। শুধু NAND দিয়েই সব gate বানানো যায়: NOT, AND, OR, XOR। TapeOut page-এর Gate builder চেষ্টা করো!',
+    zh:'🔌 TapeOut 电路由两种模块构成：NAND（思考 — 两个输入都是 1 时输出才为 0）和 LATCH（记忆 — 保存 1 比特）。只用 NAND 就能搭出所有门：NOT、AND、OR、XOR。试试 TapeOut 页面的逻辑门搭建器！'}},
+{p:64,k:['history','story','started','when','ইতিহাস','গল্প','历史','故事'],
+ a:{en:'📜 TapeOut story: Aug 15, 2026 — Blonskr builds Behemoth, a 4-bit on-chain CPU. Then the TapeOut protocol and $BEM launch (Aug 21). Oct–Dec: X Layer × TapeOut Accelerate hackathon (100,000 USDT). Dec 2026: TapeGit, TapeAI, Fab X arrive; holiday giveaway pool grows to 405 BEM. Full timeline: tap "TapeOut History" on the home page.',
+    bn:'📜 TapeOut-এর গল্প: 15 আগস্ট 2026 — Blonskr বানায় Behemoth, 4-bit on-chain CPU। তারপর TapeOut protocol আর $BEM launch (21 আগস্ট)। অক্টোবর–ডিসেম্বর: X Layer × TapeOut Accelerate hackathon (100,000 USDT)। ডিসেম্বর 2026: TapeGit, TapeAI, Fab X আসে; holiday giveaway পুল বেড়ে 405 BEM। পুরো timeline: home page-এর "TapeOut History" button-এ tap করো।',
+    zh:'📜 TapeOut 的故事：2026 年 8 月 15 日 — Blonskr 做出 4 位链上 CPU Behemoth。随后 TapeOut 协议和 $BEM 上线（8 月 21 日）。10–12 月：X Layer × TapeOut Accelerate 黑客松（100,000 USDT）。2026 年 12 月：TapeGit、TapeAI、Fab X 到来；节日赠礼奖池增至 405 BEM。完整时间线：点击首页的“TapeOut History”按钮。'}},
+{p:62,k:['blonskr','founder','who made','প্রতিষ্ঠাতা','创始人'],
+ a:{en:'👨‍💻 Blonskr is TapeOut\'s young founder — a school-age coder who built Behemoth (4-bit on-chain CPU) and then the TapeOut protocol in Aug 2026. Follow @Blonskr on X; official site: https://tapeout.net',
+    bn:'👨‍💻 Blonskr হলো TapeOut-এর তরুণ প্রতিষ্ঠাতা — স্কুল-বয়সী coder, 2026-এর আগস্টে Behemoth (4-bit on-chain CPU) আর তারপর TapeOut protocol বানায়। X-এ @Blonskr follow করো; official site: https://tapeout.net',
+    zh:'👨‍💻 Blonskr 是 TapeOut 的年轻创始人 — 一名学生程序员，2026 年 8 月先做出 Behemoth（4 位链上 CPU），随后创立 TapeOut 协议。在 X 上关注 @Blonskr；官网：https://tapeout.net'}},
+{p:60,k:['redwanul','telegram','contact','social','যোগাযোগ','联系'],
+ a:{en:'🙋 This toolkit is built by Redwanul.\nX: https://x.com/RedwanulWeb3\nTelegram: https://t.me/redwanul777',
+    bn:'🙋 এই toolkit তৈরি করেছেন Redwanul।\nX: https://x.com/RedwanulWeb3\nTelegram: https://t.me/redwanul777',
+    zh:'🙋 本工具包由 Redwanul 制作。\nX: https://x.com/RedwanulWeb3\nTelegram: https://t.me/redwanul777'}},
+{p:58,k:['glossary','word','meaning','শব্দকোষ','术语'],
+ a:{en:'📖 The Glossary in Tools explains 44 crypto words simply — searchable, in English, Bangla and Chinese. Try searching "nand", "seed" or "bem".',
+    bn:'📖 Tools-এর Glossary-তে 44টি crypto শব্দ সহজভাবে বোঝানো আছে — খোঁজা যায়, English, বাংলা আর Chinese-এ। "nand", "seed" বা "bem" লিখে খুঁজে দেখো।',
+    zh:'📖 工具里的术语表用简单的话讲解 44 个加密术语 — 可搜索，有英文、孟加拉文和中文。试着搜索“nand”“seed”或“bem”。'}},
+{p:50,k:['tapeout','টেপআউট'],
+ a:{en:'⬢ TapeOut is an on-chain circuit design protocol. You do not buy a mining machine — you design one from NAND (thinking) and LATCH (remembering) blocks. Taping out burns the components and mints a Circuit NFT that mines $BEM under Proof of Design. Official site: https://tapeout.net',
+    bn:'⬢ TapeOut হলো on-chain circuit design protocol। তুমি mining machine কেনো না — NAND (চিন্তা) আর LATCH (মনে রাখা) block দিয়ে নিজে design করো। Tape out করলে component burn হয়ে Circuit NFT তৈরি হয়, সেটা Proof of Design-এ $BEM mine করে। Official site: https://tapeout.net',
+    zh:'⬢ TapeOut 是链上电路设计协议。你不买矿机 — 你用 NAND（思考）和 LATCH（记忆）模块亲自设计。流片会销毁组件并铸造 Circuit NFT，它通过设计证明挖 $BEM。官网：https://tapeout.net'}},
+{p:40,k:['hello','hi','hey','হ্যালো','সালাম','你好'],
+ a:{en:'Hello! 👋 Ask me about TapeOut, $BEM, campaigns, or scam safety.',
+    bn:'হ্যালো! 👋 TapeOut, $BEM, campaign বা scam safety নিয়ে জিজ্ঞেস করো।',
+    zh:'你好！👋 可以问我 TapeOut、$BEM、活动或防诈骗。'}},
+{p:38,k:['thank','ধন্যবাদ','谢谢'],
+ a:{en:'You are welcome! Design is asset. ⬢',bn:'স্বাগতম! Design is asset. ⬢',zh:'不客气！设计即资产。⬢'}}];
+function tapeAiAnswer(q){
+  const s=' '+(q||'').toLowerCase()+' ';let best=null,bestScore=0;
+  for(const e of TAPEAI_KB){let sc=0;
+    for(const k of e.k){if(s.indexOf(k.toLowerCase())>=0)sc+=10+k.length;}
+    if(sc>0){sc+=e.p*10;if(sc>bestScore){bestScore=sc;best=e;}}}
+  return best?best.a[LANG]:TAPEAI_UI[LANG].fallback;
+}
+const tapeaiMsgs=[];
+function tapeaiRenderMsg(m){
+  const box=document.getElementById('tapeaiMsgs');
+  const d=document.createElement('div');d.className='tmsg '+m.role;
+  m.text.split(/(https?:\/\/[^\s]+)/g).forEach(part=>{
+    if(/^https?:\/\//.test(part)){const a=document.createElement('a');a.href=part;a.target='_blank';a.rel='noopener';a.textContent=part;d.appendChild(a);}
+    else d.appendChild(document.createTextNode(part));});
+  box.appendChild(d);box.scrollTop=box.scrollHeight;return d;
+}
+function tapeaiPush(role,text){const m={role:role,text:text};tapeaiMsgs.push(m);tapeaiRenderMsg(m);}
+function tapeaiAsk(q){
+  q=(q||'').trim();if(!q)return;
+  tapeaiPush('me',q);
+  const box=document.getElementById('tapeaiMsgs');
+  const t=document.createElement('div');t.className='tmsg bot typing';t.innerHTML='<i></i><i></i><i></i>';
+  box.appendChild(t);box.scrollTop=box.scrollHeight;
+  setTimeout(()=>{t.remove();tapeaiPush('bot',tapeAiAnswer(q));},650);
+}
+function renderTapeAI(){
+  const ui=TAPEAI_UI[LANG];
+  document.getElementById('tapeaiOnline').textContent=ui.online;
+  document.getElementById('tapeaiText').placeholder=ui.ph;
+  const chips=document.getElementById('tapeaiChips');chips.innerHTML='';
+  ui.chips.forEach(c=>{const b=document.createElement('button');b.type='button';b.textContent=c;
+    b.onclick=()=>tapeaiAsk(c);chips.appendChild(b);});
+  if(tapeaiMsgs.length===1&&tapeaiMsgs[0].greet){
+    tapeaiMsgs[0].text=ui.greet;
+    document.getElementById('tapeaiMsgs').innerHTML='';tapeaiRenderMsg(tapeaiMsgs[0]);}
+}
+function tapeaiOpen(open){
+  const p=document.getElementById('tapeaiPanel');
+  if(open){p.hidden=false;requestAnimationFrame(()=>p.classList.add('open'));
+    document.body.classList.add('tapeai-open');
+    if(!tapeaiMsgs.length){const m={role:'bot',text:TAPEAI_UI[LANG].greet,greet:true};
+      tapeaiMsgs.push(m);tapeaiRenderMsg(m);}
+    if(window.matchMedia('(hover:hover)').matches)document.getElementById('tapeaiText').focus();
+  }else{p.classList.remove('open');document.body.classList.remove('tapeai-open');
+    setTimeout(()=>{if(!p.classList.contains('open'))p.hidden=true;},300);}
+}
+document.getElementById('tapeaiFab').addEventListener('click',()=>tapeaiOpen(true));
+document.getElementById('tapeaiClose').addEventListener('click',()=>tapeaiOpen(false));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')tapeaiOpen(false);});
+document.getElementById('tapeaiForm').addEventListener('submit',e=>{
+  e.preventDefault();const inp=document.getElementById('tapeaiText');
+  tapeaiAsk(inp.value);inp.value='';});
+renderTapeAI();
+if(location.hash==='#tapeai')tapeaiOpen(true);
+window.TapeAI={ask:tapeAiAnswer,open:tapeaiOpen};
+</script>
+</body></html>
