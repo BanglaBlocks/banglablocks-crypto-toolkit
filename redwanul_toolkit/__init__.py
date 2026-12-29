@@ -7,5 +7,5 @@ TapeOut / $BEM (Proof of Design) explainer. Education only, no hype,
 no profit promises, no financial advice.
 """
 
-__version__ = "2.5.3"
+__version__ = "2.6.0"
 __all__ = ["__version__"]
