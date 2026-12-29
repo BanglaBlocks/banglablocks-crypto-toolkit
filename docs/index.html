@@ -6,7 +6,7 @@
 <meta name="description" content="Free open-source crypto beginner toolkit in English, Bangla and Chinese with a language switcher: 44-term glossary, scam checker, scam-link checker, TapeOut / $BEM explainer and an interactive NAND + LATCH circuit simulator.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@500;600;700&family=Syne:wght@600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@600;700;800&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Space+Grotesk:wght@500;600;700&family=Fraunces:ital,opsz,wght@1,9..144,600;1,9..144,700&family=JetBrains+Mono:wght@500;600&family=Noto+Sans+SC:wght@400;500;700;900&family=Noto+Sans+Bengali:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#070b16;--panel:#10172a;--panel2:#0c1326;--line:#24314f;--text:#f2f5fc;--muted:#a7b4cc;--accent:#00c88c;--accent2:#38bdf8;--warn:#fbbf24;--bad:#f87171}
 *{box-sizing:border-box}
@@ -357,7 +357,7 @@ body.tapeai-open #tapeaiFab{opacity:0;pointer-events:none;transform:translateY(8
 main{padding-bottom:7.5rem}@media(max-width:600px){#view-home .socialrow.bottom{margin-bottom:4.6rem}}
 
 
-/* ===== v2.5 Tools redesign: featured + asymmetric numbered cards, Syne names ===== */
+/* ===== v2.5 Tools redesign: featured + asymmetric numbered cards, clean Sora names ===== */
 .toolsboard{display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-top:1.15rem}
 .toolcard{position:relative;display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:1rem;text-align:left;color:var(--text);font:inherit;cursor:pointer;border:1px solid var(--line);border-radius:26px;padding:1.35rem;min-height:176px;overflow:hidden;background:radial-gradient(280px 170px at 88% -25%,color-mix(in srgb,var(--ta) 26%,transparent),transparent 65%),linear-gradient(165deg,#121b32,#090f1e 78%);transition:transform .22s,border-color .22s,box-shadow .22s}
 .toolcard:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.16) 1.2px,transparent 1.3px);background-size:15px 15px;mask-image:radial-gradient(190px 130px at 92% 0,#000,transparent 72%);-webkit-mask-image:radial-gradient(190px 130px at 92% 0,#000,transparent 72%);pointer-events:none}
@@ -366,18 +366,18 @@ main{padding-bottom:7.5rem}@media(max-width:600px){#view-home .socialrow.bottom{
 .toolcard .tnum{position:absolute;top:1.05rem;right:1.2rem;font-family:'JetBrains Mono',monospace;font-size:.78rem;font-weight:600;letter-spacing:.18em;color:color-mix(in srgb,var(--ta) 80%,#fff)}
 .toolcard .ticon{position:relative;width:66px;height:66px;border-radius:21px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,color-mix(in srgb,var(--ta) 30%,transparent),color-mix(in srgb,var(--tb) 16%,transparent));border:1px solid color-mix(in srgb,var(--ta) 55%,transparent);box-shadow:0 14px 30px -12px color-mix(in srgb,var(--ta) 75%,transparent),inset 0 1px 0 rgba(255,255,255,.16)}
 .toolcard .ticon svg{width:35px;height:35px}
-.toolcard h3{position:relative;max-width:calc(100% - 46px);overflow-wrap:break-word;font-family:'Syne','Noto Sans Bengali','Noto Sans SC',sans-serif;font-weight:800;font-size:1.3rem;line-height:1.16;letter-spacing:-.01em;margin:0}
-html[lang="bn"] .toolcard h3{font-family:'Noto Sans Bengali','Syne',sans-serif}
-html[lang="zh"] .toolcard h3{font-family:'Noto Sans SC','Syne',sans-serif}
+.toolcard h3{position:relative;max-width:100%;padding-right:2.6rem;word-break:normal;overflow-wrap:normal;hyphens:none;text-wrap:balance;font-family:'Sora','Noto Sans Bengali','Noto Sans SC',sans-serif;font-weight:700;font-size:1.22rem;line-height:1.28;letter-spacing:-.015em;margin:0}
+html[lang="bn"] .toolcard h3{font-family:'Noto Sans Bengali','Sora',sans-serif;font-weight:700}
+html[lang="zh"] .toolcard h3{font-family:'Noto Sans SC','Sora',sans-serif;font-weight:700}
 .toolcard .tgo{position:absolute;right:1.15rem;bottom:1.15rem;width:38px;height:38px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#06121f;background:linear-gradient(135deg,var(--ta),var(--tb));box-shadow:0 10px 22px -8px color-mix(in srgb,var(--ta) 80%,transparent);transition:transform .22s}
 .toolcard:hover .tgo{transform:translateX(3px) rotate(-8deg)}
 .toolcard.featured{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:1.25rem;min-height:142px;padding:1.5rem 1.6rem;border-color:color-mix(in srgb,var(--ta) 45%,transparent)}
 .toolcard.featured .ticon{width:82px;height:82px;border-radius:25px;flex:0 0 auto}
 .toolcard.featured .ticon svg{width:44px;height:44px}
-.toolcard.featured h3{font-size:1.85rem;max-width:none;padding-right:2.4rem}
+.toolcard.featured h3{font-size:1.7rem;max-width:none;padding-right:2.6rem;line-height:1.22}
 .toolcard.wide{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:flex-start;gap:1.15rem;min-height:118px;padding:1.2rem 1.45rem}
 .toolcard.wide .ticon{width:62px;height:62px;flex:0 0 auto}
-.toolcard.wide h3{font-size:1.45rem;max-width:none;padding-right:2.4rem}
+.toolcard.wide h3{font-size:1.35rem;max-width:none;padding-right:2.6rem}
 .tlights{display:flex;gap:.45rem;margin-top:.65rem}
 .tlights i{width:15px;height:15px;border-radius:50%}
 .tlights .g{background:radial-gradient(circle at 35% 30%,#7dffd4,#00d99a 65%);box-shadow:0 0 14px rgba(0,217,154,.95)}
@@ -387,12 +387,12 @@ html[lang="zh"] .toolcard h3{font-family:'Noto Sans SC','Syne',sans-serif}
 .gamecard{position:relative;text-align:left;color:var(--text);font:inherit;border:1px solid var(--line);border-radius:24px;padding:1.3rem;min-height:164px;display:flex;flex-direction:column;justify-content:space-between;gap:1rem;overflow:hidden;background:radial-gradient(240px 150px at 88% -25%,rgba(167,139,250,.28),transparent 65%),linear-gradient(165deg,#161233,#0a0f1e 78%)}
 button.gamecard{cursor:pointer;transition:transform .22s,border-color .22s,box-shadow .22s}
 button.gamecard:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.7);box-shadow:0 22px 44px -20px rgba(0,0,0,.75)}
-.gamecard h3{font-family:'Syne','Noto Sans Bengali','Noto Sans SC',sans-serif;font-weight:800;font-size:1.3rem;margin:0}
+.gamecard h3{font-family:'Sora','Noto Sans Bengali','Noto Sans SC',sans-serif;font-weight:700;font-size:1.2rem;line-height:1.28;word-break:normal;overflow-wrap:normal;margin:0}
 .gamecard .ticon{width:62px;height:62px;border-radius:20px;display:flex;align-items:center;justify-content:center;background:linear-gradient(145deg,rgba(167,139,250,.32),rgba(56,189,248,.16));border:1px solid rgba(167,139,250,.55);box-shadow:0 14px 30px -12px rgba(167,139,250,.7)}
 .gamecard.soon{opacity:.62;border-style:dashed;cursor:default}
 .gamecard.soon .ticon{background:rgba(255,255,255,.05);border-color:var(--line);box-shadow:none;font-size:1.5rem}
 .soonpill{font-family:'JetBrains Mono',monospace;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#f7c948;border:1px solid rgba(247,201,72,.55);background:rgba(247,201,72,.09);padding:.32rem .7rem;border-radius:999px;width:fit-content}
-@media(max-width:600px){.toolsboard{gap:.65rem}.toolcard{min-height:156px;padding:1.05rem;border-radius:22px}.toolcard .ticon{width:56px;height:56px;border-radius:18px}.toolcard .ticon svg{width:30px;height:30px}.toolcard h3{font-size:1.08rem}.toolcard.featured{min-height:126px;padding:1.15rem;gap:.95rem}.toolcard.featured .ticon{width:68px;height:68px;border-radius:21px}.toolcard.featured .ticon svg{width:37px;height:37px}.toolcard.featured h3{font-size:1.42rem}.toolcard.wide{min-height:104px;padding:1rem 1.1rem}.toolcard.wide h3{font-size:1.2rem}.toolcard .tgo{width:32px;height:32px;right:.9rem;bottom:.9rem}.gamesgrid{gap:.65rem}.gamecard{min-height:146px;padding:1.05rem}.gamecard h3{font-size:1.1rem}}
+@media(max-width:600px){.toolsboard{gap:.65rem}.toolcard{min-height:156px;padding:1.05rem;border-radius:22px}.toolcard .ticon{width:56px;height:56px;border-radius:18px}.toolcard .ticon svg{width:30px;height:30px}.toolcard h3{font-size:1.06rem;line-height:1.3;padding-right:2.3rem}.toolcard.featured{min-height:126px;padding:1.15rem;gap:.95rem}.toolcard.featured .ticon{width:68px;height:68px;border-radius:21px}.toolcard.featured .ticon svg{width:37px;height:37px}.toolcard.featured h3{font-size:1.38rem}.toolcard.wide{min-height:104px;padding:1rem 1.1rem}.toolcard.wide h3{font-size:1.18rem}.toolcard .tgo{width:32px;height:32px;right:.9rem;bottom:.9rem}.gamesgrid{gap:.65rem}.gamecard{min-height:146px;padding:1.05rem}.gamecard h3{font-size:1.06rem}}
 /* ===== v2.5 TapeAI smaller + draggable (Binance-style movable bubble) ===== */
 #tapeaiFab{padding:.34rem .82rem .34rem .34rem;gap:.44rem;font-size:.84rem;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
 #tapeaiFab .fabmark{width:35px;height:35px}
