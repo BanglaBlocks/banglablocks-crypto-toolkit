@@ -184,7 +184,7 @@ class V2Tests(unittest.TestCase):
         # v2.7.0 History + v2.8.0 in-page video playback, pro games
         self.assertNotIn("04 / HISTORY", html)
         for marker in ('class="histhero"', 'id="histStats"',
-                       'id="histVideos"', "Watch the story",
+                       'histVideoCard', "Watch how it works",
                        "TapeSwarm", "TAPELIQUID", "TapeFly", "Fab X",
                        "histIcon", "runDuck", "fightAct('special')", "TapeOut Blast",
                        "video.twimg.com/amplify_video/2129214973171949568",
