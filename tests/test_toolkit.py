@@ -159,6 +159,13 @@ class V2Tests(unittest.TestCase):
                        'data-lang="zh"', 'function applyLang', "localStorage",
                        "navigator.language"):
             self.assertIn(marker, html)
+        # v2.5.1: Campaign button uses navy-on-cream official logo
+        camp = html.split('class="btn campaign"',1)[1].split('</a>',1)[0]
+        self.assertIn('fill="#f4f3ef"', camp)
+        self.assertIn('fill="#192b53"', camp)
+        tape = html.split('class="btn tapeout"',1)[1].split('</a>',1)[0]
+        self.assertIn('fill="#ffffff"', tape)
+        self.assertIn('fill="#111111"', tape)
         # v2.5.0: Tools redesign, Games hub, draggable smaller TapeAI
         for marker in ('class="toolsboard"', "toolcard featured",
                        'id="panel-games"', "Coming soon", "Syne",
