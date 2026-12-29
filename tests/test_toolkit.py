@@ -159,6 +159,10 @@ class V2Tests(unittest.TestCase):
                        'data-lang="zh"', 'function applyLang', "localStorage",
                        "navigator.language"):
             self.assertIn(marker, html)
+        # v2.4.0: TapeAI floating agent widget, offline brain
+        for marker in ('id="tapeaiFab"', 'id="tapeaiPanel"', "tapeAiAnswer",
+                       "TapeAI Agent", "Jan 24, 2027", "405 BEM"):
+            self.assertIn(marker, html)
         self.assertTrue(any("\u0980" <= ch <= "\u09ff" for ch in html),
                         "Bangla translations must be present for the switcher")
         guide = (root / "docs" / "tapeout-guide.zh.md").read_text(encoding="utf-8")
