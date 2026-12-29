@@ -225,6 +225,14 @@ class V2Tests(unittest.TestCase):
         for handle in ("Blonskr","bitcoin2themars","BruceBlue",
                        "FelixWu88888","Kevin_ZX0","RedwanulWeb3"):
             self.assertTrue((DOCS / "assets" / "people" / (handle + ".jpg")).exists(), handle)
+        # v3.2.2 real project X pictures + emoji audit
+        self.assertIn("assets/projects/", html)
+        for handle in ("TapeOutWorld","TapeOutCF","Blonskr","TapeAIAgent",
+                       "TapeLaunch","Fabx_global","TAPELIQUID","fruitfly_world",
+                       "SIMANLABS","EmberWorldX","alephtape","XLayerOfficial"):
+            self.assertTrue((DOCS / "assets" / "projects" / (handle + ".jpg")).exists(), handle)
+        for emo in ("👆","🏃","🥊","🎬","⏳","🏆","🧰"):
+            self.assertNotIn(emo, html)
         # v2.7.0 History + v2.8.0 in-page video playback, pro games
         self.assertNotIn("04 / HISTORY", html)
         for marker in ('class="histhero"', 'id="histStats"',
