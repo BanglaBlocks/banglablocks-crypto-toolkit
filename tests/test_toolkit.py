@@ -172,9 +172,18 @@ class V2Tests(unittest.TestCase):
         tape = html.split('class="btn tapeout"',1)[1].split('</a>',1)[0]
         self.assertIn('fill="#ffffff"', tape)
         self.assertIn('fill="#111111"', tape)
+        # v2.6.0: four playable TapeOut games in the Games hub
+        for marker in ('id="panel-run"', 'id="panel-fight"',
+                       'id="panel-circuitrush"', 'id="panel-miner"',
+                       "Ryan BEM Run", "Ryan vs Blonskr", "Circuit Rush",
+                       "BEM Miner", "drawRyan", "drawBlonskr", "MARS",
+                       "Back to Games", "runStart", "fightStart",
+                       "crStart", "minerTap", "stopAllGames"):
+            self.assertIn(marker, html)
+        self.assertNotIn("gamecard soon", html)
         # v2.5.0: Tools redesign, Games hub, draggable smaller TapeAI
         for marker in ('class="toolsboard"', "toolcard featured",
-                       'id="panel-games"', "Coming soon", "Sora",
+                       'id="panel-games"', "Sora",
                        "rw-tapeai-pos", "pointerdown", "Games"):
             self.assertIn(marker, html)
         # v2.4.0: TapeAI floating agent widget, offline brain
