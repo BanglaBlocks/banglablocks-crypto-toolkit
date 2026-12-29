@@ -181,13 +181,15 @@ class V2Tests(unittest.TestCase):
                        "crStart", "minerTap", "stopAllGames"):
             self.assertIn(marker, html)
         self.assertNotIn("gamecard soon", html)
-        # v2.7.0: History pro redesign, more entries, credited X videos
+        # v2.7.0 History + v2.8.0 in-page video playback, pro games
         self.assertNotIn("04 / HISTORY", html)
         for marker in ('class="histhero"', 'id="histStats"',
                        'id="histVideos"', "Watch the story",
                        "TapeSwarm", "TAPELIQUID", "TapeFly", "Fab X",
-                       "histIcon", "loadHistVideo",
-                       "platform.twitter.com/widgets.js",
+                       "histIcon", "runDuck", "fightAct('special')", "TapeOut Blast",
+                       "video.twimg.com/amplify_video/2129214973171949568",
+                       "video.twimg.com/amplify_video/2127154293589651456",
+                       "playHistVideo",
                        "https://x.com/mdabdurrahim98/status/2129215403004223605",
                        "https://x.com/Blonskr/status/2127237934940135785",
                        "https://x.com/TapeOutCF/status/2136266727482962398",
