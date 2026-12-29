@@ -208,6 +208,16 @@ class V2Tests(unittest.TestCase):
         for coin in ("btc","eth","bnb","sol","xrp","doge","ada","trx",
                      "link","usdt","usdc","bem"):
             self.assertTrue((DOCS / "assets" / "coins" / (coin + ".svg")).exists(), coin)
+        # v3.2.0 TapeOut main hub
+        self.assertNotIn("02 / TAPEOUT", html)
+        for marker in ('id="hubRoot"', "renderHub", "renderHubPrice",
+                       "hubAvatar", "Ecosystem projects",
+                       "People of TapeOut", "https://x.com/",
+                       "TapeOutWorld", "TapeOutCF", "TapeAIAgent",
+                       "Fabx_global", "TAPELIQUID", "fruitfly_world",
+                       "bitcoin2themars", "FelixWu88888", "Kevin_ZX0",
+                       "hubPrice", "HUB_FAQ"):
+            self.assertIn(marker, html)
         # v2.7.0 History + v2.8.0 in-page video playback, pro games
         self.assertNotIn("04 / HISTORY", html)
         for marker in ('class="histhero"', 'id="histStats"',
