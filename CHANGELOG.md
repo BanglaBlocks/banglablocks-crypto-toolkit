@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.2.1
+
+- People of TapeOut now uses the real X profile pictures
+  (docs/assets/people/*.jpg, 256px) in large round ringed
+  avatars instead of drawn cartoon characters. Ryan BEM Run and
+  Ryan vs Blonskr use the same real profile pictures as the
+  character heads (Ryan red/gold, Blonskr navy/orange outfits),
+  replacing cartoon faces. Gameplay and controls unchanged.
+
 ## 3.2.0
 
 - TapeOut view rebuilt as the main hub: live $BEM price card
