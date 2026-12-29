@@ -563,7 +563,7 @@ button.action.ghostbtn:hover{border-color:var(--ta,#00e6a3);background:rgba(255,
 .livestat{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.65rem .85rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);margin:0 0 1rem;font-size:.88rem}
 .livebadge{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:800;letter-spacing:.08em;padding:.28rem .6rem;border-radius:999px;background:rgba(0,230,163,.15);color:#00e6a3;border:1px solid rgba(0,230,163,.5)}
 .livebadge.off{background:rgba(251,191,36,.13);color:#fbbf24;border-color:rgba(251,191,36,.5)}
-.livebadge.man{background:rgba(56,189,248,.13);color:#7dd3fc;border-color:rgba(56,189,248,.5)}
+#convPrice[readonly]{opacity:.92;cursor:default;border-style:dashed}
 .chg{font-family:'JetBrains Mono',monospace;font-weight:700}
 .chg.up{color:#00e6a3}.chg.down{color:#f87171}
 .refreshbtn{margin-left:auto;padding:.42rem .8rem;border-radius:999px;border:1px solid rgba(247,201,72,.6);background:rgba(247,201,72,.12);color:#f7c948;font:inherit;font-weight:750;font-size:.85rem;cursor:pointer}
@@ -703,12 +703,12 @@ address yourself instead of following links from messages.</small></div>
 
 <div class="panel" id="panel-converter" role="tabpanel" style="--ta:#f7c948;--tb:#fb923c">
 <div class="card"><div class="toolhead"><span class="tlogo" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="9" r="6.5"/><path d="M9 5.8v6.4M6.9 7.4c.5-.7 1.2-1 2.1-1 1.2 0 2.1.7 2.1 1.6 0 2.2-4.2 1.2-4.2 3.4 0 .9.9 1.6 2.1 1.6.9 0 1.6-.3 2.1-1"/><path d="M15.5 15.2a6.5 6.5 0 1 0 3.6 5.6M19.6 14.6v4h-4"/></svg></span><div><h2>Coin converter</h2><p class="tsub2">Live price + exchange fee comparison.</p></div></div>
-<p>Pick a coin — the live price fills in automatically. Then pick an exchange or wallet to compare its fee. You can still type your own price.</p>
+<p>Pick a coin — the live price fills in automatically and cannot be typed. Then pick an exchange or wallet to compare its fee.</p>
 <div class="coingrid" id="coinRow"></div>
 <div class="livestat" id="liveStat" aria-live="polite"></div>
 <div class="grid2">
 <div><label>Amount (coin)</label><input id="convAmount" type="number" min="0" step="any" value="2" oninput="convert()"></div>
-<div><label>Price per coin (USDT)</label><input id="convPrice" type="number" min="0" step="any" value="5" oninput="priceEdited()"></div>
+<div><label>Price per coin (USDT)</label><input id="convPrice" type="number" min="0" step="any" value="5" readonly aria-readonly="true" tabindex="-1"></div>
 <div><label>Direction</label><select id="convDir" onchange="convert()">
 <option value="toUsdt">Coin → USDT</option><option value="toCoin">USDT → Coin</option></select></div>
 </div>
@@ -975,7 +975,7 @@ const I18N={
 "Your result will appear here automatically when you paste a link above.":["উপরে লিংক পেস্ট করলেই এখানে ফলাফল আসবে।","在上方粘贴链接后，这里会自动显示结果。"],
 "A clean result never means \"safe\". Safest habit: type the official address yourself instead of following links from messages.":["পরিষ্কার ফলাফল মানেই \"নিরাপদ\" নয়। সবচেয়ে নিরাপদ অভ্যাস: মেসেজের লিংকে না গিয়ে নিজে অফিসিয়াল ঠিকানা টাইপ করো।","结果干净并不等于“安全”。最安全的习惯：自己输入官方地址，而不是点击消息里的链接。"],
 "Coin converter 🧮":["কয়েন কনভার্টার 🧮","币种换算器 🧮"],
-"Offline calculator — you type the price yourself, nothing is fetched and no live price is invented. The result updates automatically.":["অফলাইন ক্যালকুলেটর — দাম তুমি নিজে লিখবে, কিছুই আনা হয় না, লাইভ দাম বানানো হয় না। ফলাফল নিজে নিজে আপডেট হয়।","离线计算器 — 价格由你自己输入，不抓取数据，也不编造实时价格。结果会自动更新。"],
+
 "Amount (coin)":["পরিমাণ (কয়েন)","数量（币）"],"Price per coin (USDT)":["প্রতি কয়েনের দাম (USDT)","每币价格（USDT）"],
 "Fee % (optional)":["ফি % (ঐচ্ছিক)","手续费 %（可选）"],"Direction":["দিক","方向"],
 "Coin → USDT":["কয়েন → USDT","币 → USDT"],"USDT → Coin":["USDT → কয়েন","USDT → 币"],
@@ -1018,14 +1018,14 @@ const I18N={
 "Verify at official sources only.":["শুধু অফিসিয়াল সূত্রে যাচাই করো।","只通过官方渠道核实。"],
 "If it sounds too good, walk away.":["শুনতে অতিরিক্ত ভালো লাগলে সরে যাও।","听起来好得过分，就走开。"],
 "Higher = more danger. 50+ means walk away.":["বেশি মানেই বেশি বিপদ। 50+ হলে সরে যাও।","越高越危险。50+ 就走开。"],
-"Approximate example rates — edit the price to match your exchange.":["আনুমানিক উদাহরণ দাম — তোমার এক্সচেঞ্জের দাম অনুযায়ী বদলে নাও।","近似示例价格 — 请按你的交易所价格修改。"],
+
 "Pick a gate, flip the inputs, watch the truth table react.":["একটি গেট বেছে ইনপুট বদলাও, truth table দেখো।","选一个门，切换输入，观察真值表变化。"],
 "Guaranteed profit":["নিশ্চিত লাভের প্রতিশ্রুতি","保证盈利"],"Urgency":["তাড়াহুড়োর চাপ","紧迫施压"],
 "Seed phrase request":["Seed phrase চাওয়া","索要助记词"],"Send-to-receive":["পাঠালে ফেরত পাওয়ার ফাঁদ","先汇款后返利"],
 "Free claim pressure":["ফ্রি দাবির চাপ","免费领取施压"],"Fake admin DM":["ভুয়া অ্যাডমিন DM","假管理员私信"],
 "Unlock fee":["আনলক ফি","解锁费"],
 "Live price + exchange fee comparison.":["লাইভ দাম + এক্সচেঞ্জ ফি তুলনা।","实时价格 + 交易所手续费对比。"],
-"Pick a coin — the live price fills in automatically. Then pick an exchange or wallet to compare its fee. You can still type your own price.":["কয়েন বেছে নাও — লাইভ দাম নিজে নিজে বসে যাবে। তারপর এক্সচেঞ্জ বা wallet বেছে ফি তুলনা করো। নিজের দামও লিখতে পারো।","选择币种 — 实时价格会自动填入。再选择交易所或钱包对比手续费。你也可以自己输入价格。"],
+"Pick a coin — the live price fills in automatically and cannot be typed. Then pick an exchange or wallet to compare its fee.":["কয়েন বেছে নাও — লাইভ দাম নিজে নিজে বসে যাবে, নিজে লেখা যাবে না। তারপর এক্সচেঞ্জ বা wallet বেছে ফি তুলনা করো।","选择币种 — 实时价格会自动填入，不能自己输入。再选择交易所或钱包对比手续费。"],
 "Exchange / wallet — compare the fee:":["এক্সচেঞ্জ / wallet — ফি তুলনা করো:","交易所 / 钱包 — 对比手续费："],
 "Fees are typical approximate spot/swap fees — they can change and VIP levels differ. Always check the official fee page before trading.":["ফিগুলো সাধারণ আনুমানিক spot/swap ফি — বদলাতে পারে, VIP level অনুযায়ী আলাদা। ট্রেডের আগে অফিসিয়াল ফি পেজ দেখো।","手续费为常见的近似现货/兑换费率 — 可能变化，VIP 等级也不同。交易前请查看官方费率页。"],
 "Live prices: CoinGecko public API; $BEM via DexScreener (PancakeSwap pair on BNB Chain). Prices move fast — always confirm on a trusted exchange. Education only, not financial advice.":["লাইভ দাম: CoinGecko public API; $BEM DexScreener থেকে (BNB Chain-এ PancakeSwap pair)। দাম দ্রুত বদলায় — বিশ্বস্ত এক্সচেঞ্জে নিশ্চিত হও। শুধু শিক্ষার জন্য, আর্থিক পরামর্শ নয়।","实时价格：CoinGecko 公共 API；$BEM 来自 DexScreener（BNB Chain 上的 PancakeSwap 交易对）。价格变化快 — 请在可信交易所确认。仅供学习，不是财务建议。"],
@@ -1866,13 +1866,13 @@ window.EXCHANGES=[
  {id:'trust',name:'Trust Wallet',fee:0.70,color:'#3375bb',mark:'🛡',type:{en:'Wallet swap · varies',bn:'Wallet swap · বদলাতে পারে',zh:'钱包兑换 · 不固定'}},
  {id:'metamask',name:'MetaMask Swap',fee:0.875,color:'#e2761b',mark:'🦊',type:{en:'Wallet swap',bn:'Wallet swap',zh:'钱包兑换'}}];
 window.curEx='binance';
-window.livePrices={};window.liveChange={};window.liveAt=0;window.liveOk=false;window.priceManual=false;window.liveLoading=false;
+window.livePrices={};window.liveChange={};window.liveAt=0;window.liveOk=false;window.liveLoading=false;
 const CONV_STR={
-en:{live:'● LIVE',loading:'Loading live price…',unavail:'Live unavailable — type the price yourself',manual:'Manual price — tap a coin or Refresh for live',updated:t=>'updated '+t,refresh:'↻ Refresh',per:'1 ',approx:'approx. fee',cheapest:'Cheapest',
+en:{live:'● LIVE',loading:'Loading live price…',unavail:'Live unavailable — showing the last known price. Tap Refresh to try again',updated:t=>'updated '+t,refresh:'↻ Refresh',per:'1 ',approx:'approx. fee',cheapest:'Cheapest',
  compare:(ex,fee,feeAmt,unit,get,cheap,diff,more)=>'On <b>'+ex+'</b> (approx. '+fee+'% fee): fee = <b>'+feeAmt+' '+unit+'</b> · you receive <b>'+get+' '+unit+'</b><br>'+(more?'That is <b>'+diff+' '+unit+' less</b> than the cheapest here ('+cheap+').':'🏆 This is the cheapest fee in this list!')},
-bn:{live:'● লাইভ',loading:'লাইভ দাম আসছে…',unavail:'লাইভ দাম পাওয়া যাচ্ছে না — নিজে দাম লেখো',manual:'নিজের দেওয়া দাম — লাইভ পেতে কয়েনে ট্যাপ করো বা Refresh দাও',updated:t=>'আপডেট '+t,refresh:'↻ Refresh',per:'১ ',approx:'আনুমানিক ফি',cheapest:'সবচেয়ে কম',
+bn:{live:'● লাইভ',loading:'লাইভ দাম আসছে…',unavail:'লাইভ দাম পাওয়া যাচ্ছে না — শেষ জানা দাম দেখানো হচ্ছে। আবার চেষ্টা করতে Refresh দাও',updated:t=>'আপডেট '+t,refresh:'↻ Refresh',per:'১ ',approx:'আনুমানিক ফি',cheapest:'সবচেয়ে কম',
  compare:(ex,fee,feeAmt,unit,get,cheap,diff,more)=>'<b>'+ex+'</b>-এ (আনুমানিক '+fee+'% ফি): ফি = <b>'+feeAmt+' '+unit+'</b> · তুমি পাবে <b>'+get+' '+unit+'</b><br>'+(more?'এটা এখানকার সবচেয়ে কম ফি ('+cheap+')-এর চেয়ে <b>'+diff+' '+unit+' কম</b>।':'🏆 এই তালিকায় এটাই সবচেয়ে কম ফি!')},
-zh:{live:'● 实时',loading:'正在加载实时价格…',unavail:'实时价格不可用 — 请自己输入价格',manual:'手动价格 — 点币种或刷新获取实时价',updated:t=>'更新于 '+t,refresh:'↻ 刷新',per:'1 ',approx:'近似手续费',cheapest:'最便宜',
+zh:{live:'● 实时',loading:'正在加载实时价格…',unavail:'实时价格不可用 — 正在显示上次已知价格。点刷新重试',updated:t=>'更新于 '+t,refresh:'↻ 刷新',per:'1 ',approx:'近似手续费',cheapest:'最便宜',
  compare:(ex,fee,feeAmt,unit,get,cheap,diff,more)=>'在 <b>'+ex+'</b>（近似 '+fee+'% 手续费）：手续费 = <b>'+feeAmt+' '+unit+'</b> · 你收到 <b>'+get+' '+unit+'</b><br>'+(more?'这比本列表最便宜的（'+cheap+'）少 <b>'+diff+' '+unit+'</b>。':'🏆 这是本列表中最便宜的手续费！')}};
 window.CONV_T=function(){return CONV_STR[LANG];};
 function renderCoins(){
@@ -1887,8 +1887,8 @@ function pickExchange(id){window.curEx=id;renderExchanges();convert();}
 function applyLivePrice(){
   const sym=window.curCoin,c=COINS.find(x=>x.s===sym);
   const price=window.livePrices[sym];
-  if(price>0&&!window.priceManual)document.getElementById('convPrice').value=price;
-  else if(!window.liveOk&&c&&!window.priceManual&&!(parseFloat(document.getElementById('convPrice').value)>0))
+  if(price>0)document.getElementById('convPrice').value=price;
+  else if(c&&!(parseFloat(document.getElementById('convPrice').value)>0))
     document.getElementById('convPrice').value=c.fb;
   renderLiveStat();convert();
 }
@@ -1896,18 +1896,18 @@ function renderLiveStat(){
   const el=document.getElementById('liveStat');if(!el)return;
   const T=CONV_T(),sym=window.curCoin,price=window.livePrices[sym],chg=window.liveChange[sym];
   let badge,msg='';
-  if(window.priceManual){badge='<span class="livebadge man">MANUAL</span>';msg=T.manual;}
-  else if(window.liveLoading&&!price){badge='<span class="livebadge off">…</span>';msg=T.loading;}
-  else if(price>0){badge='<span class="livebadge">'+T.live+'</span>';
+  if(window.liveLoading&&!price){badge='<span class="livebadge off">…</span>';msg=T.loading;}
+  else if(price>0&&window.liveOk){badge='<span class="livebadge">'+T.live+'</span>';
     msg=T.per+sym+' = <b>'+fmtNum(price,price<1?6:2)+' USDT</b>'+
       (chg!==undefined&&chg!==null?' <span class="chg '+(chg>=0?'up':'down')+'">'+(chg>=0?'▲ +':'▼ ')+chg.toFixed(2)+'% 24h</span>':'')+
       ' <small>'+T.updated(new Date(window.liveAt).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}))+'</small>';}
-  else{badge='<span class="livebadge off">OFFLINE</span>';msg=T.unavail;}
+  else{badge='<span class="livebadge off">OFFLINE</span>';
+    const shown=parseFloat(document.getElementById('convPrice').value);
+    msg=T.unavail+(shown>0?' · '+T.per+sym+' = <b>'+fmtNum(shown,shown<1?6:2)+' USDT</b>':'');}
   el.innerHTML=badge+'<span>'+msg+'</span><button type="button" class="refreshbtn" onclick="refreshPrice()">'+T.refresh+'</button>';
 }
-function priceEdited(){window.priceManual=true;renderLiveStat();convert();}
-function refreshPrice(){window.priceManual=false;fetchLivePrices(true);}
-function pickCoin(sym){window.curCoin=sym;window.priceManual=false;
+function refreshPrice(){fetchLivePrices(true);}
+function pickCoin(sym){window.curCoin=sym;
   renderCoins();
   if(window.livePrices[sym]>0)applyLivePrice();
   else{const c=COINS.find(x=>x.s===sym);if(c)document.getElementById('convPrice').value=c.fb;
@@ -1932,7 +1932,7 @@ async function fetchLivePrices(force){
     if(pairs.length){window.livePrices.BEM=parseFloat(pairs[0].priceUsd);
       window.liveChange.BEM=pairs[0].priceChange?pairs[0].priceChange.h24:null;ok=true;}}
   window.liveLoading=false;
-  if(ok){window.liveOk=true;window.liveAt=Date.now();}
+  if(ok){window.liveOk=true;window.liveAt=Date.now();}else{window.liveOk=false;}
   applyLivePrice();
 }
 function swapConv(){const d=document.getElementById('convDir');
