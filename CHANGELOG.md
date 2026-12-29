@@ -1,5 +1,21 @@
 # Changelog
 
+## 3.2.4
+
+- Deep game-lag fix after extended simulated play of every game:
+  Ryan vs Blonskr arena pre-rendered to an offscreen canvas (per
+  frame only drawImage + fighters + particles), circular profile-pic
+  head sprites cached once, zero shadowBlur in Fight and Run,
+  particles capped at 40, fixed-timestep logic with dt clamp for
+  Fight and Run, AI decisions throttled to every 3rd tick with
+  movement continuation, cached health-bar gradients and blast
+  sprite, no per-frame allocations in game loops.
+- Ryan BEM Run scenery pre-rendered (sky/moon/pagodas/road), skyline
+  as a tiling strip, buildings and obstacles as cached sprites.
+  Measured headless (390px, 4x CPU throttle, 20s scripted play):
+  Fight 58.9 -> 59.9 fps, Run 42.5 -> 59.2 fps (p95 33.4 -> 16.8ms);
+  Circuit Rush, BEM Miner and Quiz steady 60 fps.
+
 ## 3.2.3
 
 - Game lag fix + full-site QA: adaptive quality (frame-time
