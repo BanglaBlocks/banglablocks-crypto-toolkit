@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.8.2
+
+- History videos are now hosted on the site itself
+  (docs/assets/videos/, same domain as the page) with local poster
+  images and a native video player, so they visibly load and play
+  on phones where the X/Twitter CDN was blocked. Creator credit and
+  source links to the original X posts are kept.
+
 ## 2.8.1
 
 - History videos now sit inside the timeline story at the matching
