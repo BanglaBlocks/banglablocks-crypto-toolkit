@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.5.2
+
+- Tools page names: replaced Syne with clean, readable Sora semibold/
+  bold, proper size and line-height, no mid-word breaks — names fit
+  one or two clean lines. Colorful cards unchanged.
+
 ## 2.5.1
 
 - TapeOut Campaign button now uses the other official TapeOut logo:
