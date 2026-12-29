@@ -1,5 +1,16 @@
 # Changelog
 
+## 2.4.0
+
+- TapeAI floating agent widget on every view: gold bubble with the
+  TapeOut mark (Binance-app style), premium chat panel (bottom sheet
+  on mobile), suggestion chips and typing indicator.
+- Offline rule-based brain (no external API) answering in the current
+  site language (EN/বাংলা/中文): TapeOut, $BEM, Proof of Design,
+  NAND/LATCH, mining steps, TapeGit + live campaigns, scam/link
+  safety, glossary terms, converter, history, Blonskr/Redwanul.
+  No financial advice or price predictions; disclaimer in greeting.
+
 ## 2.3.1
 
 - Premium hero typography: larger Bricolage headline with an
