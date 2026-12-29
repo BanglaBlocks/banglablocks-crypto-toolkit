@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.0.0
+
+- Coin converter live upgrade: 12 coins (BEM, BTC, ETH, BNB, SOL,
+  XRP, DOGE, ADA, TRX, LINK, USDT, USDC) with brand logos in a grid
+  selector; live USD price auto-fills from the CoinGecko public API
+  ($BEM via DexScreener's PancakeSwap pair on BNB Chain) with a LIVE
+  badge, 24h change and updated time. Manual price editing pauses
+  auto-fill until a coin re-tap or Refresh; offline fallback keeps an
+  editable price with a clear notice.
+- Fee area replaced by an exchange/wallet comparison list (MEXC,
+  OKX, Binance, Bybit, KuCoin, PancakeSwap, Trust Wallet, MetaMask
+  Swap) sorted cheapest first with typical approximate fees; picking
+  one shows the fee amount, what you receive, and how much less than
+  the cheapest option. Localized EN/Bangla/Chinese.
+
 ## 2.9.0
 
 - Professional upgrade of every tool interior: new gradient logo
