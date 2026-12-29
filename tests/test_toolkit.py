@@ -188,6 +188,13 @@ class V2Tests(unittest.TestCase):
                        'id="pbTable"', "renderToolPro", "pickCoin"):
             self.assertIn(marker, html)
         self.assertNotIn("Watch on X", html)
+        # v3.0.0 live converter: 12 coins, live APIs, exchange fees
+        for marker in ('id="exList"', 'id="liveStat"', 'id="convCompare"',
+                       "fetchLivePrices", "api.coingecko.com",
+                       "api.dexscreener.com", "pickExchange",
+                       "PancakeSwap", "MetaMask Swap", "Trust Wallet",
+                       "coinLogo", "priceEdited", "refreshPrice"):
+            self.assertIn(marker, html)
         # v2.7.0 History + v2.8.0 in-page video playback, pro games
         self.assertNotIn("04 / HISTORY", html)
         for marker in ('class="histhero"', 'id="histStats"',
