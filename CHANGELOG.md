@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.8.1
+
+- History videos now sit inside the timeline story at the matching
+  entry (explainer with the protocol, TapeSwarm with TapeSwarm,
+  grants and TapeGit posts with their entries) with localized
+  lead-in lines; the separate bottom video section was removed.
+
 ## 2.8.0
 
 - History videos fixed: the two posts that contain real video
