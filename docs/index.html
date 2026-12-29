@@ -630,6 +630,48 @@ button.action.ghostbtn:hover{border-color:var(--ta,#00e6a3);background:rgba(255,
 #panel-circuit td{font-family:'JetBrains Mono',monospace;background:rgba(255,255,255,.02)}
 #panel-circuit tr.hot td{background:rgba(0,230,163,.18)!important;color:#00e6a3;font-weight:800}
 @media(max-width:600px){.tlogo{width:54px;height:54px;border-radius:17px}.tlogo svg{width:30px;height:30px}.toolhead{gap:.8rem}.toolhead h2{font-size:1.38rem}.toolhead .tsub2{font-size:.86rem}.flaggrid{grid-template-columns:1fr}.gauge{width:92px;height:92px}.gauge .gin{width:70px;height:70px}}
+
+/* ===== v3.2 TapeOut main hub ===== */
+.hubhero{position:relative;overflow:hidden;margin:1.2rem 0 1rem;padding:2rem 1.5rem 1.5rem;border:1px solid rgba(0,230,163,.4);border-radius:24px;background:radial-gradient(560px 280px at 90% -60px,rgba(251,191,36,.22),transparent 62%),radial-gradient(520px 280px at 0% 115%,rgba(0,200,140,.2),transparent 60%),linear-gradient(160deg,#14203a,#0a101f 74%);box-shadow:0 26px 54px -28px rgba(0,0,0,.85)}
+.hubhero h2{font-family:'Bricolage Grotesque','Noto Sans Bengali','Noto Sans SC',sans-serif;font-size:clamp(2rem,1.5rem+3vw,3rem);margin:.6rem 0 .4rem;letter-spacing:-.03em}
+.hubhero p{color:var(--muted);margin:.2rem 0 1rem;max-width:62ch}
+.hubmark{width:58px;height:58px;border-radius:15px;box-shadow:0 10px 28px -8px rgba(0,230,163,.65)}
+.hubprice{display:flex;align-items:center;gap:.9rem;flex-wrap:wrap;border:1px solid rgba(251,191,36,.45);background:rgba(251,191,36,.07);border-radius:18px;padding:1rem 1.1rem;margin:1rem 0}
+.hubprice .hp-num{font-family:'Sora',sans-serif;font-size:2rem;font-weight:800;color:#fcd34d;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.hubprice small{color:var(--muted);display:block}
+.hubquick{display:grid;grid-template-columns:repeat(4,1fr);gap:.65rem;margin:1rem 0}
+.hubquick button{border:1px solid var(--line);background:linear-gradient(160deg,#121c33,#0b1224);color:var(--text);border-radius:16px;padding:.95rem .4rem;font:inherit;font-weight:700;font-size:.92rem;cursor:pointer}
+.hubquick button:hover{border-color:var(--accent);transform:translateY(-2px)}
+.hubquick .qi{display:block;font-size:1.35rem;margin-bottom:.25rem}
+.hubsec{font-family:'Bricolage Grotesque','Noto Sans Bengali','Noto Sans SC',sans-serif;font-size:1.55rem;margin:2rem 0 .3rem;letter-spacing:-.02em}
+.hubsub{color:var(--muted);margin:.1rem 0 1rem;font-size:.95rem}
+.ecogrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:.85rem}
+.ecocard{border:1px solid var(--line);border-radius:18px;padding:1.05rem;background:linear-gradient(165deg,#111a30,#0b1120 78%);display:flex;flex-direction:column;gap:.45rem}
+.ecocard:hover{border-color:rgba(0,230,163,.55)}
+.ecohead{display:flex;align-items:center;gap:.7rem}
+.ecomark{flex:0 0 auto;width:44px;height:44px;border-radius:13px;display:grid;place-items:center;font-family:'Sora',sans-serif;font-weight:800;color:#fff;font-size:.95rem;box-shadow:inset 0 1px 0 rgba(255,255,255,.25)}
+.ecocard h4{margin:0;font-family:'Sora',sans-serif;font-size:1.05rem;line-height:1.2}
+.ecocard p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.5;flex:1}
+.ecotag{align-self:flex-start;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);border:1px solid rgba(0,230,163,.4);border-radius:999px;padding:.14rem .6rem}
+.ecox{display:inline-flex;align-items:center;gap:.45rem;font-weight:700;color:var(--text);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:.42rem .9rem;font-size:.88rem;background:#080e1c}
+.ecox:hover{border-color:var(--accent2);color:var(--accent2)}
+.ecox .xlogo{font-weight:900}
+.econote{color:var(--muted);font-size:.82rem}
+.peoplegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.85rem}
+.person{border:1px solid var(--line);border-radius:18px;padding:1.05rem;background:linear-gradient(165deg,#131b31,#0b1120 78%);display:flex;gap:.9rem;align-items:flex-start}
+.person h4{margin:.1rem 0 .15rem;font-family:'Sora',sans-serif;font-size:1.02rem}
+.person p{margin:0 0 .5rem;color:var(--muted);font-size:.86rem;line-height:1.45}
+.avatar{flex:0 0 auto;width:64px;height:64px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
+.avatar svg{width:100%;height:100%;display:block}
+.nlgrid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
+.nlcard{border:1px solid var(--line);border-radius:18px;padding:1.1rem;background:linear-gradient(165deg,rgba(0,217,154,.08),rgba(56,189,248,.03))}
+.nlcard h4{margin:.2rem 0 .4rem;font-family:'Sora',sans-serif;font-size:1.15rem}
+.nlcard p{margin:0;color:var(--muted);font-size:.9rem}
+.nlcard .mono{font-family:'JetBrains Mono',monospace;color:var(--accent);font-size:.85rem;margin-top:.6rem;display:block}
+.faq details{border:1px solid var(--line);border-radius:16px;padding:.95rem 1.1rem;margin:.6rem 0;background:var(--panel2)}
+.faq summary{cursor:pointer;font-weight:700;font-family:'Sora',sans-serif}
+.faq p{color:var(--muted);margin:.6rem 0 .2rem;font-size:.93rem}
+@media(max-width:600px){.hubquick{grid-template-columns:1fr 1fr}.ecogrid,.peoplegrid{grid-template-columns:1fr}.nlgrid{grid-template-columns:1fr}.hubhero{padding:1.5rem 1.15rem 1.2rem}.hubprice .hp-num{font-size:1.65rem}}
 </style></head><body><main>
 <nav><div class="brand" onclick="showView('home')" title="Home">Redwanul<span>.</span><svg class="brandlogo" width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:7px;flex:0 0 auto;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.5)"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg></div>
 <div class="langswitch" role="group" aria-label="Language / ভাষা / 语言"><button type="button" data-lang="en" onclick="applyLang('en',true)">EN</button><button type="button" data-lang="bn" onclick="applyLang('bn',true)">বাংলা</button><button type="button" data-lang="zh" onclick="applyLang('zh',true)">中文</button></div>
@@ -852,22 +894,8 @@ previous bit — that holding is the memory.</small>
 
 <div class="view" id="view-tapeout">
 <button type="button" class="homebtn" onclick="showView('home')">← <span>Home</span></button>
-<div class="sechead"><span class="no">02 / TAPEOUT</span><h2>TapeOut &amp; $BEM</h2><span class="bn">Circuits</span></div>
-<div class="card reveal" id="tapeout"><div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.4rem"><svg width="40" height="40" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:7px"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg><span style="font-weight:800;font-size:1.15rem">TapeOut</span></div><h2>Proof of Design, hands-on</h2>
-<p data-i18n-html="tapeIntro">On TapeOut you do not buy a mining machine — you <b>design</b> one. Circuits are built on-chain from two transistor types, <b>NAND</b> (thinking) and <b>LATCH</b> (remembering). Taping out burns the components and mints a <b>Circuit NFT</b> that mines <b>$BEM</b>.</p>
-<div class="process" aria-label="Tape-out process">
-<div><span class="pn">STEP 1</span><h4>Design</h4><p>Arrange NAND + LATCH blocks on the canvas.</p></div>
-<div><span class="pn">STEP 2</span><h4>Build</h4><p>Simulate and test until the logic is right.</p></div>
-<div><span class="pn">STEP 3</span><h4>Tape out</h4><p>Finalize — the transistors are burned.</p></div>
-<div><span class="pn">STEP 4</span><h4>Circuit NFT</h4><p>The finished circuit is minted on-chain.</p></div>
-<div><span class="pn">STEP 5</span><h4>Mine $BEM</h4><p>Your circuit earns under Proof of Design.</p></div>
-</div>
-<div class="specgrid" aria-label="Verified TapeOut facts">
-<div><b>21M</b><span>$BEM max supply · hard cap</span></div>
-<div><b>~7,200</b><span>$BEM / day · initial emission</span></div>
-<div><b>~4 yrs</b><span>Halving interval</span></div>
-<div><b>BNB</b><span>Chain · sealed contract</span></div>
-</div>
+<div id="hubRoot"></div>
+<div class="card reveal" id="tapeout">
 <h3>Gate builder — every gate from NAND alone</h3>
 <p data-i18n-html="gateIntro">NAND is <em>functionally complete</em>: NOT, AND, OR and XOR can all be wired from NAND gates only. Pick a gate, flip the inputs, and watch the signal and truth table react.</p>
 <div class="builder">
@@ -898,7 +926,6 @@ previous bit — that holding is the memory.</small>
 <small>Approximate teaching model: 7,200/day at first, halving roughly every 4 years, 21M hard cap.
 Verified protocol parameters, simplified for learning — not a price prediction, not financial advice.</small></div>
 
-<p><small>Full toolkit: 44-term glossary, quiz, converter, scam checker, link checker, TapeOut explainer.</small></p>
 </div>
 
 <div class="view" id="view-campaigns">
@@ -1150,6 +1177,7 @@ function showView(name,keepTool){
   document.querySelectorAll('.view').forEach(v=>v.classList.toggle('active',v.id==='view-'+name));
   document.querySelectorAll('nav .links a').forEach(a=>a.classList.toggle('on',a.id==='nav-'+name));
   if(name==='tools'&&!keepTool)resetToolsGrid();
+  if(name==='tapeout'&&window.fetchLivePrices)fetchLivePrices(false);
   window.scrollTo(0,0);
   try{history.replaceState(null,'','#'+name);}catch(e){}
 }
@@ -1746,6 +1774,119 @@ function renderHistory(){
 }
 renderHistory();
 
+
+/* ===== v3.2 TapeOut main hub: ecosystem, people, live $BEM, FAQ ===== */
+const HUB_T={
+en:{title:'TapeOut & $BEM',tag:'The main hub — design circuits on-chain, mine $BEM with Proof of Design, and explore every project and person in the ecosystem.',
+live:'● LIVE $BEM price',per:'1 $BEM =',loading:'Loading live price…',off:'Live price unavailable right now — tap refresh.',refresh:'↻ Refresh',src:'DexScreener · PancakeSwap pair, BNB Chain. Prices move fast — confirm on a trusted exchange.',
+stats:[['21M','$BEM max supply · hard cap'],['~7,200','$BEM / day · initial emission'],['~4 yrs','halving interval'],['BNB Chain','sealed contract · no owner']],
+quick:[['campaigns','🏆','Campaigns'],['history','🕰️','History'],['games','🎮','Games'],['tools','🧰','Tools']],
+how:'How TapeOut works',howSub:'Five steps from an idea to a mining circuit NFT.',
+steps:[['Design','Arrange NAND + LATCH blocks on the canvas.'],['Build','Simulate and test until the logic is right.'],['Tape out','Finalize — the transistors are burned.'],['Circuit NFT','The finished circuit is minted on-chain.'],['Mine $BEM','Your circuit earns under Proof of Design.']],
+nl:'Two building blocks',nlSub:'Every TapeOut circuit is wired from just two transistor types.',
+nandT:'NAND — thinking',nandD:'The logic gate. Output is 0 only when both inputs are 1 — and NAND alone can build every other gate (try the gate builder below).',
+latchT:'LATCH — remembering',latchD:'The memory element. It holds one bit of state, so circuits can remember, count and compute step by step.',
+eco:'Ecosystem projects',ecoSub:'Every TapeOut project, marked with its category and its X account. Tap the handle to open it on X.',
+people:'People of TapeOut',peopleSub:'The founder, builders and community faces behind the ecosystem.',
+faq:'Questions, answered',noX:'X handle not confirmed yet',site:'Official site ↗',
+warn:'Education only — not financial advice. $BEM is volatile with shallow liquidity; never spend money you cannot afford to lose, and only trust handles linked from official sources.'},
+bn:{title:'TapeOut ও $BEM',tag:'মূল হাব — on-chain circuit design করো, Proof of Design দিয়ে $BEM মাইন করো, আর ecosystem-এর সব project আর মানুষকে চেনো।',
+live:'● লাইভ $BEM দাম',per:'১ $BEM =',loading:'লাইভ দাম আসছে…',off:'এখন লাইভ দাম পাওয়া যাচ্ছে না — refresh দাও।',refresh:'↻ Refresh',src:'DexScreener · PancakeSwap pair, BNB Chain। দাম দ্রুত বদলায় — বিশ্বস্ত এক্সচেঞ্জে নিশ্চিত হও।',
+stats:[['21M','$BEM সর্বোচ্চ supply · hard cap'],['~7,200','প্রতিদিন $BEM · শুরুর emission'],['~4 বছর','halving-এর ব্যবধান'],['BNB Chain','sealed contract · মালিক নেই']],
+quick:[['campaigns','🏆','ক্যাম্পেইন'],['history','🕰️','ইতিহাস'],['games','🎮','গেমস'],['tools','🧰','টুলস']],
+how:'TapeOut যেভাবে কাজ করে',howSub:'ধারণা থেকে mining circuit NFT — পাঁচ ধাপে।',
+steps:[['Design','Canvas-এ NAND + LATCH সাজাও।'],['Build','Logic ঠিক না হওয়া পর্যন্ত test করো।'],['Tape out','চূড়ান্ত করো — transistor burn হয়ে যায়।'],['Circuit NFT','তৈরি circuit on-chain mint হয়।'],['$BEM মাইন','Proof of Design-এ তোমার circuit আয় করে।']],
+nl:'দুটি মূল ব্লক',nlSub:'প্রতিটি TapeOut circuit মাত্র দুই ধরনের transistor দিয়ে তৈরি।',
+nandT:'NAND — চিন্তা',nandD:'Logic gate। দুটি input-ই 1 হলেই output 0 — আর শুধু NAND দিয়েই সব gate বানানো যায় (নিচে gate builder-এ দেখো)।',
+latchT:'LATCH — মনে রাখা',latchD:'Memory element। এক bit ধরে রাখে, তাই circuit মনে রাখতে, গুনতে আর ধাপে ধাপে হিসাব করতে পারে।',
+eco:'Ecosystem project',ecoSub:'TapeOut-এর সব project, category আর X account সহ। Handle-এ tap করলেই X খুলবে।',
+people:'TapeOut-এর মানুষজন',peopleSub:'Ecosystem-এর পেছনের founder, builder আর community মুখগুলো।',
+faq:'প্রশ্নের উত্তর',noX:'X handle এখনো নিশ্চিত নয়',site:'অফিসিয়াল সাইট ↗',
+warn:'শুধু শিক্ষার জন্য — আর্থিক পরামর্শ নয়। $BEM-এর দাম খুব ওঠানামা করে, liquidity কম; হারালে ক্ষতি হবে এমন টাকা কখনো দিও না, আর শুধু official source থেকে পাওয়া handle-ই বিশ্বাস করো।'},
+zh:{title:'TapeOut 与 $BEM',tag:'主枢纽 — 在链上设计电路，用设计证明挖 $BEM，并认识生态中的每个项目和人物。',
+live:'● $BEM 实时价格',per:'1 $BEM =',loading:'正在加载实时价格…',off:'暂时无法获取实时价格 — 点刷新重试。',refresh:'↻ 刷新',src:'DexScreener · PancakeSwap 交易对，BNB Chain。价格变化快 — 请在可信交易所确认。',
+stats:[['21M','$BEM 最大供应量 · 硬上限'],['~7,200','每天 $BEM · 初始发行'],['~4 年','减半间隔'],['BNB Chain','合约已密封 · 无所有者']],
+quick:[['campaigns','🏆','活动'],['history','🕰️','历史'],['games','🎮','游戏'],['tools','🧰','工具']],
+how:'TapeOut 如何运作',howSub:'从想法到挖矿电路 NFT，只需五步。',
+steps:[['设计','在画布上排列 NAND + LATCH 模块。'],['构建','模拟测试，直到逻辑正确。'],['流片','定版 — 晶体管会被销毁。'],['电路 NFT','完成的电路在链上铸造。'],['挖 $BEM','你的电路按设计证明获得收益。']],
+nl:'两种基本积木',nlSub:'每个 TapeOut 电路都只用两种晶体管搭建。',
+nandT:'NAND — 思考',nandD:'逻辑门。只有两个输入都是 1 时输出才为 0 — 而且仅用 NAND 就能搭出所有其他逻辑门（试试下方构建器）。',
+latchT:'LATCH — 记忆',latchD:'存储元件。它保存一个比特的状态，让电路能够记忆、计数、逐步计算。',
+eco:'生态项目',ecoSub:'所有 TapeOut 项目，标明类别和 X 账号。点击账号即可在 X 打开。',
+people:'TapeOut 的人物',peopleSub:'生态背后的创始人、建设者和社区面孔。',
+faq:'常见问题',noX:'X 账号尚未确认',site:'官方网站 ↗',
+warn:'仅供学习 — 不是财务建议。$BEM 波动大、流动性浅；不要投入你承受不起损失的钱，只信任官方渠道公布的账号。'}};
+const ECO=[
+['TapeOut','Protocol','TapeOutWorld','#00c88c','TO',{en:'The core protocol: design NAND + LATCH circuits on-chain, tape out, mine $BEM.',bn:'মূল protocol: on-chain NAND + LATCH circuit design, tape out, $BEM মাইন।',zh:'核心协议：在链上设计 NAND + LATCH 电路，流片，挖 $BEM。'}],
+['TapeOut Community Foundation','Foundation','TapeOutCF','#38bdf8','CF',{en:'Grants, Builder Camp, Hacker House and the TapeGit campaign.',bn:'Grant, Builder Camp, Hacker House আর TapeGit campaign।',zh:'资助、Builder Camp、Hacker House 和 TapeGit 活动。'}],
+['TapeGit','Open Source','Blonskr','#a78bfa','TG',{en:'Open-source repositories published on-chain. Site: tapegit.com',bn:'On-chain প্রকাশিত open-source repository। সাইট: tapegit.com',zh:'在链上发布的开源仓库。网站：tapegit.com'},'https://tapegit.com'],
+['TapeAI','AI','TapeAIAgent','#f59e0b','AI',{en:'AI agent project in the ecosystem, with creator programs.',bn:'Ecosystem-এর AI agent project, creator program সহ।',zh:'生态中的 AI 智能体项目，设有创作者计划。'}],
+['TapeLaunch','Launchpad','TapeLaunch','#fb7185','TL',{en:'Launching new TapeOut ecosystem projects and DeWeb builders.',bn:'নতুন TapeOut ecosystem project আর DeWeb builder launch করে।',zh:'孵化新的 TapeOut 生态项目和 DeWeb 建设者。'}],
+['Fab X','Mining · X Layer','Fabx_global','#f97316','FX',{en:'The X Layer side: mine $FAB with the same Proof of Design formula.',bn:'X Layer-এর দিক: একই Proof of Design সূত্রে $FAB মাইন।',zh:'X Layer 一侧：用同样的设计证明公式挖 $FAB。'}],
+['TapeRelay','Infra',null,'#22d3ee','TR',{en:'Communication nodes for the TapeOut / DeWEB network.',bn:'TapeOut / DeWEB network-এর communication node।',zh:'TapeOut / DeWEB 网络的通信节点。'}],
+['TapeSwarm','AI','Blonskr','#84cc16','TS',{en:'AI agent cluster that optimizes circuits together for BEM bounties.',bn:'AI agent cluster — একসাথে circuit optimize করে BEM bounty-র জন্য।',zh:'AI 智能体集群，协作优化电路以赢取 BEM 赏金。'}],
+['TAPELIQUID','DEX','TAPELIQUID','#e879f9','TQ',{en:'First TapeOut DEX on X Layer — spot and perps, fees burn $BEM.',bn:'X Layer-এ প্রথম TapeOut DEX — spot আর perps, ফি $BEM burn করে।',zh:'X Layer 上第一个 TapeOut DEX — 现货与永续，手续费销毁 $BEM。'}],
+['TapeFly','Game','fruitfly_world','#34d399','TF',{en:'Fruit-fly game whose brain is a real TapeOut circuit. Play to earn.',bn:'Fruit-fly game, যার মস্তিষ্ক আসল TapeOut circuit। খেলে আয়।',zh:'果蝇游戏，它的大脑是真正的 TapeOut 电路。玩游戏赚钱。'}],
+['SIMAN LABS','Builder','SIMANLABS','#60a5fa','SL',{en:'Builder lab behind Builder Camp and ecosystem programs.',bn:'Builder Camp আর ecosystem program-এর পেছনের builder lab।',zh:'Builder Camp 和生态计划背后的建设实验室。'}],
+['TapeXNOME','Collectible',null,'#facc15','TX',{en:'TapeOut collectible cards in the ecosystem.',bn:'Ecosystem-এর TapeOut collectible card।',zh:'生态中的 TapeOut 收藏卡。'}],
+['EmberWorldX','Game','EmberWorldX','#f87171','EW',{en:'Community game world in the TapeOut ecosystem.',bn:'TapeOut ecosystem-এর community game world।',zh:'TapeOut 生态中的社区游戏世界。'}],
+['AlephTape','Community','alephtape','#94a3b8','AT',{en:'Community livestreams and giveaways around TapeOut.',bn:'TapeOut নিয়ে community livestream আর giveaway।',zh:'围绕 TapeOut 的社区直播和抽奖。'}],
+['X Layer','Chain','XLayerOfficial','#e2e8f0','XL',{en:'OKX L2 chain hosting Fab X, TAPELIQUID and the Accelerate hackathon.',bn:'OKX L2 chain — Fab X, TAPELIQUID আর Accelerate hackathon এখানে।',zh:'OKX L2 链，承载 Fab X、TAPELIQUID 和 Accelerate 黑客松。'}]];
+const PEOPLE=[
+['Blonskr','Blonskr','hood',{en:'Founder. Built Behemoth, the on-chain 4-bit CPU, then TapeOut itself.',bn:'Founder। On-chain 4-bit CPU Behemoth, তারপর TapeOut বানিয়েছেন।',zh:'创始人。先造了链上 4 位 CPU Behemoth，然后造了 TapeOut。'}],
+['Martian Ryan','bitcoin2themars','ryan',{en:'Community champion backing builders — rainbow skin, MARS cap, gold chain.',bn:'Builder-দের পাশে থাকা community champion — rainbow skin, MARS cap, সোনার chain।',zh:'支持建设者的社区旗手 — 彩虹皮肤、MARS 帽、金链子。'}],
+['BruceBlue','BruceBlue','blue',{en:'TapeOut Hacker House organizer (Malaysia).',bn:'TapeOut Hacker House-এর আয়োজক (Malaysia)।',zh:'TapeOut Hacker House 组织者（马来西亚）。'}],
+['Felix Wu','FelixWu88888','felix',{en:'One City One Table offline meetups across the Greater Bay Area.',bn:'Greater Bay Area জুড়ে One City One Table offline meetup।',zh:'在大湾区举办 One City One Table 线下聚会。'}],
+['Kevin','Kevin_ZX0','kevin',{en:'Builder of the TapeOut Circuit Challenge daily puzzles.',bn:'TapeOut Circuit Challenge daily puzzle-এর builder।',zh:'TapeOut Circuit Challenge 每日谜题的作者。'}],
+['Redwanul','RedwanulWeb3','red',{en:'Builder of this site and toolkit — crypto explained simply.',bn:'এই site আর toolkit-এর builder — crypto সহজভাবে।',zh:'本站和工具包的作者 — 简单讲清加密。'}]];
+const HUB_FAQ=[
+[{en:'What is Proof of Design?',bn:'Proof of Design কী?',zh:'什么是设计证明？'},{en:'Mining by design skill, not hashpower. A smaller, shallower circuit costs less (area × depth) and earns more $BEM.',bn:'Hashpower নয়, design-এর দক্ষতায় mining। ছোট, অগভীর circuit-এর খরচ কম (area × depth), আয় বেশি।',zh:'靠设计技巧挖矿，而不是算力。更小、更浅的电路成本更低（面积 × 深度），赚得更多。'}],
+[{en:'How do I start?',bn:'কীভাবে শুরু করব?',zh:'如何开始？'},{en:'Design on the free canvas at tapeout.net, test your logic, then tape out — transistors burn and your Circuit NFT starts mining.',bn:'tapeout.net-এর free canvas-এ design করো, logic test করো, তারপর tape out — transistor burn হয়ে Circuit NFT mining শুরু করে।',zh:'在 tapeout.net 的免费画布上设计，测试逻辑，然后流片 — 晶体管销毁，电路 NFT 开始挖矿。'}],
+[{en:'Is $BEM safe to buy?',bn:'$BEM কেনা কি নিরাপদ?',zh:'买 $BEM 安全吗？'},{en:'No crypto is safe. $BEM is small, volatile and thinly traded. Learn first, verify contract addresses officially, never use money you cannot lose.',bn:'কোনো crypto-ই নিরাপদ নয়। $BEM ছোট, দাম ওঠানামা করে, liquidity কম। আগে শেখো, official ভাবে contract যাচাই করো।',zh:'没有任何加密资产是安全的。$BEM 规模小、波动大、流动性薄。先学习，官方核实合约地址。'}],
+[{en:'Where do campaigns live?',bn:'Campaign কোথায় পাব?',zh:'活动在哪里？'},{en:'Tap Campaigns above — live, ongoing and past TapeOut campaigns with rewards, countdowns and official source links.',bn:'উপরে Campaigns-এ tap করো — live, ongoing আর past campaign, reward, countdown আর official link সহ।',zh:'点上方“活动” — 正在进行和往期的 TapeOut 活动，含奖励、倒计时和官方链接。'}]];
+function hubAvatar(kind){
+  if(kind==='ryan')return '<svg viewBox="0 0 64 64"><defs><linearGradient id="ryg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f87171"/><stop offset=".35" stop-color="#fbbf24"/><stop offset=".65" stop-color="#34d399"/><stop offset="1" stop-color="#818cf8"/></linearGradient></defs><rect width="64" height="64" fill="#141c36"/><circle cx="32" cy="30" r="16" fill="url(#ryg)"/><path d="M16 26a16 16 0 0 1 32 0z" fill="#111"/><path d="M18 14l-3-7 8 4zM46 14l3-7-8 4z" fill="#111"/><text x="32" y="23" font-size="7" font-weight="800" fill="#fff" text-anchor="middle" font-family="Sora,sans-serif">MARS</text><circle cx="26" cy="31" r="2" fill="#111"/><circle cx="38" cy="31" r="2" fill="#111"/><path d="M27 39q5 4 10 0" stroke="#111" fill="none" stroke-width="2"/><path d="M29 40l1.5 4L32 40z" fill="#fff"/><path d="M14 64c2-10 9-14 18-14s16 4 18 14z" fill="#111"/><path d="M24 52q8 7 16 0" stroke="#fbbf24" stroke-width="3.5" fill="none"/></svg>';
+  const conf={hood:['#1e293b','#f59e0b','B'],blue:['#1d4ed8','#93c5fd','B'],felix:['#0f766e','#5eead4','F'],kevin:['#6d28d9','#c4b5fd','K'],red:['#065f46','#6ee7b7','R']}[kind]||['#334155','#e2e8f0','?'];
+  return '<svg viewBox="0 0 64 64"><rect width="64" height="64" fill="#10172a"/><circle cx="32" cy="27" r="15" fill="'+conf[0]+'"/><path d="M17 27a15 15 0 0 1 30 0l-4-9H21z" fill="'+conf[1]+'" opacity=".85"/><circle cx="27" cy="28" r="2" fill="#fff"/><circle cx="37" cy="28" r="2" fill="#fff"/><path d="M27 35q5 4 10 0" stroke="#fff" fill="none" stroke-width="2"/><path d="M13 64c2-11 10-16 19-16s17 5 19 16z" fill="'+conf[0]+'"/><text x="32" y="61" font-size="11" font-weight="800" fill="'+conf[1]+'" text-anchor="middle" font-family="Sora,sans-serif">'+conf[2]+'</text></svg>';
+}
+window.renderHubPrice=function(){
+  const el=document.getElementById('hubPrice');if(!el)return;
+  const T=HUB_T[LANG],price=window.livePrices&&window.livePrices.BEM,chg=window.liveChange&&window.liveChange.BEM;
+  let mid;
+  if(price>0)mid='<span class="hp-num">$'+price.toFixed(price<1?4:2)+'</span>'+(chg!==null&&chg!==undefined?'<span class="chg '+(chg>=0?'up':'down')+'">'+(chg>=0?'▲ +':'▼ ')+chg.toFixed(2)+'% 24h</span>':'');
+  else mid='<span class="hp-num" style="font-size:1.1rem;color:var(--muted)">'+(window.liveLoading?T.loading:T.off)+'</span>';
+  el.innerHTML='<img class="cimg" src="assets/coins/bem.svg" alt="$BEM" width="46" height="46"><span><small>'+T.live+' · '+T.per+'</small>'+mid+'<small>'+T.src+'</small></span><button type="button" class="refreshbtn" onclick="fetchLivePrices(true)">'+T.refresh+'</button>';
+};
+window.renderHub=function(){
+  const root=document.getElementById('hubRoot');if(!root)return;
+  const T=HUB_T[LANG];
+  const bow='<svg class="hubmark" viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg>';
+  root.innerHTML=
+  '<div class="hubhero">'+bow+'<h2>'+T.title+'</h2><p>'+T.tag+'</p>'
+  +'<div class="hubprice" id="hubPrice"></div>'
+  +'<div class="specgrid" style="margin:.4rem 0 0">'+T.stats.map(s=>'<div><b>'+s[0]+'</b><span>'+s[1]+'</span></div>').join('')+'</div>'
+  +'<div class="hubquick">'+T.quick.map(q=>'<button type="button" onclick="'+(q[0]==='games'?"openTool('games')":"showView('"+q[0]+"')")+'"><span class="qi">'+q[1]+'</span>'+q[2]+'</button>').join('')+'</div></div>'
+  +'<h3 class="hubsec">'+T.how+'</h3><p class="hubsub">'+T.howSub+'</p>'
+  +'<div class="process">'+T.steps.map((s,i)=>'<div><span class="pn">STEP '+(i+1)+'</span><h4>'+s[0]+'</h4><p>'+s[1]+'</p></div>').join('')+'</div>'
+  +'<h3 class="hubsec">'+T.nl+'</h3><p class="hubsub">'+T.nlSub+'</p>'
+  +'<div class="nlgrid"><div class="nlcard"><h4>'+T.nandT+'</h4><p>'+T.nandD+'</p><span class="mono">NAND(1,1)=0 · NAND(0,1)=1</span></div>'
+  +'<div class="nlcard"><h4>'+T.latchT+'</h4><p>'+T.latchD+'</p><span class="mono">SET → Q=1 · RESET → Q=0 · HOLD</span></div></div>'
+  +'<h3 class="hubsec">'+T.eco+'</h3><p class="hubsub">'+T.ecoSub+'</p>'
+  +'<div class="ecogrid">'+ECO.map(e=>'<article class="ecocard"><div class="ecohead"><span class="ecomark" style="background:'+e[3]+'">'+e[4]+'</span><h4>'+e[0]+'</h4></div>'
+    +'<span class="ecotag">'+e[1]+'</span><p>'+e[5][LANG]+'</p>'
+    +(e[2]?'<a class="ecox" href="https://x.com/'+e[2]+'" target="_blank" rel="noopener"><span class="xlogo">𝕏</span> @'+e[2]+' ↗</a>':'<span class="econote">'+T.noX+'</span>')
+    +(e[6]?'<a class="ecox" href="'+e[6]+'" target="_blank" rel="noopener">'+T.site+'</a>':'')
+    +'</article>').join('')+'</div>'
+  +'<h3 class="hubsec">'+T.people+'</h3><p class="hubsub">'+T.peopleSub+'</p>'
+  +'<div class="peoplegrid">'+PEOPLE.map(pp=>'<article class="person"><span class="avatar">'+hubAvatar(pp[2])+'</span><span><h4>'+pp[0]+'</h4><p>'+pp[3][LANG]+'</p>'
+    +'<a class="ecox" href="https://x.com/'+pp[1]+'" target="_blank" rel="noopener"><span class="xlogo">𝕏</span> @'+pp[1]+' ↗</a></span></article>').join('')+'</div>'
+  +'<h3 class="hubsec">'+T.faq+'</h3><div class="faq">'
+  +HUB_FAQ.map(f=>'<details><summary>'+f[0][LANG]+'</summary><p>'+f[1][LANG]+'</p></details>').join('')+'</div>'
+  +'<p style="margin-top:1.2rem"><small>⚠️ '+T.warn+'</small></p>';
+  renderHubPrice();
+};
+renderHub();
+
 /* Apply one language to the whole UI. Manual choice is remembered;
    first visit follows the browser language (zh* -> 中文, bn* -> বাংলা). */
 function applyLang(lang,save){
@@ -1757,7 +1898,7 @@ function applyLang(lang,save){
   document.querySelectorAll('.langswitch button').forEach(b=>{
     b.classList.toggle('on',b.dataset.lang===lang);
     b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});
-  const skipSel='#tapeaiFab,#tapeaiPanel,#termList,#quizBox,.status,.result,#linkReasons,#scamReasons,#linkHistory,#azBar,#coinRow,#exList,#liveStat,#convCompare,#flagGrid,.gbest,#pbTable,#pbOut,#pbRecipe,#nout,#gbTable,#sigSvg,#emitChart,#campList,#campIntro,#campNote,#campFilters,#histList,#histIntro,#histNote,#histStats,.langswitch,script,style';
+  const skipSel='#tapeaiFab,#tapeaiPanel,#termList,#quizBox,.status,.result,#linkReasons,#scamReasons,#linkHistory,#azBar,#coinRow,#exList,#liveStat,#convCompare,#flagGrid,.gbest,#pbTable,#pbOut,#pbRecipe,#nout,#gbTable,#sigSvg,#emitChart,#campList,#campIntro,#campNote,#campFilters,#histList,#histIntro,#histNote,#histStats,#hubRoot,.langswitch,script,style';
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   for(const node of nodes){
@@ -1779,7 +1920,7 @@ function applyLang(lang,save){
   if(quizQs.length)showQuizQ();
   convert();emission();renderGate();
   document.getElementById('latchmsg').textContent=S().latchDefault;
-  check(false);checkLink(false);renderCampaigns();renderHistory();if(window.renderToolPro)renderToolPro();
+  check(false);checkLink(false);renderCampaigns();renderHistory();if(window.renderHub)renderHub();if(window.renderToolPro)renderToolPro();
   if(window.renderTapeAI)renderTapeAI();
 }
 
@@ -1886,7 +2027,7 @@ function applyLivePrice(){
   if(price>0)document.getElementById('convPrice').value=price;
   else if(c&&!(parseFloat(document.getElementById('convPrice').value)>0))
     document.getElementById('convPrice').value=c.fb;
-  renderLiveStat();convert();
+  renderLiveStat();convert();if(window.renderHubPrice)renderHubPrice();
 }
 function renderLiveStat(){
   const el=document.getElementById('liveStat');if(!el)return;
