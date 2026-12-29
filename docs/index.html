@@ -560,6 +560,12 @@ button.action.ghostbtn:hover{border-color:var(--ta,#00e6a3);background:rgba(255,
 .coinpill{flex-direction:column;gap:.35rem;padding:.65rem .2rem;border-radius:16px;font-size:.82rem}
 .coinpill .csym{width:38px;height:38px;font-size:1.05rem;box-shadow:inset 0 -6px 12px rgba(0,0,0,.25),0 4px 10px rgba(0,0,0,.35)}
 .coinpill .csym svg{width:24px;height:24px}
+.coinpill img.cimg{width:40px;height:40px;border-radius:50%;display:block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}
+.coinpill .cname{font-size:.62rem;font-weight:650;color:var(--muted);max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;line-height:1.15}
+.coinpill.on .cname{color:#f7c948}
+.livestat img.cimg{width:34px;height:34px;border-radius:50%;flex:0 0 auto}
+#panel-converter .result img.cimg{width:34px;height:34px;border-radius:50%;vertical-align:-7px;margin-right:.45rem}
+.exrow .exlogo{font-family:'Sora',sans-serif;letter-spacing:.02em}
 .livestat{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap;padding:.65rem .85rem;border:1px solid var(--line);border-radius:14px;background:rgba(255,255,255,.035);margin:0 0 1rem;font-size:.88rem}
 .livebadge{font-family:'JetBrains Mono',monospace;font-size:.72rem;font-weight:800;letter-spacing:.08em;padding:.28rem .6rem;border-radius:999px;background:rgba(0,230,163,.15);color:#00e6a3;border:1px solid rgba(0,230,163,.5)}
 .livebadge.off{background:rgba(251,191,36,.13);color:#fbbf24;border-color:rgba(251,191,36,.5)}
@@ -1335,7 +1341,7 @@ function convert(){
   if(dir==='toUsdt'){gross=amt*price;unit='USDT';}
   else{gross=amt/price;unit=(window.curCoin||'BEM');}
   const feeAmt=gross*fee/100, result=gross-feeAmt;
-  out.innerHTML='<span class="bignum">'+fmtNum(result)+' '+unit+'</span>';
+  out.innerHTML='<span class="bignum">'+(typeof coinLogo==='function'?coinLogo(unit):'')+fmtNum(result)+' '+unit+'</span>';
   if(cmp&&window.EXCHANGES){
     const cheap=window.EXCHANGES[0];
     const cheapFee=gross*cheap.fee/100, cheapGet=gross-cheapFee;
@@ -1831,17 +1837,7 @@ function clearScam(){document.getElementById('offer').value='';
 /* Converter coins: 12 coins, brand logos, live prices (v3.0) */
 const BEM_TOKEN='0x5ce033B2bFCa3Af30b3e8C8457DeaF776A8b695a';
 function coinLogo(s){
-  const bowtie='<svg viewBox="0 0 1024 1024" aria-hidden="true"><rect width="1024" height="1024" rx="260" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg>';
-  const paths={
-   ETH:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2 5.5 12.2 12 16l6.5-3.8Z" opacity=".85"/><path fill="#fff" d="M12 22 5.5 13.8 12 17.6l6.5-3.8Z"/></svg>',
-   BNB:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 3l3 3-3 3-3-3zM5.5 9.5l3 3-3 3-3-3zM18.5 9.5l3 3-3 3-3-3zM12 15l3 3-3 3-3-3zM12 10.2l1.8 1.8L12 13.8 10.2 12z"/></svg>',
-   SOL:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M6 5h13l-2.6 3.2H3.4zM6 10.4h13l-2.6 3.2H3.4zM6 15.8h13L16.4 19H3.4z" transform="translate(1 0)"/></svg>',
-   XRP:'<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M4 4c5 0 6 8 8 8s3-8 8-8M4 20c5 0 6-8 8-8s3 8 8 8"/></svg>',
-   TRX:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2 21 8.5 12 22 3 8.5Z" opacity=".9"/><path fill="rgba(0,0,0,.25)" d="M12 2v20L3 8.5Z"/></svg>',
-   LINK:'<svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2l8.5 5v10L12 22l-8.5-5V7Z" opacity=".92"/></svg>'};
-  if(s==='BEM')return bowtie;
-  if(paths[s])return paths[s];
-  return {'BTC':'₿','DOGE':'Ð','ADA':'₳','USDT':'₮','USDC':'$'}[s]||s[0];
+  return '<img class="cimg" src="assets/coins/'+s.toLowerCase()+'.svg" alt="'+s+'" width="40" height="40" loading="lazy">';
 }
 const COINS=[
  {s:'BEM',name:'BEM (TapeOut)',cg:null,color:'#00c88c',fb:5},
@@ -1862,9 +1858,9 @@ window.EXCHANGES=[
  {id:'binance',name:'Binance',fee:0.10,color:'#f0b90b',mark:'◆',type:{en:'Exchange · spot',bn:'এক্সচেঞ্জ · spot',zh:'交易所 · 现货'}},
  {id:'bybit',name:'Bybit',fee:0.10,color:'#f7a600',mark:'B',type:{en:'Exchange · spot',bn:'এক্সচেঞ্জ · spot',zh:'交易所 · 现货'}},
  {id:'kucoin',name:'KuCoin',fee:0.10,color:'#01bc8d',mark:'K',type:{en:'Exchange · spot',bn:'এক্সচেঞ্জ · spot',zh:'交易所 · 现货'}},
- {id:'pancake',name:'PancakeSwap',fee:0.25,color:'#d1884f',mark:'🥞',type:{en:'DEX swap · BNB Chain',bn:'DEX swap · BNB Chain',zh:'DEX 兑换 · BNB Chain'}},
- {id:'trust',name:'Trust Wallet',fee:0.70,color:'#3375bb',mark:'🛡',type:{en:'Wallet swap · varies',bn:'Wallet swap · বদলাতে পারে',zh:'钱包兑换 · 不固定'}},
- {id:'metamask',name:'MetaMask Swap',fee:0.875,color:'#e2761b',mark:'🦊',type:{en:'Wallet swap',bn:'Wallet swap',zh:'钱包兑换'}}];
+ {id:'pancake',name:'PancakeSwap',fee:0.25,color:'#d1884f',mark:'PS',type:{en:'DEX swap · BNB Chain',bn:'DEX swap · BNB Chain',zh:'DEX 兑换 · BNB Chain'}},
+ {id:'trust',name:'Trust Wallet',fee:0.70,color:'#3375bb',mark:'TW',type:{en:'Wallet swap · varies',bn:'Wallet swap · বদলাতে পারে',zh:'钱包兑换 · 不固定'}},
+ {id:'metamask',name:'MetaMask Swap',fee:0.875,color:'#e2761b',mark:'MM',type:{en:'Wallet swap',bn:'Wallet swap',zh:'钱包兑换'}}];
 window.curEx='binance';
 window.livePrices={};window.liveChange={};window.liveAt=0;window.liveOk=false;window.liveLoading=false;
 const CONV_STR={
@@ -1877,7 +1873,7 @@ zh:{live:'● 实时',loading:'正在加载实时价格…',unavail:'实时价�
 window.CONV_T=function(){return CONV_STR[LANG];};
 function renderCoins(){
   const el=document.getElementById('coinRow');if(!el)return;
-  el.innerHTML=COINS.map(c=>'<button type="button" class="coinpill'+(window.curCoin===c.s?' on':'')+'" onclick="pickCoin(\''+c.s+'\')" aria-label="'+c.name+'"><span class="csym" style="background:'+c.color+'">'+coinLogo(c.s)+'</span>'+c.s+'</button>').join('');
+  el.innerHTML=COINS.map(c=>'<button type="button" class="coinpill'+(window.curCoin===c.s?' on':'')+'" onclick="pickCoin(\''+c.s+'\')" aria-label="'+c.name+'">'+coinLogo(c.s)+'<span>'+c.s+'</span><span class="cname">'+c.name.replace(' (TapeOut)','')+'</span></button>').join('');
 }
 function renderExchanges(){
   const el=document.getElementById('exList');if(!el)return;
@@ -1904,7 +1900,7 @@ function renderLiveStat(){
   else{badge='<span class="livebadge off">OFFLINE</span>';
     const shown=parseFloat(document.getElementById('convPrice').value);
     msg=T.unavail+(shown>0?' · '+T.per+sym+' = <b>'+fmtNum(shown,shown<1?6:2)+' USDT</b>':'');}
-  el.innerHTML=badge+'<span>'+msg+'</span><button type="button" class="refreshbtn" onclick="refreshPrice()">'+T.refresh+'</button>';
+  el.innerHTML=coinLogo(sym)+badge+'<span>'+msg+'</span><button type="button" class="refreshbtn" onclick="refreshPrice()">'+T.refresh+'</button>';
 }
 function refreshPrice(){fetchLivePrices(true);}
 function pickCoin(sym){window.curCoin=sym;
