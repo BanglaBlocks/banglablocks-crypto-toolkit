@@ -464,6 +464,45 @@ body.tapeai-left #tapeaiPanel{left:18px;right:auto}
 .upgrade .cost{color:#f7c948;font-weight:800;font-family:'JetBrains Mono',monospace;font-size:.85rem}
 @media(max-width:600px){.gamecard.featured{min-height:138px}.upgrades{grid-template-columns:1fr 1fr}}
 
+
+/* ===== v2.7.0 History pro redesign + videos ===== */
+.histhero{position:relative;overflow:hidden;margin:1.5rem 0 .4rem;padding:2rem 1.6rem 1.5rem;border:1px solid rgba(167,139,250,.35);border-radius:22px;background:radial-gradient(560px 260px at 88% -40px,rgba(167,139,250,.28),transparent 62%),radial-gradient(480px 240px at 0% 110%,rgba(0,200,140,.16),transparent 60%),linear-gradient(160deg,#141c36,#0a101f 72%);box-shadow:0 24px 50px -28px rgba(0,0,0,.8)}
+.histmark{width:52px;height:52px;margin-bottom:1rem}.histmark svg{width:100%;height:100%;display:block;border-radius:13px;box-shadow:0 10px 26px -8px rgba(255,255,255,.35)}
+.histhero h2{font-family:'Bricolage Grotesque','Noto Sans Bengali','Noto Sans SC',sans-serif;font-weight:800;font-size:clamp(2.1rem,1.6rem + 2.4vw,3rem);line-height:1.05;letter-spacing:-.028em;margin:0 0 .6rem}
+.histhero p{color:var(--muted);max-width:58ch;margin:0;font-size:1.02rem;line-height:1.65}
+.histstats{display:grid;grid-template-columns:repeat(4,1fr);gap:.7rem;margin-top:1.5rem}
+.hstat{border:1px solid rgba(255,255,255,.09);border-radius:14px;padding:.85rem .9rem;background:rgba(255,255,255,.035)}
+.hstat b{display:block;font-family:'Space Grotesk','Noto Sans Bengali','Noto Sans SC',sans-serif;font-size:1.28rem;letter-spacing:-.02em;background:linear-gradient(92deg,#00dd9c,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hstat span{display:block;margin-top:.15rem;color:var(--muted);font-size:.76rem;line-height:1.45}
+.timeline{padding-left:3rem;margin-top:1.9rem}
+.timeline:before{left:21px;width:3px}
+.tl{margin-bottom:1.15rem;border-radius:18px;padding:1.3rem 1.4rem 1.25rem;box-shadow:0 18px 38px -26px rgba(0,0,0,.85);transition:transform .2s,border-color .2s}
+.tl:hover{transform:translateY(-3px);border-color:rgba(0,200,140,.45)}
+.tl .node{left:-3rem;width:44px;height:44px;color:var(--accent)}
+.tl .node svg{width:21px;height:21px}
+.tl:nth-child(4n+2) .node{color:var(--accent2);border-color:var(--accent2);box-shadow:0 0 16px rgba(56,189,248,.4)}
+.tl:nth-child(4n+3) .node{color:#a78bfa;border-color:#a78bfa;box-shadow:0 0 16px rgba(167,139,250,.4)}
+.tl:nth-child(4n) .node{color:#f7c948;border-color:#f7c948;box-shadow:0 0 16px rgba(247,201,72,.4)}
+.tl .when{font-size:.74rem}
+.tl h3{font-family:'Sora','Noto Sans Bengali','Noto Sans SC',sans-serif;font-size:1.16rem;line-height:1.35;margin:.4rem 0 .45rem;letter-spacing:-.015em}
+.tl p{font-size:.95rem;line-height:1.68}
+.histvideos{margin-top:2.6rem}
+.histvideos h2{font-family:'Bricolage Grotesque','Noto Sans Bengali','Noto Sans SC',sans-serif;font-weight:800;font-size:clamp(1.7rem,1.35rem + 1.6vw,2.3rem);letter-spacing:-.025em;margin:0 0 .45rem}
+.histvideos .vsub{color:var(--muted);margin:0 0 1.2rem;max-width:58ch;line-height:1.6}
+.vgrid{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.vcard{border:1px solid var(--line);border-radius:18px;overflow:hidden;background:linear-gradient(165deg,#111a30,#0a101f 78%);box-shadow:0 18px 38px -26px rgba(0,0,0,.85)}
+.vfacade{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.7rem;width:100%;aspect-ratio:16/9;border:0;cursor:pointer;color:#fff;font:inherit;background:radial-gradient(320px 170px at 80% 0%,rgba(56,189,248,.35),transparent 65%),radial-gradient(300px 180px at 10% 110%,rgba(167,139,250,.4),transparent 65%),linear-gradient(140deg,#18264a,#0b1226)}
+.vfacade .play{width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#f7c948,#f59e0b);box-shadow:0 14px 32px -10px rgba(245,158,11,.75);transition:transform .2s}
+.vfacade:hover .play{transform:scale(1.08)}
+.vfacade .play svg{width:22px;height:22px;margin-left:3px}
+.vfacade .vlabel{font-family:'JetBrains Mono',monospace;font-size:.68rem;letter-spacing:.16em;text-transform:uppercase;color:#c7d4ee}
+.vembed{min-height:200px;background:#000}.vembed .twitter-tweet{margin:0 auto!important}
+.vmeta{padding:1rem 1.15rem 1.1rem}
+.vmeta h3{font-family:'Sora','Noto Sans Bengali','Noto Sans SC',sans-serif;font-size:1rem;line-height:1.4;margin:0 0 .35rem}
+.vmeta p{margin:0;color:var(--muted);font-size:.88rem;line-height:1.55}
+.vcredit{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.85rem;padding-top:.8rem;border-top:1px solid rgba(255,255,255,.08);font-size:.8rem;color:var(--muted)}
+.vcredit a{font-weight:600;text-decoration:none}.vcredit a:hover{text-decoration:underline}
+@media(max-width:600px){.histhero{padding:1.6rem 1.25rem 1.25rem}.histstats{grid-template-columns:1fr 1fr}.timeline{padding-left:2.7rem}.tl{padding:1.15rem 1.15rem 1.1rem}.tl .node{left:-2.7rem;width:40px;height:40px}.vgrid{grid-template-columns:1fr}}
 </style></head><body><main>
 <nav><div class="brand" onclick="showView('home')" title="Home">Redwanul<span>.</span><svg class="brandlogo" width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:7px;flex:0 0 auto;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.5)"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg></div>
 <div class="langswitch" role="group" aria-label="Language / ভাষা / 语言"><button type="button" data-lang="en" onclick="applyLang('en',true)">EN</button><button type="button" data-lang="bn" onclick="applyLang('bn',true)">বাংলা</button><button type="button" data-lang="zh" onclick="applyLang('zh',true)">中文</button></div>
@@ -714,9 +753,14 @@ Verified protocol parameters, simplified for learning — not a price prediction
 
 <div class="view" id="view-history">
 <button type="button" class="homebtn" onclick="showView('home')">← <span>Home</span></button>
-<div class="sechead"><span class="no">04 / HISTORY</span><h2>TapeOut History</h2></div>
-<p style="color:var(--muted);max-width:62ch" id="histIntro"></p>
+<div class="histhero">
+<div class="histmark" aria-hidden="true"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg></div>
+<h2>TapeOut History</h2>
+<p id="histIntro"></p>
+<div class="histstats" id="histStats"></div>
+</div>
 <div class="timeline" id="histList"></div>
+<section class="histvideos" id="histVideos"></section>
 <p style="margin-top:1.4rem"><small id="histNote"></small></p>
 </div>
 <footer><div class="cols">
@@ -1348,49 +1392,79 @@ renderCampaigns();
 
 /* ===== v2.3 TapeOut History timeline (verified facts only) ===== */
 const HIST=[
-{icon:"🧠",up:0,when:{en:"Aug 15, 2026",bn:"১৫ আগস্ট ২০২৬",zh:"2026 年 8 月 15 日"},
+{icon:"cpu",up:0,when:{en:"Aug 15, 2026",bn:"১৫ আগস্ট ২০২৬",zh:"2026 年 8 月 15 日"},
  t:{en:"A young builder starts — Behemoth",bn:"এক তরুণ নির্মাতার শুরু — Behemoth",zh:"一位年轻建设者出发 — Behemoth"},
  d:{en:"Young developer Blonskr starts building and creates Behemoth, a 4-bit CPU that lives on BNB Chain — proof that a processor can exist on-chain.",
     bn:"তরুণ ডেভেলপার Blonskr কাজ শুরু করেন এবং Behemoth তৈরি করেন — BNB Chain-এ চলা একটি 4-bit CPU। প্রমাণ হলো, প্রসেসর অন-চেইনেও থাকতে পারে।",
     zh:"年轻开发者 Blonskr 开始建设，打造了 Behemoth — 一颗运行在 BNB Chain 上的 4 位 CPU，证明处理器也可以存在于链上。"},
  tag:{en:"The beginning",bn:"শুরু",zh:"起点"}},
-{icon:"🔌",up:0,when:{en:"Aug 2026",bn:"আগস্ট ২০২৬",zh:"2026 年 8 月"},
+{icon:"circuit",up:0,when:{en:"Aug 2026",bn:"আগস্ট ২০২৬",zh:"2026 年 8 月"},
  t:{en:"TapeOut protocol is born",bn:"TapeOut প্রোটোকলের জন্ম",zh:"TapeOut 协议诞生"},
  d:{en:"Design digital circuits on-chain from two building blocks: NAND (thinking) and LATCH (remembering). Taping out burns the components and mints a Circuit NFT that acts as your miner — mining by Proof of Design, not raw hashpower.",
     bn:"দুটি ব্লক দিয়ে অন-চেইনে ডিজিটাল সার্কিট ডিজাইন করো: NAND (চিন্তা) আর LATCH (মনে রাখা)। টেপ আউট করলে কম্পোনেন্ট বার্ন হয়ে Circuit NFT তৈরি হয়, সেটাই তোমার miner — Proof of Design দিয়ে মাইনিং, শুধু hashpower দিয়ে নয়।",
     zh:"用两种积木在链上设计数字电路：NAND（思考）和 LATCH（记忆）。流片会销毁组件并铸造 Circuit NFT，由它担任你的矿机 — 靠设计证明挖矿，而不是单纯的算力。"},
  tag:{en:"Proof of Design",bn:"Proof of Design",zh:"设计证明"}},
-{icon:"🪙",up:0,when:{en:"Aug 21, 2026",bn:"২১ আগস্ট ২০২৬",zh:"2026 年 8 月 21 日"},
+{icon:"coin",up:0,when:{en:"Aug 21, 2026",bn:"২১ আগস্ট ২০২৬",zh:"2026 年 8 月 21 日"},
  t:{en:"$BEM launches on BNB Chain",bn:"BNB Chain-এ $BEM চালু",zh:"$BEM 在 BNB Chain 上线"},
  d:{en:"TapeOut's reward token $BEM launches with Bitcoin-like rules: 21M hard cap, about 7,200 emitted per day at first, halving roughly every 4 years, and a sealed contract with no owner.",
     bn:"TapeOut-এর reward token $BEM চালু হয় Bitcoin-এর মতো নিয়মে: ২১ মিলিয়ন হার্ড ক্যাপ, শুরুতে দিনে প্রায় ৭,২০০, প্রায় ৪ বছরে হালভিং, আর মালিকহীন সিল করা কন্ট্রাক্ট।",
     zh:"TapeOut 的奖励代币 $BEM 上线，采用类似比特币的规则：2100 万硬上限，初期每天约发行 7,200 枚，约每 4 年减半，合约已封存、无所有者。"},
  tag:{en:"21M hard cap",bn:"২১ মিলিয়ন হার্ড ক্যাপ",zh:"2100 万硬上限"}},
-{icon:"📈",up:0,when:{en:"Sep 2026",bn:"সেপ্টেম্বর ২০২৬",zh:"2026 年 9 月"},
+{icon:"chart",up:0,when:{en:"Sep 2026",bn:"সেপ্টেম্বর ২০২৬",zh:"2026 年 9 月"},
  t:{en:"Attention surges",bn:"সবার নজর কাড়ে",zh:"关注度飙升"},
  d:{en:"$BEM's price moves sharply and media attention follows. A reminder that young tokens are volatile and risky — design skill, not price hype, is the point of TapeOut.",
     bn:"$BEM-এর দাম হঠাৎ অনেক ওঠানামা করে, মিডিয়ার নজরও আসে। মনে রাখার বিষয়: নতুন token মানেই ঝুঁকি আর অস্থিরতা — TapeOut-এর আসল কথা design দক্ষতা, দামের হাইপ নয়।",
     zh:"$BEM 价格剧烈波动，媒体关注随之而来。这也提醒人们：年轻代币波动大、风险高 — TapeOut 的核心是设计能力，而不是价格炒作。"},
  tag:{en:"Volatility warning",bn:"অস্থিরতার সতর্কতা",zh:"波动风险"}},
-{icon:"🏆",up:0,when:{en:"Oct 16 – Dec 7, 2026",bn:"১৬ অক্টোবর – ৭ ডিসেম্বর ২০২৬",zh:"2026 年 10 月 16 日 – 12 月 7 日"},
+{icon:"trophy",up:0,when:{en:"Oct 16 – Dec 7, 2026",bn:"১৬ অক্টোবর – ৭ ডিসেম্বর ২০২৬",zh:"2026 年 10 月 16 日 – 12 月 7 日"},
  t:{en:"X Layer × TapeOut Accelerate hackathon",bn:"X Layer × TapeOut Accelerate হ্যাকাথন",zh:"X Layer × TapeOut Accelerate 黑客松"},
  d:{en:"A 100,000 USDT hackathon invites builders to create on TapeOut circuits. Winners are announced on Dec 23, 2026 — many of today's ecosystem projects start here.",
     bn:"১০০,০০০ USDT-এর হ্যাকাথনে নির্মাতারা TapeOut সার্কিট দিয়ে তৈরি করেন। ২৩ ডিসেম্বর ২০২৬ বিজয়ীদের নাম ঘোষণা হয় — আজকের অনেক ecosystem project এখান থেকেই শুরু।",
     zh:"一场 100,000 USDT 的黑客松邀请建设者基于 TapeOut 电路创作。2026 年 12 月 23 日公布获奖者 — 今天许多生态项目都从这里起步。"},
  tag:{en:"100,000 USDT pool",bn:"১০০,০০০ USDT পুল",zh:"100,000 USDT 奖池"}},
-{icon:"🌱",up:0,when:{en:"Dec 2026",bn:"ডিসেম্বর ২০২৬",zh:"2026 年 12 月"},
+{icon:"sprout",up:0,when:{en:"Dec 2026",bn:"ডিসেম্বর ২০২৬",zh:"2026 年 12 月"},
  t:{en:"The ecosystem grows",bn:"Ecosystem বড় হয়",zh:"生态成长"},
  d:{en:"New pieces arrive: TapeGit (open-source repositories on-chain), TapeLaunch, TapeAI, Fab X and TapeRelay. Developer grants of 1,500 BEM are confirmed on Dec 24, and a 2,000 BEM Ecosystem Building Award follows on Dec 25.",
     bn:"নতুন নতুন অংশ আসে: TapeGit (অন-চেইনে ওপেন-সোর্স রিপোজিটরি), TapeLaunch, TapeAI, Fab X আর TapeRelay। ২৪ ডিসেম্বর ১,৫০০ BEM developer grant নিশ্চিত হয়, ২৫ ডিসেম্বর আসে ২,০০০ BEM Ecosystem Building Award।",
     zh:"新成员陆续到来：TapeGit（链上开源仓库）、TapeLaunch、TapeAI、Fab X 和 TapeRelay。12 月 24 日确认 1,500 BEM 开发者资助，12 月 25 日又颁发 2,000 BEM 生态建设奖。"},
  tag:{en:"TapeGit · TapeAI · Fab X",bn:"TapeGit · TapeAI · Fab X",zh:"TapeGit · TapeAI · Fab X"}},
-{icon:"🎁",up:0,when:{en:"Dec 24–25, 2026",bn:"২৪–২৫ ডিসেম্বর ২০২৬",zh:"2026 年 12 月 24–25 日"},
+{icon:"gift",up:0,when:{en:"Dec 24–25, 2026",bn:"২৪–২৫ ডিসেম্বর ২০২৬",zh:"2026 年 12 月 24–25 日"},
  t:{en:"TapeGit Holiday Giveaway",bn:"TapeGit Holiday Giveaway",zh:"TapeGit 节日赠礼"},
  d:{en:"A Christmas gift for open-source developers: publish your GitHub project in full on TapeGit and reply with both links. The pool grows from 100 to 405 BEM in one day — 2 BEM per selected project, deadline Jan 24, 2027.",
     bn:"ওপেন-সোর্স ডেভেলপারদের জন্য ক্রিসমাস উপহার: GitHub project পুরোপুরি TapeGit-এ publish করে দুটি লিংকসহ reply দাও। এক দিনেই পুল ১০০ থেকে বেড়ে ৪০৫ BEM হয় — প্রতি selected project ২ BEM, deadline ২৪ জানুয়ারি ২০২৭।",
     zh:"送给开源开发者的圣诞礼物：把你的 GitHub 项目完整发布到 TapeGit，并回复两个链接。奖池一天内从 100 增至 405 BEM — 每个入选项目 2 BEM，截止日期 2027 年 1 月 24 日。"},
  tag:{en:"405 BEM pool",bn:"৪০৫ BEM পুল",zh:"405 BEM 奖池"}},
-{icon:"🚀",up:1,when:{en:"Jan 2027 · upcoming",bn:"জানুয়ারি ২০২৭ · আসছে",zh:"2027 年 1 月 · 即将到来"},
+{icon:"swarm",up:0,when:{en:"Nov 30, 2026",bn:"৩০ নভেম্বর ২০২৬",zh:"2026 年 11 月 30 日"},
+ t:{en:"TapeSwarm announced",bn:"TapeSwarm ঘোষণা",zh:"TapeSwarm 发布"},
+ d:{en:"Blonskr announces TapeSwarm: a cluster of AI agents that search for better circuit designs together, coordinated with $BEM bounties and staking — design work itself becomes a swarm.",
+    bn:"Blonskr TapeSwarm ঘোষণা করেন: AI agent-দের একটি cluster একসাথে আরও ভালো circuit design খোঁজে, $BEM bounty আর staking দিয়ে সমন্বয় হয় — design কাজটাই হয়ে যায় swarm।",
+    zh:"Blonskr 发布 TapeSwarm：由 AI 智能体组成的集群共同寻找更优的电路设计，并通过 $BEM 赏金与质押来协调 — 设计工作本身变成了一场蜂群协作。"},
+ tag:{en:"AI agent cluster",bn:"AI agent cluster",zh:"AI 智能体集群"}},
+{icon:"layers",up:0,when:{en:"Dec 2026",bn:"ডিসেম্বর ২০২৬",zh:"2026 年 12 月"},
+ t:{en:"Cross-chain expansion",bn:"Cross-chain সম্প্রসারণ",zh:"跨链扩张"},
+ d:{en:"TapeOut's design-mining idea spreads beyond BNB Chain to X Layer and other networks, carrying the same NAND + LATCH building blocks to new ecosystems.",
+    bn:"TapeOut-এর design-mining ধারণা BNB Chain ছাড়িয়ে X Layer ও অন্যান্য network-এ ছড়িয়ে পড়ে, একই NAND + LATCH ব্লক নিয়ে নতুন ecosystem-এ।",
+    zh:"TapeOut 的设计挖矿理念从 BNB Chain 扩展到 X Layer 等其他网络，把同样的 NAND + LATCH 积木带到新的生态中。"},
+ tag:{en:"BNB Chain → X Layer",bn:"BNB Chain → X Layer",zh:"BNB Chain → X Layer"}},
+{icon:"flame",up:0,when:{en:"Dec 21, 2026",bn:"২১ ডিসেম্বর ২০২৬",zh:"2026 年 12 月 21 日"},
+ t:{en:"Fab X mines $FAB on X Layer",bn:"X Layer-এ Fab X $FAB মাইন করে",zh:"Fab X 在 X Layer 挖 $FAB"},
+ d:{en:"Fab X brings the TapeOut formula to X Layer: circuits mine $FAB at about 7,200 per day — the same emission rhythm as $BEM, on a new chain.",
+    bn:"Fab X TapeOut-এর ফর্মুলা X Layer-এ নিয়ে আসে: circuit দিনে প্রায় ৭,২০০ $FAB মাইন করে — $BEM-এর একই emission ছন্দ, নতুন chain-এ।",
+    zh:"Fab X 把 TapeOut 的公式带到 X Layer：电路每天挖出约 7,200 枚 $FAB — 与 $BEM 相同的发行节奏，来到了一条新链上。"},
+ tag:{en:"7,200 $FAB / day",bn:"দিনে ৭,২০০ $FAB",zh:"每天 7,200 $FAB"}},
+{icon:"swap",up:0,when:{en:"Dec 2026",bn:"ডিসেম্বর ২০২৬",zh:"2026 年 12 月"},
+ t:{en:"TAPELIQUID — first TapeOut DEX",bn:"TAPELIQUID — প্রথম TapeOut DEX",zh:"TAPELIQUID — 首个 TapeOut DEX"},
+ d:{en:"TAPELIQUID launches as the first TapeOut DEX on X Layer and finishes among the X Layer × TapeOut Accelerate winners — the ecosystem gains its own exchange.",
+    bn:"TAPELIQUID X Layer-এ প্রথম TapeOut DEX হিসেবে চালু হয় এবং X Layer × TapeOut Accelerate বিজয়ীদের মধ্যে থাকে — ecosystem পায় নিজের exchange।",
+    zh:"TAPELIQUID 作为 X Layer 上首个 TapeOut DEX 上线，并成为 X Layer × TapeOut Accelerate 的获奖项目之一 — 生态有了自己的交易所。"},
+ tag:{en:"Accelerate winner",bn:"Accelerate বিজয়ী",zh:"Accelerate 获奖者"}},
+{icon:"game",up:0,when:{en:"Dec 2026",bn:"ডিসেম্বর ২০২৬",zh:"2026 年 12 月"},
+ t:{en:"TapeFly — play, earn $BEM",bn:"TapeFly — খেলো, $BEM আয় করো",zh:"TapeFly — 边玩边赚 $BEM"},
+ d:{en:"A fruit-fly game joins the ecosystem: play TapeFly and earn $BEM, showing TapeOut rewards can reach players, not only circuit designers.",
+    bn:"Ecosystem-এ আসে fruit-fly game: TapeFly খেলে $BEM আয় করা যায় — TapeOut reward শুধু circuit designer নয়, খেলোয়াড়দের কাছেও পৌঁছাতে পারে।",
+    zh:"一款果蝇游戏加入生态：玩 TapeFly 就能赚 $BEM，证明 TapeOut 的奖励不只属于电路设计者，也能到达玩家手中。"},
+ tag:{en:"Play to earn",bn:"খেলে আয়",zh:"边玩边赚"}},
+{icon:"rocket",up:1,when:{en:"Jan 2027 · upcoming",bn:"জানুয়ারি ২০২৭ · আসছে",zh:"2027 年 1 月 · 即将到来"},
  t:{en:"Builder Camp & Hacker House",bn:"Builder Camp ও Hacker House",zh:"Builder Camp 与 Hacker House"},
  d:{en:"Next chapter: TapeOut Builder Camp Season 01 applications close Jan 11, 2027, and Hacker House #01 brings builders together in Malaysia on Jan 11–15, 2027. The story is still being written — by designers like you.",
     bn:"পরের অধ্যায়: TapeOut Builder Camp Season 01-এর আবেদন শেষ ১১ জানুয়ারি ২০২৭, আর Hacker House #01-এ নির্মাতারা মিলিত হবেন মালয়েশিয়ায় ১১–১৫ জানুয়ারি ২০২৭। গল্পটা এখনো লেখা হচ্ছে — তোমার মতো ডিজাইনারদের হাতেই।",
@@ -1398,18 +1472,75 @@ const HIST=[
  tag:{en:"Coming next",bn:"এরপর আসছে",zh:"敬请期待"}}];
 const HIST_T={
  en:{intro:"From one young builder's on-chain CPU to a whole ecosystem — the TapeOut story so far, in order.",
-     note:"Dates and figures are from public TapeOut sources, simplified for learning. Education only — not financial advice."},
+     note:"Dates and figures are from public TapeOut sources, simplified for learning. Videos belong to their creators — credit and source link on every card. Education only — not financial advice.",
+     stats:[["21M","$BEM hard cap"],["7,200 / day","initial emission"],["NAND + LATCH","two building blocks"],["BNB Chain","where $BEM lives"]],
+     vtitle:"Watch the story",vsub:"Real videos from the community and the TapeOut team. Tap play to load the post from X — every video is credited to its creator.",
+     vlabel:"Video on X",by:"Video by",source:"Source on X ↗"},
  bn:{intro:"এক তরুণ নির্মাতার অন-চেইন CPU থেকে পুরো ecosystem — TapeOut-এর গল্প এখন পর্যন্ত, ধারাবাহিকভাবে।",
-     note:"তারিখ আর তথ্য TapeOut-এর public সূত্র থেকে, শেখার জন্য সহজ করা। শুধু শিক্ষার জন্য — আর্থিক পরামর্শ নয়।"},
+     note:"তারিখ আর তথ্য TapeOut-এর public সূত্র থেকে, শেখার জন্য সহজ করা। ভিডিওগুলো তাদের নির্মাতাদের — প্রতিটি কার্ডে credit আর source link আছে। শুধু শিক্ষার জন্য — আর্থিক পরামর্শ নয়।",
+     stats:[["২১ মিলিয়ন","$BEM হার্ড ক্যাপ"],["দিনে ৭,২০০","শুরুর emission"],["NAND + LATCH","দুটি মূল ব্লক"],["BNB Chain","$BEM যেখানে থাকে"]],
+     vtitle:"গল্পটা ভিডিওতে দেখো",vsub:"Community আর TapeOut team-এর আসল ভিডিও। Play-তে tap করলে X থেকে post লোড হবে — প্রতিটি ভিডিওর credit নির্মাতার।",
+     vlabel:"X-এ ভিডিও",by:"ভিডিও তৈরি করেছেন",source:"X-এ source ↗"},
  zh:{intro:"从一位年轻建设者的链上 CPU 到整个生态 — 这是 TapeOut 至今的故事，按时间顺序讲述。",
-     note:"日期和数据来自 TapeOut 公开来源，为学习而简化。仅供学习 — 不是投资建议。"}};
+     note:"日期和数据来自 TapeOut 公开来源，为学习而简化。视频版权归其创作者所有 — 每张卡片都标注了署名和来源链接。仅供学习 — 不是投资建议。",
+     stats:[["2100 万","$BEM 硬上限"],["每天 7,200","初始发行"],["NAND + LATCH","两种基本积木"],["BNB Chain","$BEM 所在的链"]],
+     vtitle:"观看这段故事",vsub:"来自社区和 TapeOut 团队的真实视频。点击播放即可从 X 加载帖子 — 每个视频都标注了创作者。",
+     vlabel:"X 上的视频",by:"视频作者",source:"X 上的来源 ↗"}};
+const HIST_ICONS={
+cpu:'<rect x="7" y="7" width="10" height="10" rx="2"/><path d="M10 2v3M14 2v3M10 19v3M14 19v3M2 10h3M2 14h3M19 10h3M19 14h3"/>',
+circuit:'<path d="M4 4h6v6H4zM14 14h6v6h-6zM10 7h7a3 3 0 0 1 3 3v4M14 17H7a3 3 0 0 1-3-3v-4"/>',
+coin:'<circle cx="12" cy="12" r="9"/><path d="M12 6v12M15 8.5c-.6-1-1.7-1.5-3-1.5-1.7 0-3 .9-3 2.2 0 3 6 1.6 6 4.3 0 1.3-1.3 2.2-3 2.2-1.3 0-2.4-.5-3-1.5"/>',
+chart:'<path d="M3 20h18M5 16l4-5 4 3 6-8"/><path d="M15 6h4v4"/>',
+trophy:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5H4a3 3 0 0 0 3 4M17 5h3a3 3 0 0 1-3 4M12 14v3M8.5 20h7M12 17l-2 3h4z"/>',
+swarm:'<circle cx="6" cy="6" r="2.4"/><circle cx="18" cy="6" r="2.4"/><circle cx="12" cy="13" r="2.6"/><circle cx="6" cy="19" r="2.4"/><circle cx="18" cy="19" r="2.4"/><path d="M8 7.5l2.2 3M16 7.5l-2.2 3M8.2 17.8l1.6-2.4M15.8 17.8l-1.6-2.4"/>',
+layers:'<path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/>',
+flame:'<path d="M12 3c1 3-2 4.5-2 7a4.5 4.5 0 0 0 9 0c0-2-1-3.5-2-5-.3 1.2-1 2-2 2.5C15.5 5.5 14 4 12 3z"/><path d="M12 21a6.5 6.5 0 0 1-6.5-6.5C5.5 11 8 8.5 9.5 6"/>',
+swap:'<path d="M4 8h13M13 4l4 4-4 4M20 16H7M11 12l-4 4 4 4"/>',
+game:'<rect x="3" y="8" width="18" height="9" rx="4.5"/><path d="M8 11v3M6.5 12.5h3"/><circle cx="16" cy="11.5" r=".6" fill="currentColor"/><circle cx="18.2" cy="14" r=".6" fill="currentColor"/>',
+sprout:'<path d="M12 21v-8"/><path d="M12 13C12 9 9 6.5 4.5 6.5c0 4.5 2.5 7 7.5 6.5zM12 11c0-4 3-6.5 7.5-6.5 0 4.5-2.5 7-7.5 6.5z"/>',
+gift:'<rect x="4" y="10" width="16" height="10" rx="1"/><path d="M12 10v10M4 14h16M12 10a3 3 0 1 1 3-3c0 2-3 3-3 3zM12 10a3 3 0 1 0-3-3c0 2 3 3 3 3z"/>',
+rocket:'<path d="M12 15c5-4 6.5-9.5 6.5-12.5C15.5 2.5 10 4 6 9l-1.5 5L9 12.5z"/><circle cx="13.5" cy="8.5" r="1.8"/><path d="M6 15c-1.5 1-2.5 3-2.5 5.5C6 20.5 8 19.5 9 18M9 18l-3-3"/>'};
+function histIcon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(HIST_ICONS[k]||HIST_ICONS.circuit)+'</svg>';}
+const HIST_VIDEOS=[
+{url:"https://x.com/mdabdurrahim98/status/2129215403004223605",handle:"@mdabdurrahim98",name:"Vexora",
+ t:{en:"TapeOut explained — community video",bn:"TapeOut ব্যাখ্যা — community ভিডিও",zh:"TapeOut 讲解 — 社区视频"},
+ d:{en:"A community explainer video on TapeOut and Proof of Design, shared Dec 5, 2026.",bn:"TapeOut আর Proof of Design নিয়ে community-র ব্যাখ্যা ভিডিও, ৫ ডিসেম্বর ২০২৬ শেয়ার করা।",zh:"社区制作的 TapeOut 与设计证明讲解视频，分享于 2026 年 12 月 5 日。"}},
+{url:"https://x.com/Blonskr/status/2127237934940135785",handle:"@Blonskr",name:"Blonskr",
+ t:{en:"Blonskr announces TapeSwarm",bn:"Blonskr-এর TapeSwarm ঘোষণা",zh:"Blonskr 发布 TapeSwarm"},
+ d:{en:"The founder's own post introducing TapeSwarm, the AI agent cluster for circuit design.",bn:"প্রতিষ্ঠাতার নিজের post — circuit design-এর জন্য AI agent cluster TapeSwarm-এর পরিচিতি।",zh:"创始人亲自发布的帖子，介绍用于电路设计的 AI 智能体集群 TapeSwarm。"}},
+{url:"https://x.com/TapeOutCF/status/2136019750920565225",handle:"@TapeOutCF",name:"TapeOut Community Foundation",
+ t:{en:"Developer grants — 1,500 BEM",bn:"Developer grant — ১,৫০০ BEM",zh:"开发者资助 — 1,500 BEM"},
+ d:{en:"The foundation confirms 1,500 BEM in developer grants for ecosystem builders.",bn:"Foundation ecosystem নির্মাতাদের জন্য ১,৫০০ BEM developer grant নিশ্চিত করে।",zh:"基金会确认向生态建设者发放 1,500 BEM 开发者资助。"}},
+{url:"https://x.com/TapeOutCF/status/2136266727482962398",handle:"@TapeOutCF",name:"TapeOut Community Foundation",
+ t:{en:"TapeGit Holiday Giveaway campaign",bn:"TapeGit Holiday Giveaway campaign",zh:"TapeGit 节日赠礼活动"},
+ d:{en:"The original campaign post: publish your open-source project on TapeGit, 405 BEM pool.",bn:"আসল campaign post: ওপেন-সোর্স project TapeGit-এ publish করো, ৪০৫ BEM পুল।",zh:"活动原帖：把你的开源项目发布到 TapeGit，奖池 405 BEM。"}}];
+function loadHistVideo(btn,url){
+  const box=btn.parentElement;
+  box.innerHTML='<div class="vembed"><blockquote class="twitter-tweet" data-dnt="true"><a href="'+url+'"></a></blockquote></div>';
+  const render=()=>{if(window.twttr&&twttr.widgets)twttr.widgets.load(box);};
+  if(window.twttr&&twttr.widgets){render();return;}
+  if(!document.getElementById('x-widgets-js')){
+    const sc=document.createElement('script');sc.id='x-widgets-js';sc.async=true;
+    sc.src='https://platform.twitter.com/widgets.js';sc.onload=render;document.head.appendChild(sc);
+  }else{let n=0;const iv=setInterval(()=>{if((window.twttr&&twttr.widgets)||++n>40){clearInterval(iv);render();}},250);}
+}
 function renderHistory(){
   const el=document.getElementById('histList');if(!el)return;
-  document.getElementById('histIntro').textContent=HIST_T[LANG].intro;
-  document.getElementById('histNote').textContent=HIST_T[LANG].note;
-  el.innerHTML=HIST.map(h=>'<article class="tl'+(h.up?' upcoming':'')+'"><div class="node" aria-hidden="true">'+h.icon+'</div>'
+  const T=HIST_T[LANG];
+  document.getElementById('histIntro').textContent=T.intro;
+  document.getElementById('histNote').textContent=T.note;
+  document.getElementById('histStats').innerHTML=T.stats.map(x=>'<div class="hstat"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>').join('');
+  el.innerHTML=HIST.map(h=>'<article class="tl'+(h.up?' upcoming':'')+'"><div class="node" aria-hidden="true">'+histIcon(h.icon)+'</div>'
     +'<div class="when">'+h.when[LANG]+'</div><h3>'+h.t[LANG]+'</h3><p>'+h.d[LANG]+'</p>'
     +'<span class="tag">'+h.tag[LANG]+'</span></article>').join('');
+  document.getElementById('histVideos').innerHTML='<h2>'+T.vtitle+'</h2><p class="vsub">'+T.vsub+'</p><div class="vgrid">'
+    +HIST_VIDEOS.map(v=>'<article class="vcard"><div><button type="button" class="vfacade" onclick="loadHistVideo(this,\''+v.url+'\')" aria-label="Play: '+v.t[LANG]+'">'
+      +'<span class="play"><svg viewBox="0 0 24 24" fill="#1a1205" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>'
+      +'<span class="vlabel">'+T.vlabel+'</span></button></div>'
+      +'<div class="vmeta"><h3>'+v.t[LANG]+'</h3><p>'+v.d[LANG]+'</p>'
+      +'<div class="vcredit"><span>'+T.by+' <b>'+v.name+' '+v.handle+'</b></span>'
+      +'<a href="'+v.url+'" target="_blank" rel="noopener noreferrer">'+T.source+'</a></div></div></article>').join('')
+    +'</div>';
 }
 renderHistory();
 
@@ -1424,7 +1555,7 @@ function applyLang(lang,save){
   document.querySelectorAll('.langswitch button').forEach(b=>{
     b.classList.toggle('on',b.dataset.lang===lang);
     b.setAttribute('aria-pressed',b.dataset.lang===lang?'true':'false');});
-  const skipSel='#tapeaiFab,#tapeaiPanel,#termList,#quizBox,.status,.result,#gbTable,#sigSvg,#emitChart,#campList,#campIntro,#campNote,#campFilters,#histList,#histIntro,#histNote,.langswitch,script,style';
+  const skipSel='#tapeaiFab,#tapeaiPanel,#termList,#quizBox,.status,.result,#gbTable,#sigSvg,#emitChart,#campList,#campIntro,#campNote,#campFilters,#histList,#histIntro,#histNote,#histStats,#histVideos,.langswitch,script,style';
   const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
   const nodes=[];while(walker.nextNode())nodes.push(walker.currentNode);
   for(const node of nodes){
