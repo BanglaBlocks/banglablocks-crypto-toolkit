@@ -1509,11 +1509,11 @@ gift:'<rect x="4" y="10" width="16" height="10" rx="1"/><path d="M12 10v10M4 14h
 rocket:'<path d="M12 15c5-4 6.5-9.5 6.5-12.5C15.5 2.5 10 4 6 9l-1.5 5L9 12.5z"/><circle cx="13.5" cy="8.5" r="1.8"/><path d="M6 15c-1.5 1-2.5 3-2.5 5.5C6 20.5 8 19.5 9 18M9 18l-3-3"/>'};
 function histIcon(k){return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+(HIST_ICONS[k]||HIST_ICONS.circuit)+'</svg>';}
 const HIST_VIDEOS=[
-{url:"https://x.com/mdabdurrahim98/status/2129215403004223605",handle:"@mdabdurrahim98",name:"Vexora",mp4:"https://video.twimg.com/amplify_video/2129214973171949568/vid/avc1/1280x720/KeMPh8waO9OIxsmy.mp4?tag=29",poster:"https://pbs.twimg.com/amplify_video_thumb/2129214973171949568/img/Aq92WQXolrOCtemz.jpg?name=orig",
+{url:"https://x.com/mdabdurrahim98/status/2129215403004223605",handle:"@mdabdurrahim98",name:"Vexora",mp4:"assets/videos/tapeout-explained-vexora.mp4",poster:"assets/videos/tapeout-explained-vexora.jpg",
  lead:{en:"🎬 Watch how it works — a community video explains the whole idea in about a minute:",bn:"🎬 কীভাবে কাজ করে দেখো — community-র ভিডিওতে পুরো ধারণাটা প্রায় এক মিনিটে:",zh:"🎬 看看它如何运作 — 社区视频用约一分钟讲清整个想法:"},
  t:{en:"TapeOut explained — community video",bn:"TapeOut ব্যাখ্যা — community ভিডিও",zh:"TapeOut 讲解 — 社区视频"},
  d:{en:"A community explainer video on TapeOut and Proof of Design, shared Dec 5, 2026.",bn:"TapeOut আর Proof of Design নিয়ে community-র ব্যাখ্যা ভিডিও, ৫ ডিসেম্বর ২০২৬ শেয়ার করা।",zh:"社区制作的 TapeOut 与设计证明讲解视频，分享于 2026 年 12 月 5 日。"}},
-{url:"https://x.com/Blonskr/status/2127237934940135785",handle:"@Blonskr",name:"Blonskr",mp4:"https://video.twimg.com/amplify_video/2127154293589651456/vid/avc1/1134x720/P0l_SqpX8i96rM6B.mp4?tag=29",poster:"https://pbs.twimg.com/amplify_video_thumb/2127154293589651456/img/F8I01-ot7-TxjmEU.jpg?name=orig",
+{url:"https://x.com/Blonskr/status/2127237934940135785",handle:"@Blonskr",name:"Blonskr",mp4:"assets/videos/tapeswarm-blonskr.mp4",poster:"assets/videos/tapeswarm-blonskr.jpg",
  lead:{en:"🎬 Hear it from the founder — Blonskr's own TapeSwarm announcement video:",bn:"🎬 প্রতিষ্ঠাতার নিজের মুখে শোনো — Blonskr-এর TapeSwarm ঘোষণার ভিডিও:",zh:"🎬 听创始人亲自讲 — Blonskr 的 TapeSwarm 发布视频:"},
  t:{en:"Blonskr announces TapeSwarm",bn:"Blonskr-এর TapeSwarm ঘোষণা",zh:"Blonskr 发布 TapeSwarm"},
  d:{en:"The founder's own post introducing TapeSwarm, the AI agent cluster for circuit design.",bn:"প্রতিষ্ঠাতার নিজের post — circuit design-এর জন্য AI agent cluster TapeSwarm-এর পরিচিতি।",zh:"创始人亲自发布的帖子，介绍用于电路设计的 AI 智能体集群 TapeSwarm。"}},
@@ -1525,19 +1525,10 @@ const HIST_VIDEOS=[
  lead:{en:"📣 Read the original campaign post from the foundation:",bn:"📣 Foundation-এর আসল campaign post-টা পড়ো:",zh:"📣 阅读基金会的活动原帖:"},
  t:{en:"TapeGit Holiday Giveaway campaign",bn:"TapeGit Holiday Giveaway campaign",zh:"TapeGit 节日赠礼活动"},
  d:{en:"The original campaign post: publish your open-source project on TapeGit, 405 BEM pool.",bn:"আসল campaign post: ওপেন-সোর্স project TapeGit-এ publish করো, ৪০৫ BEM পুল।",zh:"活动原帖：把你的开源项目发布到 TapeGit，奖池 405 BEM。"}}];
-function playHistVideo(btn,mp4,poster){
-  const box=btn.parentElement;
-  box.innerHTML='<video class="vvideo" controls autoplay playsinline preload="auto" poster="'+poster+'" src="'+mp4+'"></video>';
-  const v=box.querySelector('video');
-  if(v){const pr=v.play();if(pr&&pr.catch)pr.catch(()=>{});}
-}
 function histVideoCard(v,T){
   return '<p class="vlead">'+v.lead[LANG]+'</p>'
     +'<article class="vcard"><div>'+(v.mp4
-      ?'<button type="button" class="vfacade" onclick="playHistVideo(this,\''+v.mp4+'\',\''+v.poster+'\')" aria-label="Play: '+v.t[LANG]+'">'
-        +'<img class="vposter" src="'+v.poster+'" alt="" loading="lazy">'
-        +'<span class="play"><svg viewBox="0 0 24 24" fill="#1a1205" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>'
-        +'<span class="vlabel">'+T.vlabel+'</span></button>'
+      ?'<video class="vvideo" controls playsinline preload="metadata" poster="'+v.poster+'" aria-label="'+v.t[LANG]+'"><source src="'+v.mp4+'" type="video/mp4"></video>'
       :'<a class="vfacade" href="'+v.url+'" target="_blank" rel="noopener noreferrer" aria-label="'+T.vwatch+': '+v.t[LANG]+'">'
         +'<span class="play"><svg viewBox="0 0 24 24" fill="#1a1205" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg></span>'
         +'<span class="vlabel">'+T.vwatch+'</span></a>')
