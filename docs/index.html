@@ -424,6 +424,46 @@ button.gamecard:hover{transform:translateY(-4px);border-color:rgba(167,139,250,.
 body.tapeai-left #tapeaiPanel{left:18px;right:auto}
 @media(max-width:600px){#tapeaiFab{right:12px;bottom:calc(12px + env(safe-area-inset-bottom))}body.tapeai-left #tapeaiPanel{left:12px;right:12px}}
 
+
+/* ===== v2.6 Games: Ryan BEM Run, Ryan vs Blonskr, Circuit Rush, BEM Miner ===== */
+.gamecard .gdesc{font-size:.86rem;line-height:1.45;color:var(--muted,#9fb3c8);margin:0}
+.gamecard .gicon{font-size:1.9rem;line-height:1}
+.gamecard.featured{grid-column:1/-1;min-height:150px}
+.gback{display:inline-flex;align-items:center;gap:.45rem;margin:0 0 .8rem;padding:.55rem 1.1rem;border-radius:999px;border:1.5px solid rgba(167,139,250,.65);background:rgba(167,139,250,.10);color:#c4b5fd;font:inherit;font-weight:700;font-size:.95rem;cursor:pointer}
+.gback:active{background:rgba(167,139,250,.28)}
+.gamehud{display:flex;flex-wrap:wrap;gap:.5rem;margin:.6rem 0}
+.gamehud .stat{flex:1 1 auto;text-align:center;background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:14px;padding:.45rem .3rem;font-family:'JetBrains Mono',monospace;font-size:.82rem}
+.gamehud .stat b{display:block;font-size:1.12rem;color:#f7c948}
+.gamewrap{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#0a0f1e;box-shadow:0 24px 48px -24px rgba(0,0,0,.8)}
+.gamewrap canvas{display:block;width:100%;height:auto;touch-action:none;-webkit-tap-highlight-color:transparent}
+.gamebtns{display:flex;gap:.55rem;margin-top:.7rem;flex-wrap:wrap}
+.gamebtns button{flex:1 1 0;min-height:54px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(165deg,#16203c,#0b1224);color:var(--text);font:inherit;font-weight:800;font-size:1.02rem;cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+.gamebtns button:active{transform:scale(.96);border-color:rgba(247,201,72,.7)}
+.gamebtns button.primary{background:linear-gradient(135deg,#f7c948,#fb923c);color:#231300;border-color:transparent}
+.gamestatus{min-height:1.5em;font-weight:700;margin:.55rem 0 0}
+.gamehint{font-size:.85rem;color:var(--muted,#9fb3c8);margin:.35rem 0 0}
+/* Circuit Rush */
+.circuitboard{background:radial-gradient(300px 200px at 50% -10%,rgba(34,211,238,.16),transparent 65%),linear-gradient(165deg,#0d1830,#090f1e);border:1px solid var(--line);border-radius:20px;padding:1.1rem}
+.crow{display:flex;align-items:center;justify-content:center;gap:.35rem;flex-wrap:wrap;margin:.55rem 0}
+.cinput{width:48px;height:54px;flex:0 0 auto;padding:0;box-sizing:border-box;border-radius:16px;border:2px solid var(--line);background:#101a30;color:#8fa3bf;font:inherit;font-weight:800;font-size:1.05rem;cursor:default}
+.cinput.on{border-color:#00e6a3;color:#06121f;background:linear-gradient(135deg,#00e6a3,#38bdf8);box-shadow:0 0 18px rgba(0,230,163,.55)}
+.cgate{min-width:84px;min-height:54px;flex:0 0 auto;padding:0 .4rem;box-sizing:border-box;border-radius:16px;border:2px solid rgba(247,201,72,.65);background:linear-gradient(165deg,#2a2110,#171106);color:#f7c948;font:inherit;font-weight:800;font-size:1.05rem;cursor:pointer;touch-action:manipulation}
+.cgate:active{transform:scale(.96)}
+.cwire{color:#38bdf8;font-weight:800;font-size:1.1rem}
+.ctarget{text-align:center;font-size:1.05rem;margin:.2rem 0 .6rem}
+.ctarget b{font-size:1.7rem;color:#f7c948;font-family:'JetBrains Mono',monospace}
+.clamp{width:64px;height:64px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.6rem;font-weight:800;border:2px solid var(--line);background:#101a30;color:#8fa3bf;margin:0 auto}
+.clamp.on{border-color:#00e6a3;background:radial-gradient(circle at 40% 35%,#7dffd4,#00d99a 70%);color:#06121f;box-shadow:0 0 26px rgba(0,217,154,.8)}
+/* BEM Miner upgrades */
+.upgrades{display:grid;grid-template-columns:1fr 1fr;gap:.6rem;margin-top:.7rem}
+.upgrade{text-align:left;border:1px solid var(--line);border-radius:18px;padding:.8rem;background:linear-gradient(165deg,#141e38,#0a1122);color:var(--text);font:inherit;cursor:pointer;touch-action:manipulation}
+.upgrade:active{transform:scale(.97)}
+.upgrade:disabled{opacity:.45;cursor:default}
+.upgrade b{display:block;font-size:.98rem}
+.upgrade small{color:var(--muted,#9fb3c8);display:block;margin:.15rem 0}
+.upgrade .cost{color:#f7c948;font-weight:800;font-family:'JetBrains Mono',monospace;font-size:.85rem}
+@media(max-width:600px){.gamecard.featured{min-height:138px}.upgrades{grid-template-columns:1fr 1fr}}
+
 </style></head><body><main>
 <nav><div class="brand" onclick="showView('home')" title="Home">Redwanul<span>.</span><svg class="brandlogo" width="30" height="30" viewBox="0 0 1024 1024" aria-hidden="true" style="border-radius:7px;flex:0 0 auto;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 4px 14px rgba(0,0,0,.5)"><rect width="1024" height="1024" rx="228" fill="#ffffff"/><path transform="translate(212 260) scale(0.5882)" fill="#111111" fill-rule="evenodd" d="M0 0L472 256L472 599L0 856ZM41 72L41 786L431 575L431 283ZM1020 0L548 256L548 599L1020 856ZM979 72L979 786L589 575L589 283Z"/></svg></div>
 <div class="langswitch" role="group" aria-label="Language / ভাষা / 语言"><button type="button" data-lang="en" onclick="applyLang('en',true)">EN</button><button type="button" data-lang="bn" onclick="applyLang('bn',true)">বাংলা</button><button type="button" data-lang="zh" onclick="applyLang('zh',true)">中文</button></div>
@@ -511,15 +551,69 @@ and no live price is invented. The result updates automatically.</p>
 <div class="panel" id="panel-games" role="tabpanel">
 <div class="card"><h2>Games</h2>
 <div class="gamesgrid">
-<button class="gamecard" onclick="openTool('quiz')"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="url(#tg7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="tg7" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.2c.3-1 1.4-1.7 2.8-1.7 1.7 0 3 1 3 2.4 0 1.9-2.9 2.1-2.9 3.9"/><circle cx="12.1" cy="16.4" r=".6" fill="#38bdf8" stroke="none"/></svg></span><h3>Quiz game</h3></button>
-<div class="gamecard soon" aria-disabled="true"><span class="ticon" aria-hidden="true">🔒</span><span class="soonpill">Coming soon</span></div>
-<div class="gamecard soon" aria-disabled="true"><span class="ticon" aria-hidden="true">🔒</span><span class="soonpill">Coming soon</span></div>
-<div class="gamecard soon" aria-disabled="true"><span class="ticon" aria-hidden="true">🔒</span><span class="soonpill">Coming soon</span></div>
+<button class="gamecard featured" onclick="openTool('run')"><span class="ticon gicon" aria-hidden="true">🏃</span><div><h3>Ryan BEM Run</h3><p class="gdesc">Run through a Chinese city street with Ryan, collect $BEM coins, dodge the barriers!</p></div></button>
+<button class="gamecard" onclick="openTool('fight')"><span class="ticon gicon" aria-hidden="true">🥊</span><div><h3>Ryan vs Blonskr</h3><p class="gdesc">1 vs 1 fighting — punch, kick, block and jump.</p></div></button>
+<button class="gamecard" onclick="openTool('circuitrush')"><span class="ticon gicon" aria-hidden="true">🔌</span><div><h3>Circuit Rush</h3><p class="gdesc">Timed NAND puzzle — make the output match the target.</p></div></button>
+<button class="gamecard" onclick="openTool('miner')"><span class="ticon gicon" aria-hidden="true">⛏️</span><div><h3>BEM Miner</h3><p class="gdesc">Tap the circuit chip, mine $BEM, buy NAND and LATCH upgrades.</p></div></button>
+<button class="gamecard" onclick="openTool('quiz')"><span class="ticon"><svg viewBox="0 0 24 24" fill="none" stroke="url(#tg7)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><defs><linearGradient id="tg7" x1="0" y1="0" x2="24" y2="24"><stop stop-color="#a78bfa"/><stop offset="1" stop-color="#38bdf8"/></linearGradient></defs><path d="M21 11.5a8.5 8.5 0 0 1-12.4 7.5L3 21l2-5.6A8.5 8.5 0 1 1 21 11.5Z"/><path d="M9.2 8.2c.3-1 1.4-1.7 2.8-1.7 1.7 0 3 1 3 2.4 0 1.9-2.9 2.1-2.9 3.9"/><circle cx="12.1" cy="16.4" r=".6" fill="#38bdf8" stroke="none"/></svg></span><div><h3>Quiz game</h3><p class="gdesc">Test yourself — 5 questions from the glossary.</p></div></button>
 </div></div>
 </div>
 
+<div class="panel gamepanel" id="panel-run" role="tabpanel">
+<div class="card">
+<button type="button" class="gback" onclick="openTool('games')">← <span>Back to Games</span></button>
+<h2>Ryan BEM Run 🏃</h2>
+<div class="gamehud"><div class="stat"><span>Score</span><b id="runScore">0</b></div><div class="stat"><span>$BEM coins</span><b id="runCoins">0</b></div><div class="stat"><span>Best</span><b id="runBest">0</b></div></div>
+<div class="gamewrap"><canvas id="runCanvas" width="360" height="480" aria-label="Ryan BEM Run game"></canvas></div>
+<p class="gamestatus" id="runStatus" aria-live="polite"></p>
+<div class="gamebtns"><button type="button" onclick="runMove(-1)" aria-label="Left">◀</button><button type="button" onclick="runJump()">⬆ Jump</button><button type="button" onclick="runMove(1)" aria-label="Right">▶</button></div>
+<div class="gamebtns"><button type="button" class="primary" id="runStartBtn" onclick="runStart()">▶ Start</button></div>
+<p class="gamehint">Swipe or use ◀ ▶ to change lane, swipe up / tap Jump to jump over barriers. Keyboard: arrow keys + space.</p>
+</div>
+</div>
+
+<div class="panel gamepanel" id="panel-fight" role="tabpanel">
+<div class="card">
+<button type="button" class="gback" onclick="openTool('games')">← <span>Back to Games</span></button>
+<h2>Ryan vs Blonskr 🥊</h2>
+<div class="gamehud"><div class="stat"><span>Ryan</span><b id="fightHpP">100</b></div><div class="stat"><span>Round</span><b id="fightRound">1</b></div><div class="stat"><span>Blonskr</span><b id="fightHpA">100</b></div></div>
+<div class="gamewrap"><canvas id="fightCanvas" width="360" height="320" aria-label="Ryan vs Blonskr fighting game"></canvas></div>
+<p class="gamestatus" id="fightStatus" aria-live="polite"></p>
+<div class="gamebtns"><button type="button" id="fightLeft" aria-label="Move left">◀</button><button type="button" id="fightRight" aria-label="Move right">▶</button><button type="button" onclick="fightAct('jump')">⬆ Jump</button><button type="button" onclick="fightAct('block')">🛡 Block</button></div>
+<div class="gamebtns"><button type="button" onclick="fightAct('punch')">👊 Punch</button><button type="button" onclick="fightAct('kick')">🦶 Kick</button><button type="button" class="primary" id="fightStartBtn" onclick="fightStart()">▶ Start</button></div>
+<p class="gamehint">You are Ryan. Keyboard: A/D or ◀ ▶ move, W jump, J punch, K kick, L block. First to win 2 rounds.</p>
+</div>
+</div>
+
+<div class="panel gamepanel" id="panel-circuitrush" role="tabpanel">
+<div class="card">
+<button type="button" class="gback" onclick="openTool('games')">← <span>Back to Games</span></button>
+<h2>Circuit Rush 🔌</h2>
+<div class="gamehud"><div class="stat"><span>Score</span><b id="crScore">0</b></div><div class="stat"><span>Level</span><b id="crLevel">1</b></div><div class="stat"><span>Time</span><b id="crTime">60</b></div></div>
+<div class="circuitboard" id="crBoard"></div>
+<p class="gamestatus" id="crStatus" aria-live="polite"></p>
+<div class="gamebtns"><button type="button" class="primary" id="crStartBtn" onclick="crStart()">▶ Start</button><button type="button" onclick="crCheck()">⚡ Tape Out!</button><button type="button" onclick="crHint()">💡 Hint</button></div>
+<p class="gamehint">Tap a gate to change its type (NAND / AND / OR / XOR) so the final output equals the target. Wrong tape-out costs 5 seconds!</p>
+</div>
+</div>
+
+<div class="panel gamepanel" id="panel-miner" role="tabpanel">
+<div class="card">
+<button type="button" class="gback" onclick="openTool('games')">← <span>Back to Games</span></button>
+<h2>BEM Miner ⛏️</h2>
+<div class="gamehud"><div class="stat"><span>$BEM</span><b id="minerBal">0</b></div><div class="stat"><span>Per tap</span><b id="minerTap">1</b></div><div class="stat"><span>Per second</span><b id="minerRate">0</b></div></div>
+<div class="gamewrap"><canvas id="minerCanvas" width="360" height="330" aria-label="BEM Miner game"></canvas></div>
+<p class="gamestatus" id="minerStatus" aria-live="polite"></p>
+<div class="upgrades" id="minerUpgrades"></div>
+<div class="gamebtns"><button type="button" id="minerPrestige" onclick="minerPrestige()"></button></div>
+<p class="gamehint">Tap the circuit chip to mine $BEM. Buy NAND gates, LATCHes and Circuit NFT miners. Tape Out (prestige) resets your rig for a permanent +50% bonus.</p>
+</div>
+</div>
+
 <div class="panel" id="panel-quiz" role="tabpanel">
-<div class="card"><h2>Quiz game 🎮</h2>
+<div class="card">
+<button type="button" class="gback" onclick="openTool('games')">← <span>Back to Games</span></button>
+<h2>Quiz game 🎮</h2>
 <p>5 questions from the glossary. Correct answers turn green!</p>
 <div id="quizBox"></div>
 <p><button class="action" onclick="startQuiz()">New quiz</button></p>
@@ -647,7 +741,24 @@ const I18N={
 "Scam checker":["স্ক্যাম চেকার","诈骗检测器"],"Paste an offer, see its red flags and risk score.":["অফার পেস্ট করো, বিপদের চিহ্ন আর রিস্ক স্কোর দেখো।","粘贴一个优惠，查看危险信号和风险评分。"],
 "Scam-link checker":["স্ক্যাম-লিংক চেকার","诈骗链接检测器"],"Check a link’s address before you trust it.":["বিশ্বাস করার আগে লিংকের ঠিকানা যাচাই করো।","信任链接之前，先检查它的地址。"],
 "Coin converter":["কয়েন কনভার্টার","币种换算器"],"Coin ↔ USDT value with fee, calculated offline.":["ফি সহ Coin ↔ USDT হিসাব, অফলাইনে।","离线计算 Coin ↔ USDT 价值（含手续费）。"],
-"Quiz game":["কুইজ গেম","测验游戏"],"Games":["গেমস","游戏"],"Coming soon":["শীঘ্রই আসছে","即将推出"],"Test yourself — 5 questions from the glossary.":["নিজেকে যাচাই করো — শব্দকোষ থেকে ৫টি প্রশ্ন।","测测自己 — 来自术语表的 5 道题。"],
+"Quiz game":["কুইজ গেম","测验游戏"],"Games":["গেমস","游戏"],"Coming soon":["শীঘ্রই আসছে","即将推出"],"Back to Games":["গেমসে ফিরে যাও","返回游戏"],
+"Ryan BEM Run":["Ryan BEM Run","Ryan BEM 奔跑"],"Ryan BEM Run 🏃":["Ryan BEM Run 🏃","Ryan BEM 奔跑 🏃"],
+"Run through a Chinese city street with Ryan, collect $BEM coins, dodge the barriers!":["Ryan-এর সাথে চীনা শহরের রাস্তায় দৌড়াও, $BEM কয়েন সংগ্রহ করো, বাধা এড়িয়ে চলো!","和 Ryan 一起在中国城市街道上奔跑，收集 $BEM 金币，躲开路障！"],
+"Ryan vs Blonskr":["Ryan বনাম Blonskr","Ryan 对战 Blonskr"],"Ryan vs Blonskr 🥊":["Ryan বনাম Blonskr 🥊","Ryan 对战 Blonskr 🥊"],
+"1 vs 1 fighting — punch, kick, block and jump.":["1 বনাম 1 লড়াই — ঘুষি, লাথি, ব্লক আর লাফ।","1 对 1 格斗 — 出拳、踢腿、格挡和跳跃。"],
+"Circuit Rush":["Circuit Rush","电路冲刺"],"Circuit Rush 🔌":["Circuit Rush 🔌","电路冲刺 🔌"],
+"Timed NAND puzzle — make the output match the target.":["সময়ের মধ্যে NAND ধাঁধা — output-কে target-এর সাথে মেলাও।","限时 NAND 谜题 — 让输出与目标一致。"],
+"BEM Miner":["BEM Miner","BEM 矿工"],"BEM Miner ⛏️":["BEM Miner ⛏️","BEM 矿工 ⛏️"],
+"Tap the circuit chip, mine $BEM, buy NAND and LATCH upgrades.":["সার্কিট চিপে ট্যাপ করো, $BEM মাইন করো, NAND আর LATCH আপগ্রেড কেনো।","点击电路芯片挖 $BEM，购买 NAND 和 LATCH 升级。"],
+"Score":["স্কোর","分数"],"Best":["সেরা","最佳"],"Round":["রাউন্ড","回合"],"Level":["লেভেল","关卡"],"Time":["সময়","时间"],
+"$BEM coins":["$BEM কয়েন","$BEM 金币"],"Per tap":["প্রতি ট্যাপে","每次点击"],"Per second":["প্রতি সেকেন্ডে","每秒"],
+"⬆ Jump":["⬆ লাফ","⬆ 跳"],"▶ Start":["▶ শুরু করো","▶ 开始"],"🛡 Block":["🛡 ব্লক","🛡 格挡"],
+"👊 Punch":["👊 ঘুষি","👊 出拳"],"🦶 Kick":["🦶 লাথি","🦶 踢腿"],"⚡ Tape Out!":["⚡ Tape Out!","⚡ 流片！"],"💡 Hint":["💡 Hint","💡 提示"],
+"Swipe or use ◀ ▶ to change lane, swipe up / tap Jump to jump over barriers. Keyboard: arrow keys + space.":["সোয়াইপ করো বা ◀ ▶ দিয়ে লেন বদলাও, উপরে সোয়াইপ / Jump ট্যাপ করে বাধা লাফিয়ে পার হও। কীবোর্ড: arrow key + space।","滑动或用 ◀ ▶ 换道，上滑 / 点跳跃越过路障。键盘：方向键 + 空格。"],
+"You are Ryan. Keyboard: A/D or ◀ ▶ move, W jump, J punch, K kick, L block. First to win 2 rounds.":["তুমি Ryan। কীবোর্ড: A/D বা ◀ ▶ নড়াচড়া, W লাফ, J ঘুষি, K লাথি, L ব্লক। আগে ২ রাউন্ড জিতলেই জয়।","你是 Ryan。键盘：A/D 或 ◀ ▶ 移动，W 跳，J 出拳，K 踢腿，L 格挡。先赢 2 回合者胜。"],
+"Tap a gate to change its type (NAND / AND / OR / XOR) so the final output equals the target. Wrong tape-out costs 5 seconds!":["গেটে ট্যাপ করে ধরন বদলাও (NAND / AND / OR / XOR) যাতে শেষ output target-এর সমান হয়। ভুল tape-out-এ ৫ সেকেন্ড কাটবে!","点击逻辑门切换类型（NAND / AND / OR / XOR），让最终输出等于目标。流片错误扣 5 秒！"],
+"Tap the circuit chip to mine $BEM. Buy NAND gates, LATCHes and Circuit NFT miners. Tape Out (prestige) resets your rig for a permanent +50% bonus.":["$BEM মাইন করতে সার্কিট চিপে ট্যাপ করো। NAND গেট, LATCH আর Circuit NFT মাইনার কেনো। Tape Out (prestige) করলে রিগ রিসেট হয়ে স্থায়ী +50% বোনাস পাবে।","点击电路芯片挖 $BEM。购买 NAND 门、LATCH 和 Circuit NFT 矿机。流片声望会重置设备，换取永久 +50% 加成。"],
+"Test yourself — 5 questions from the glossary.":["নিজেকে যাচাই করো — শব্দকোষ থেকে ৫টি প্রশ্ন।","测测自己 — 来自术语表的 5 道题。"],
 "Circuit simulator":["সার্কিট সিমুলেটর","电路模拟器"],"Play with NAND gates and a LATCH, TapeOut’s building blocks.":["NAND গেট আর LATCH নিয়ে খেলো — TapeOut-এর মূল ব্লক।","玩转 NAND 门和 LATCH，TapeOut 的基本积木。"],
 "📖 Glossary":["📖 শব্দকোষ","📖 术语表"],"🛡️ Scam checker":["🛡️ স্ক্যাম চেকার","🛡️ 诈骗检测器"],
 "🔗 Link checker":["🔗 লিংক চেকার","🔗 链接检测器"],"🧮 Converter":["🧮 কনভার্টার","🧮 换算器"],
@@ -1565,4 +1676,659 @@ renderTapeAI();
 if(location.hash==='#tapeai')tapeaiOpen(true);
 window.TapeAI={ask:tapeAiAnswer,open:tapeaiOpen};
 </script>
+<script>
+/* ===== v2.6 Games: Ryan BEM Run · Ryan vs Blonskr · Circuit Rush · BEM Miner
+   All original canvas/JS, no external games. Mobile touch + keyboard. ===== */
+const GL={
+en:{start:'▶ Start',restart:'↻ Play again',score:'Score',coins:'$BEM coins',best:'Best',round:'Round',
+ runReady:'Tap Start — Ryan runs, you steer!',runOver:(s,c)=>'💥 Crash! Score '+s+' · '+c+' $BEM collected.',
+ fightReady:'Tap Start — you are Ryan. Beat Blonskr!',fightWin:'🏆 Ryan wins the match!',fightLose:'Blonskr wins the match. Try again!',
+ roundWin:n=>'Ryan takes round '+n+'!',roundLose:n=>'Blonskr takes round '+n+'!',fight:'FIGHT!',
+ crReady:'Tap Start, then set the gates to hit the target output.',crTarget:'Target output Y =',crGood:p=>'✅ Taped out! +'+p+' points',crBad:'❌ Wrong output — minus 5 seconds!',crOver:s=>'⏰ Time up! Final score '+s,crHint:'Hint: one gate is now correct.',
+ minerReady:'Tap the chip to mine $BEM!',prestige:(n,m)=>'⚡ Tape Out prestige ('+n+') · bonus ×'+m,prestigeNeed:n=>'⚡ Tape Out prestige needs '+n+' lifetime $BEM',
+ perTap:'Per tap',perSec:'Per second',owned:'owned',level:'Level',time:'Time'},
+bn:{start:'▶ শুরু করো',restart:'↻ আবার খেলো',score:'স্কোর',coins:'$BEM কয়েন',best:'সেরা',round:'রাউন্ড',
+ runReady:'Start চাপো — Ryan দৌড়াবে, তুমি চালাবে!',runOver:(s,c)=>'💥 ধাক্কা! স্কোর '+s+' · '+c+' $BEM সংগ্রহ।',
+ fightReady:'Start চাপো — তুমি Ryan। Blonskr-কে হারাও!',fightWin:'🏆 Ryan ম্যাচ জিতেছে!',fightLose:'Blonskr ম্যাচ জিতেছে। আবার চেষ্টা করো!',
+ roundWin:n=>'Ryan রাউন্ড '+n+' জিতেছে!',roundLose:n=>'Blonskr রাউন্ড '+n+' জিতেছে!',fight:'লড়াই শুরু!',
+ crReady:'Start চাপো, তারপর গেট সাজিয়ে target output মেলাও।',crTarget:'Target output Y =',crGood:p=>'✅ Tape out হয়েছে! +'+p+' পয়েন্ট',crBad:'❌ ভুল output — ৫ সেকেন্ড কাটা!',crOver:s=>'⏰ সময় শেষ! চূড়ান্ত স্কোর '+s,crHint:'Hint: একটি গেট এখন ঠিক আছে।',
+ minerReady:'$BEM মাইন করতে চিপে ট্যাপ করো!',prestige:(n,m)=>'⚡ Tape Out prestige ('+n+') · বোনাস ×'+m,prestigeNeed:n=>'⚡ Tape Out prestige-এর জন্য মোট '+n+' $BEM লাগবে',
+ perTap:'প্রতি ট্যাপে',perSec:'প্রতি সেকেন্ডে',owned:'আছে',level:'লেভেল',time:'সময়'},
+zh:{start:'▶ 开始',restart:'↻ 再来一局',score:'分数',coins:'$BEM 金币',best:'最佳',round:'回合',
+ runReady:'点开始 — Ryan 奔跑，你来操控！',runOver:(s,c)=>'💥 撞上了！分数 '+s+' · 收集了 '+c+' $BEM。',
+ fightReady:'点开始 — 你是 Ryan，打败 Blonskr！',fightWin:'🏆 Ryan 赢得了比赛！',fightLose:'Blonskr 赢了，再试一次！',
+ roundWin:n=>'Ryan 赢下第 '+n+' 回合！',roundLose:n=>'Blonskr 赢下第 '+n+' 回合！',fight:'开打！',
+ crReady:'点开始，然后设置逻辑门让输出等于目标。',crTarget:'目标输出 Y =',crGood:p=>'✅ 流片成功！+'+p+' 分',crBad:'❌ 输出错误 — 扣 5 秒！',crOver:s=>'⏰ 时间到！最终分数 '+s,crHint:'提示：已有一个门设置正确。',
+ minerReady:'点击芯片挖 $BEM！',prestige:(n,m)=>'⚡ 流片声望 ('+n+') · 加成 ×'+m,prestigeNeed:n=>'⚡ 流片声望需要累计 '+n+' $BEM',
+ perTap:'每次点击',perSec:'每秒',owned:'已拥有',level:'关卡',time:'时间'}};
+function G(){return GL[LANG]||GL.en;}
+function $(id){return document.getElementById(id);}
+function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
+function bowtie(c,x,y,s,col){c.save();c.translate(x,y);c.scale(s/100,s/100);c.fillStyle=col;
+ c.beginPath();c.moveTo(-42,-36);c.lineTo(0,-8);c.lineTo(0,8);c.lineTo(-42,36);c.closePath();c.fill();
+ c.beginPath();c.moveTo(42,-36);c.lineTo(0,-8);c.lineTo(0,8);c.lineTo(42,36);c.closePath();c.fill();c.restore();}
+
+/* Ryan (Martian Ryan): rainbow skin, white hair + purple streaks, black
+   cat-ear MARS cap, small fangs, thick gold chain, black TapeOut tee.
+   pose: {run:phase, punch:0..1, kick:0..1, block:bool, jump:0..1, hurt:bool}
+   Drawn facing dir (1 right, -1 left), feet at (x,y), height ~120*s. */
+function drawRyan(c,x,y,s,dir,pose){
+ pose=pose||{};const t=pose.run||0,sw=Math.sin(t)*16*s;
+ c.save();c.translate(x,y);c.scale(dir*s,s);
+ if(pose.hurt)c.translate(-4,0);
+ /* legs */
+ c.lineCap='round';
+ c.strokeStyle='#475569';c.lineWidth=13;
+ const kick=pose.kick||0;
+ c.beginPath();c.moveTo(0,-46);c.lineTo(kick?34:-sw*0.7,kick?-34:-22);c.lineTo(kick?52:-sw,kick?-30:0);c.stroke();
+ c.beginPath();c.moveTo(0,-46);c.lineTo(sw*0.7,-22);c.lineTo(sw,0);c.stroke();
+ /* shoes */
+ c.fillStyle='#f7c948';
+ c.beginPath();c.ellipse(kick?54:-sw,-2,10,5,0,0,7);c.fill();
+ c.beginPath();c.ellipse(sw,-2,10,5,0,0,7);c.fill();
+ /* torso: black TapeOut tee */
+ c.fillStyle='#111827';rr(c,-17,-92,34,50,10);c.fill();c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1.6;rr(c,-17,-92,34,50,10);c.stroke();
+ bowtie(c,0,-66,26,'#ffffff');
+ /* arms (rainbow skin) */
+ const grad=c.createLinearGradient(-20,-110,20,-40);
+ grad.addColorStop(0,'#f472b6');grad.addColorStop(.35,'#fb923c');grad.addColorStop(.65,'#facc15');grad.addColorStop(1,'#38bdf8');
+ c.strokeStyle=grad;c.lineWidth=11;
+ const punch=pose.punch||0;
+ if(pose.block){c.beginPath();c.moveTo(10,-84);c.lineTo(24,-70);c.lineTo(24,-52);c.stroke();}
+ else{c.beginPath();c.moveTo(12,-84);c.lineTo(12+punch*34,-76+punch*2-Math.sin(t)*4*(1-punch));c.stroke();
+   if(punch>0.6){c.fillStyle=grad;c.beginPath();c.arc(50,-74,8,0,7);c.fill();}}
+ c.beginPath();c.moveTo(-12,-84);c.lineTo(-16+Math.sin(t)*8,-58);c.stroke();
+ /* thick gold chain */
+ c.strokeStyle='#f7c948';c.lineWidth=5;
+ c.beginPath();c.arc(0,-92,13,0.25*Math.PI,0.75*Math.PI);c.stroke();
+ c.fillStyle='#f7c948';c.beginPath();c.arc(0,-79,4.5,0,7);c.fill();
+ /* head: rainbow skin */
+ const hg=c.createLinearGradient(-18,-138,18,-96);
+ hg.addColorStop(0,'#f9a8d4');hg.addColorStop(.4,'#fde68a');hg.addColorStop(.75,'#86efac');hg.addColorStop(1,'#7dd3fc');
+ c.fillStyle=hg;c.beginPath();c.arc(0,-114,19,0,7);c.fill();
+ /* white hair sides + purple streak */
+ c.fillStyle='#f8fafc';
+ c.beginPath();c.arc(-16,-118,8,0,7);c.fill();
+ c.beginPath();c.arc(16,-118,8,0,7);c.fill();
+ c.strokeStyle='#a855f7';c.lineWidth=4;
+ c.beginPath();c.moveTo(-18,-128);c.quadraticCurveTo(-22,-112,-17,-100);c.stroke();
+ /* eyes + grin with fangs */
+ c.fillStyle='#111827';
+ c.beginPath();c.arc(-7,-116,2.4,0,7);c.fill();
+ c.beginPath();c.arc(8,-116,2.4,0,7);c.fill();
+ c.strokeStyle='#111827';c.lineWidth=2.4;
+ c.beginPath();c.arc(1,-108,8,0.15*Math.PI,0.85*Math.PI);c.stroke();
+ c.fillStyle='#ffffff';
+ c.beginPath();c.moveTo(-5,-103);c.lineTo(-2,-103);c.lineTo(-3.5,-97);c.closePath();c.fill();
+ c.beginPath();c.moveTo(5,-103);c.lineTo(8,-103);c.lineTo(6.5,-97);c.closePath();c.fill();
+ /* black cat-ear cap with MARS */
+ c.fillStyle='#0b0f1a';
+ c.beginPath();c.moveTo(-19,-126);c.quadraticCurveTo(0,-146,19,-126);c.lineTo(19,-121);c.lineTo(-19,-121);c.closePath();c.fill();
+ c.beginPath();c.moveTo(-17,-133);c.lineTo(-21,-148);c.lineTo(-8,-139);c.closePath();c.fill();
+ c.beginPath();c.moveTo(17,-133);c.lineTo(21,-148);c.lineTo(8,-139);c.closePath();c.fill();
+ c.fillStyle='#f472b6';
+ c.beginPath();c.moveTo(-16,-136);c.lineTo(-18,-144);c.lineTo(-11,-138);c.closePath();c.fill();
+ c.beginPath();c.moveTo(16,-136);c.lineTo(18,-144);c.lineTo(11,-138);c.closePath();c.fill();
+ rr(c,8,-128,26,6,3);c.fillStyle='#0b0f1a';c.fill();
+ c.fillStyle='#f7c948';c.font='800 9px Sora,sans-serif';c.textAlign='center';
+ c.fillText('MARS',0,-124);
+ c.restore();
+}
+/* Blonskr: hooded builder, bowtie logo, gold trim. Same pose system. */
+function drawBlonskr(c,x,y,s,dir,pose){
+ pose=pose||{};const t=pose.run||0,sw=Math.sin(t)*12*s;
+ c.save();c.translate(x,y);c.scale(dir*s,s);
+ if(pose.hurt)c.translate(-4,0);
+ c.lineCap='round';c.strokeStyle='#134e4a';c.lineWidth=13;
+ const kick=pose.kick||0;
+ c.beginPath();c.moveTo(0,-46);c.lineTo(kick?34:-sw*0.7,kick?-34:-22);c.lineTo(kick?52:-sw,kick?-30:0);c.stroke();
+ c.beginPath();c.moveTo(0,-46);c.lineTo(sw*0.7,-22);c.lineTo(sw,0);c.stroke();
+ c.fillStyle='#0f766e';
+ c.beginPath();c.ellipse(kick?54:-sw,-2,10,5,0,0,7);c.fill();
+ c.beginPath();c.ellipse(sw,-2,10,5,0,0,7);c.fill();
+ /* hooded robe torso */
+ const rg=c.createLinearGradient(0,-100,0,-40);
+ rg.addColorStop(0,'#115e59');rg.addColorStop(1,'#042f2e');
+ c.fillStyle=rg;rr(c,-18,-94,36,52,12);c.fill();
+ c.strokeStyle='#f7c948';c.lineWidth=3;
+ c.beginPath();c.moveTo(0,-94);c.lineTo(0,-44);c.stroke();
+ bowtie(c,0,-68,24,'#f7c948');
+ /* arms */
+ c.strokeStyle='#0d9488';c.lineWidth=11;
+ const punch=pose.punch||0;
+ if(pose.block){c.beginPath();c.moveTo(10,-84);c.lineTo(24,-70);c.lineTo(24,-52);c.stroke();}
+ else{c.beginPath();c.moveTo(12,-84);c.lineTo(12+punch*34,-76);c.stroke();
+   if(punch>0.6){c.fillStyle='#fbbf24';c.beginPath();c.arc(50,-76,8,0,7);c.fill();}}
+ c.beginPath();c.moveTo(-12,-84);c.lineTo(-16,-58);c.stroke();
+ /* head in hood */
+ c.fillStyle='#f2c79b';c.beginPath();c.arc(0,-114,17,0,7);c.fill();
+ c.fillStyle='#0b3b38';
+ c.beginPath();c.arc(0,-117,22,Math.PI*0.95,Math.PI*2.05);c.lineTo(19,-100);c.quadraticCurveTo(0,-112,-19,-100);c.closePath();c.fill();
+ c.strokeStyle='#f7c948';c.lineWidth=3;
+ c.beginPath();c.arc(0,-116,21,Math.PI*1.02,Math.PI*1.98);c.stroke();
+ c.fillStyle='#111827';
+ c.beginPath();c.arc(-6,-114,2.4,0,7);c.fill();
+ c.beginPath();c.arc(7,-114,2.4,0,7);c.fill();
+ c.strokeStyle='#111827';c.lineWidth=2.4;
+ c.beginPath();c.arc(1,-106,7,0.2*Math.PI,0.8*Math.PI);c.stroke();
+ c.restore();
+}
+
+/* ============ 1) Ryan BEM Run ============ */
+const RUN={on:false,raf:0,lane:1,x:180,jump:0,jv:0,dist:0,coins:0,speed:5,obs:[],spawn:0,t:0,over:false};
+function runBest(){try{return +localStorage.getItem('rw-run-best')||0;}catch(e){return 0;}}
+function runHud(){$('runScore').textContent=Math.floor(RUN.dist)+RUN.coins*50;
+ $('runCoins').textContent=RUN.coins;$('runBest').textContent=runBest();}
+function runStart(){RUN.on=true;RUN.over=false;RUN.lane=1;RUN.x=180;RUN.jump=0;RUN.jv=0;
+ RUN.dist=0;RUN.coins=0;RUN.speed=5;RUN.spawn=90;
+ RUN.obs=[{lane:1,z:170,coin:true},{lane:1,z:240,coin:true},{lane:0,z:330,coin:true},{lane:2,z:120,coin:false}];RUN.t=0;
+ $('runStatus').textContent='';$('runStartBtn').textContent=G().restart;runHud();
+ cancelAnimationFrame(RUN.raf);runLoop();}
+function runMove(d){if(RUN.on)RUN.lane=Math.max(0,Math.min(2,RUN.lane+d));}
+function runJump(){if(RUN.on&&RUN.jump<=0)RUN.jv=13;}
+function runStop(){RUN.on=false;cancelAnimationFrame(RUN.raf);}
+function runLoop(){
+ if(!RUN.on)return;
+ const c=$('runCanvas').getContext('2d'),W=360,H=480;
+ RUN.t++;RUN.dist+=RUN.speed*0.14;RUN.speed=Math.min(11,5+RUN.dist/260);
+ const laneX=[86,180,274];
+ RUN.x+=(laneX[RUN.lane]-RUN.x)*0.22;
+ if(RUN.jv!==0||RUN.jump>0){RUN.jump+=RUN.jv;RUN.jv-=0.85;if(RUN.jump<=0){RUN.jump=0;RUN.jv=0;}}
+ if(--RUN.spawn<=0){RUN.spawn=Math.max(34,74-RUN.speed*4)+Math.random()*26;
+   const lane=Math.floor(Math.random()*3),coin=Math.random()<0.55;
+   RUN.obs.push({lane:lane,z:0,coin:coin,hit:false});
+   if(coin&&Math.random()<0.7)RUN.obs.push({lane:lane,z:-46,coin:true,hit:false});}
+ for(const o of RUN.obs)o.z+=RUN.speed*2.1;
+ RUN.obs=RUN.obs.filter(o=>o.z<560);
+ for(const o of RUN.obs){
+   if(o.hit||o.z<452||o.z>512)continue;
+   if(Math.abs(laneX[o.lane]-RUN.x)>44)continue;
+   if(o.coin){o.hit=true;RUN.coins++;}
+   else if(RUN.jump<34){RUN.over=true;RUN.on=false;
+     const sc=Math.floor(RUN.dist)+RUN.coins*50;
+     try{if(sc>runBest())localStorage.setItem('rw-run-best',sc);}catch(e){}
+     $('runStatus').textContent=G().runOver(sc,RUN.coins);runHud();drawRun(c,W,H);return;}
+ }
+ drawRun(c,W,H);runHud();
+ RUN.raf=requestAnimationFrame(runLoop);
+}
+function drawRun(c,W,H){
+ /* dusk sky + pagoda skyline */
+ const sky=c.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,'#1e1b4b');sky.addColorStop(.45,'#7c2d4e');sky.addColorStop(.62,'#f59e0b');sky.addColorStop(.63,'#111827');sky.addColorStop(1,'#0a0f1e');
+ c.fillStyle=sky;c.fillRect(0,0,W,H);
+ c.fillStyle='#fde68a';c.beginPath();c.arc(292,84,26,0,7);c.fill();
+ c.fillStyle='rgba(253,230,138,.25)';c.beginPath();c.arc(292,84,40,0,7);c.fill();
+ /* distant pagodas */
+ c.fillStyle='#241b3a';
+ for(const px of[36,318]){for(let i=0;i<4;i++){const w=64-i*12,y=252-i*34;
+   c.beginPath();c.moveTo(px-w/2-8,y);c.quadraticCurveTo(px,y-16,px+w/2+8,y);c.lineTo(px+w/2-6,y+6);c.lineTo(px-w/2+6,y+6);c.closePath();c.fill();
+   c.fillRect(px-w/2+8,y+6,w-16,26);}}
+ /* street perspective */
+ const horizon=300;
+ c.fillStyle='#1f2937';c.beginPath();c.moveTo(128,horizon);c.lineTo(232,horizon);c.lineTo(356,H);c.lineTo(4,H);c.closePath();c.fill();
+ c.strokeStyle='rgba(247,201,72,.75)';c.lineWidth=3;
+ for(const lx of[0.25,0.75]){c.beginPath();c.moveTo(128+104*lx,horizon);c.lineTo(4+352*lx,H);c.stroke();}
+ /* moving lane dashes */
+ c.fillStyle='rgba(255,255,255,.55)';
+ for(let i=0;i<9;i++){const z=((i*64+RUN.dist*7)%576),p=z/576,y=horizon+p*p*(H-horizon),w=2+p*7;
+   c.fillRect(178-w/2,y,w,4+p*16);}
+ /* buildings, lanterns, neon signs scrolling */
+ const signs=['茶','酒','店','龙','市','麺','福','夜'];
+ for(let side=0;side<2;side++)for(let i=0;i<5;i++){
+   const z=((i*150+RUN.dist*7)%750),p=z/750;
+   const y=horizon+p*p*(H-horizon),sc=0.25+p*1.5;
+   const bx=side?W-8-58*sc:8, bw=58*sc, bh=120*sc;
+   c.fillStyle=side?'#2b2140':'#33254a';c.fillRect(bx,y-bh,bw,bh);
+   /* pagoda roof */
+   c.fillStyle='#7f1d2d';c.beginPath();
+   c.moveTo(bx-8*sc,y-bh);c.quadraticCurveTo(bx+bw/2,y-bh-22*sc,bx+bw+8*sc,y-bh);
+   c.lineTo(bx+bw-4*sc,y-bh+7*sc);c.lineTo(bx+4*sc,y-bh+7*sc);c.closePath();c.fill();
+   /* windows */
+   c.fillStyle='rgba(253,224,71,.85)';
+   for(let r2=0;r2<3;r2++)for(let col=0;col<2;col++)
+     if((i+r2+col+side)%2===0)c.fillRect(bx+8*sc+col*26*sc,y-bh+16*sc+r2*30*sc,13*sc,17*sc);
+   /* neon sign */
+   const sx=side?bx-16*sc:bx+bw+2*sc;
+   c.fillStyle=side?'#0e7490':'#be185d';rr(c,sx,y-bh+8*sc,15*sc,44*sc,4*sc);c.fill();
+   c.fillStyle='#fff';c.font='800 '+Math.max(7,13*sc)+'px "Noto Sans SC",sans-serif';c.textAlign='center';
+   c.fillText(signs[(i+side*3)%signs.length],sx+7.5*sc,y-bh+26*sc);
+   /* lantern */
+   const lx2=side?bx-26*sc:bx+bw+26*sc,ly=y-bh+30*sc+Math.sin(RUN.t/9+i)*2;
+   c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=1;
+   c.beginPath();c.moveTo(lx2,ly-16*sc);c.lineTo(lx2,ly-8*sc);c.stroke();
+   c.fillStyle='#ef4444';c.beginPath();c.ellipse(lx2,ly,8*sc,10*sc,0,0,7);c.fill();
+   c.fillStyle='rgba(254,240,138,.9)';c.beginPath();c.ellipse(lx2,ly,4*sc,6*sc,0,0,7);c.fill();
+ }
+ /* obstacles + coins sorted far to near */
+ const laneX=[86,180,274];
+ const sorted=[...RUN.obs].sort((a,b)=>a.z-b.z);
+ for(const o of sorted){
+   if(o.hit)continue;
+   const p=Math.max(0,o.z)/540,y=horizon+p*p*(H-horizon)+6,sc=0.25+p*1.25;
+   const x=180+(laneX[o.lane]-180)*p;
+   if(o.coin){
+     const bob=Math.sin(RUN.t/6+o.z/40)*3*sc;
+     c.fillStyle='#f7c948';c.beginPath();c.arc(x,y-34*sc+bob,15*sc,0,7);c.fill();
+     c.strokeStyle='#b45309';c.lineWidth=2.5*sc;c.stroke();
+     c.fillStyle='#92400e';c.font='800 '+Math.max(6,10*sc)+'px Sora,sans-serif';c.textAlign='center';
+     c.fillText('BEM',x,y-30*sc+bob);
+   }else{
+     c.fillStyle='#991b1b';rr(c,x-34*sc,y-46*sc,68*sc,46*sc,6*sc);c.fill();
+     c.fillStyle='#f8fafc';
+     for(let s2=0;s2<3;s2++)c.fillRect(x-34*sc+s2*24*sc,y-46*sc,12*sc,46*sc);
+     c.fillStyle='#111827';c.font='800 '+Math.max(7,15*sc)+'px "Noto Sans SC",sans-serif';c.textAlign='center';
+     c.fillText('止',x,y-16*sc);
+   }
+ }
+ /* Ryan */
+ const gy=466-RUN.jump;
+ c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.ellipse(RUN.x,470,34-Math.min(14,RUN.jump/6),8,0,0,7);c.fill();
+ drawRyan(c,RUN.x,gy,1.28,1,{run:RUN.on?RUN.t/2.4:0});
+ c.fillStyle='rgba(255,255,255,.92)';c.font='800 13px Sora,sans-serif';c.textAlign='center';
+ c.fillText('RYAN',RUN.x,gy-196);
+ if(!RUN.on&&!RUN.over){c.fillStyle='rgba(5,8,18,.45)';c.fillRect(0,0,W,H);
+   c.fillStyle='#fff';c.font='800 26px Sora,sans-serif';c.fillText('Ryan BEM Run',W/2,208);
+   c.font='700 15px Sora,sans-serif';c.fillText('🏮 Collect $BEM · dodge 止 barriers 🏮',W/2,238);}
+ if(RUN.over){c.fillStyle='rgba(5,8,18,.5)';c.fillRect(0,0,W,H);
+   c.fillStyle='#fff';c.font='800 30px Sora,sans-serif';c.fillText('💥',W/2,222);}
+}
+function runIdle(){RUN.on=false;RUN.over=false;RUN.obs=[{lane:0,z:180,coin:true},{lane:2,z:300,coin:true},{lane:1,z:90,coin:false}];
+ RUN.x=180;RUN.jump=0;RUN.dist=0;RUN.coins=0;RUN.t=10;
+ drawRun($('runCanvas').getContext('2d'),360,480);
+ $('runStatus').textContent=G().runReady;$('runStartBtn').textContent=G().start;runHud();}
+(function(){const cv=$('runCanvas');let sx=0,sy=0;
+ cv.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;sy=e.touches[0].clientY;},{passive:true});
+ cv.addEventListener('touchend',e=>{const dx=e.changedTouches[0].clientX-sx,dy=e.changedTouches[0].clientY-sy;
+   if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>24)runMove(dx>0?1:-1);
+   else if(dy<-24)runJump();},{passive:true});
+ cv.addEventListener('click',()=>{if(!RUN.on)runStart();});
+})();
+
+/* ============ 2) Ryan vs Blonskr (1v1 fighting) ============ */
+const FIGHT={on:false,raf:0,t:0,round:1,wins:[0,0],banner:'',bannerT:0,keys:{},
+ p:null,a:null};
+function fighter(x,dir){return{x:x,y:0,vy:0,hp:100,dir:dir,act:'idle',actT:0,cool:0,hurt:0,block:false};}
+function fightHud(){$('fightHpP').textContent=Math.max(0,Math.ceil(FIGHT.p.hp));
+ $('fightHpA').textContent=Math.max(0,Math.ceil(FIGHT.a.hp));
+ $('fightRound').textContent=FIGHT.round;}
+function fightStart(){FIGHT.wins=[0,0];FIGHT.round=1;FIGHT.on=true;
+ $('fightStatus').textContent='';$('fightStartBtn').textContent=G().restart;
+ fightRound();cancelAnimationFrame(FIGHT.raf);fightLoop();}
+function fightRound(){FIGHT.p=fighter(92,1);FIGHT.a=fighter(268,-1);
+ FIGHT.banner=G().fight;FIGHT.bannerT=55;fightHud();}
+function fightStop(){FIGHT.on=false;cancelAnimationFrame(FIGHT.raf);}
+function fightAct(act){const p=FIGHT.p;if(!FIGHT.on||!p||p.actT>0||FIGHT.bannerT>20)return;
+ if(act==='jump'&&p.y<=0)p.vy=11;
+ else if(act==='block'){p.block=true;p.act='block';p.actT=16;}
+ else{p.act=act;p.actT=act==='punch'?13:17;p.didHit=false;}}
+function fightHit(att,def,dmg,range){
+ if(att.didHit||att.actT<4)return;
+ const reach=att.act==='kick'?range+16:range;
+ if(Math.abs(att.x-def.x)<reach&&Math.abs(att.y-def.y)<64){
+   att.didHit=true;
+   const blocked=def.block&&def.y<=0;
+   def.hp-=blocked?Math.ceil(dmg*0.15):dmg;
+   def.hurt=8;def.x=Math.max(36,Math.min(324,def.x+att.dir*(blocked?4:13)));
+   if(!blocked){def.act='idle';def.actT=0;}
+ }}
+function fightAI(){
+ const a=FIGHT.a,p=FIGHT.p;if(a.actT>0||FIGHT.bannerT>20)return;
+ const d=p.x-a.x,ad=Math.abs(d);
+ a.block=false;
+ if(--a.cool>0)return;
+ const r=Math.random();
+ if(ad>86){a.x+=Math.sign(d)*2.5;if(r<0.012&&a.y<=0)a.vy=10;}
+ else if(r<0.42){a.act='punch';a.actT=13;a.didHit=false;a.cool=16+Math.random()*22;}
+ else if(r<0.62){a.act='kick';a.actT=17;a.didHit=false;a.cool=20+Math.random()*24;}
+ else if(r<0.8){a.block=true;a.act='block';a.actT=15;a.cool=8;}
+ else{a.x-=Math.sign(d)*3.2;a.cool=10;}
+}
+function fightStep(f){
+ if(f.actT>0)f.actT--;else{f.act='idle';f.block=false;}
+ if(f.hurt>0)f.hurt--;
+ if(f.vy!==0||f.y>0){f.y+=f.vy;f.vy-=0.8;if(f.y<=0){f.y=0;f.vy=0;}}
+}
+function fightLoop(){
+ if(!FIGHT.on)return;
+ const c=$('fightCanvas').getContext('2d');FIGHT.t++;
+ const p=FIGHT.p,a=FIGHT.a;
+ if(FIGHT.bannerT>0)FIGHT.bannerT--;
+ else{
+   const sp=3.1;
+   if(p.actT<=0){if(FIGHT.keys.left)p.x-=sp;if(FIGHT.keys.right)p.x+=sp;}
+   p.x=Math.max(36,Math.min(324,p.x));
+   fightAI();a.x=Math.max(36,Math.min(324,a.x));
+   p.dir=a.x>=p.x?1:-1;a.dir=p.x>=a.x?1:-1;
+   if(p.act==='punch')fightHit(p,a,7,74);
+   if(p.act==='kick')fightHit(p,a,11,80);
+   if(a.act==='punch')fightHit(a,p,6,74);
+   if(a.act==='kick')fightHit(a,p,10,80);
+   fightStep(p);fightStep(a);
+   if(p.hp<=0||a.hp<=0){
+     const playerWon=a.hp<=0;
+     FIGHT.wins[playerWon?0:1]++;
+     if(FIGHT.wins[0]>=2||FIGHT.wins[1]>=2){
+       FIGHT.on=false;
+       $('fightStatus').textContent=playerWon?G().fightWin:G().fightLose;
+       FIGHT.banner=playerWon?'🏆 RYAN':'BLONSKR';FIGHT.bannerT=999;
+       drawFight(c);fightHud();return;
+     }
+     $('fightStatus').textContent=playerWon?G().roundWin(FIGHT.round):G().roundLose(FIGHT.round);
+     FIGHT.round++;fightRound();
+   }
+ }
+ drawFight(c);fightHud();
+ FIGHT.raf=requestAnimationFrame(fightLoop);
+}
+function poseOf(f,t){
+ const prog=f.actT>0?1-f.actT/(f.act==='kick'?17:13):0;
+ const ext=prog<0.45?prog/0.45:1-(prog-0.45)/0.55;
+ return{run:f.y>0?0:t/7,punch:f.act==='punch'?ext:0,kick:f.act==='kick'?ext:0,
+   block:f.block,hurt:f.hurt>0};
+}
+function drawFight(c){
+ const W=360,H=320,ground=288;
+ const sky=c.createLinearGradient(0,0,0,H);
+ sky.addColorStop(0,'#312e81');sky.addColorStop(.55,'#9d2c4e');sky.addColorStop(.78,'#f59e0b');sky.addColorStop(.79,'#1c1430');sky.addColorStop(1,'#0a0f1e');
+ c.fillStyle=sky;c.fillRect(0,0,W,H);
+ c.fillStyle='#fef3c7';c.beginPath();c.arc(180,120,34,0,7);c.fill();
+ /* rooftops silhouette */
+ c.fillStyle='#1c1430';
+ for(const[rx,rw,rh]of[[0,120,86],[96,150,64],[222,138,92]]){
+   c.fillRect(rx,ground-rh,rw,rh);
+   c.beginPath();c.moveTo(rx-10,ground-rh);c.quadraticCurveTo(rx+rw/2,ground-rh-30,rx+rw+10,ground-rh);
+   c.lineTo(rx+rw-6,ground-rh+9);c.lineTo(rx+6,ground-rh+9);c.closePath();c.fill();}
+ /* lanterns string */
+ c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1.5;
+ c.beginPath();c.moveTo(0,44);c.quadraticCurveTo(180,84,360,40);c.stroke();
+ for(let i=0;i<7;i++){const lx=26+i*52,ly=52+Math.sin(i/6*Math.PI)*20;
+   c.fillStyle=i%2?'#ef4444':'#f59e0b';
+   c.beginPath();c.ellipse(lx,ly,9,11,0,0,7);c.fill();
+   c.fillStyle='rgba(254,240,138,.9)';c.beginPath();c.ellipse(lx,ly,4,6,0,0,7);c.fill();}
+ /* arena floor */
+ c.fillStyle='#241a3d';c.fillRect(0,ground,W,H-ground);
+ c.strokeStyle='rgba(247,201,72,.5)';c.lineWidth=2;
+ c.beginPath();c.moveTo(0,ground);c.lineTo(W,ground);c.stroke();
+ bowtie(c,180,ground+18,44,'rgba(255,255,255,.16)');
+ const p=FIGHT.p||fighter(92,1),a=FIGHT.a||fighter(268,-1);
+ for(const f of[p,a]){c.fillStyle='rgba(0,0,0,.45)';
+   c.beginPath();c.ellipse(f.x,ground+4,30-Math.min(12,f.y/5),7,0,0,7);c.fill();}
+ drawBlonskr(c,a.x,ground-a.y,1.28,a.dir,poseOf(a,FIGHT.t+30));
+ drawRyan(c,p.x,ground-p.y,1.28,p.dir,poseOf(p,FIGHT.t));
+ /* names + health bars */
+ function bar(x,hp,name,flip){
+   c.fillStyle='rgba(0,0,0,.55)';rr(c,x,12,150,17,8);c.fill();
+   const w=Math.max(0,hp)/100*142;
+   const g=c.createLinearGradient(x,0,x+150,0);
+   g.addColorStop(0,hp>30?'#00e6a3':'#f87171');g.addColorStop(1,'#f7c948');
+   c.fillStyle=g;rr(c,flip?x+150-4-w:x+4,16,w,9,4);c.fill();
+   c.fillStyle='#fff';c.font='800 12px Sora,sans-serif';c.textAlign=flip?'right':'left';
+   c.fillText(name,flip?x+150:x,44);
+ }
+ bar(12,p.hp,'RYAN · YOU',false);bar(198,a.hp,'BLONSKR',true);
+ c.fillStyle='#f7c948';c.font='800 15px Sora,sans-serif';c.textAlign='center';
+ c.fillText('★'.repeat(FIGHT.wins[0])+'  VS  '+'★'.repeat(FIGHT.wins[1]),180,44);
+ if(FIGHT.bannerT>0&&FIGHT.banner){
+   c.fillStyle='rgba(5,8,18,.42)';c.fillRect(0,104,W,74);
+   c.fillStyle='#f7c948';c.font='800 34px Sora,sans-serif';c.textAlign='center';
+   c.fillText(FIGHT.banner,180,152);}
+ if(!FIGHT.on&&FIGHT.wins[0]<2&&FIGHT.wins[1]<2){
+   c.fillStyle='rgba(5,8,18,.35)';c.fillRect(0,104,W,74);
+   c.fillStyle='#fff';c.font='800 24px Sora,sans-serif';c.textAlign='center';
+   c.fillText('Ryan vs Blonskr',180,150);}
+}
+function fightIdle(){FIGHT.on=false;FIGHT.wins=[0,0];FIGHT.round=1;FIGHT.bannerT=0;
+ FIGHT.p=fighter(92,1);FIGHT.a=fighter(268,-1);
+ drawFight($('fightCanvas').getContext('2d'));
+ $('fightStatus').textContent=G().fightReady;$('fightStartBtn').textContent=G().start;fightHud();}
+(function(){
+ function hold(id,key){const el=$(id);
+   const on=e=>{e.preventDefault();FIGHT.keys[key]=true;};
+   const off=()=>{FIGHT.keys[key]=false;};
+   el.addEventListener('pointerdown',on);el.addEventListener('pointerup',off);
+   el.addEventListener('pointerleave',off);el.addEventListener('pointercancel',off);}
+ hold('fightLeft','left');hold('fightRight','right');
+})();
+
+/* ============ 3) Circuit Rush (timed NAND puzzle) ============ */
+const CR={on:false,score:0,level:1,time:60,timer:0,inputs:[],gates:[],target:0,solution:[]};
+const GATE_TYPES=['NAND','AND','OR','XOR'];
+function gateOut(type,a,b){return type==='NAND'?(a&&b?0:1):type==='AND'?(a&&b?1:0):
+  type==='OR'?(a||b?1:0):(a^b);}
+function crEval(gates){let v=gateOut(gates[0],CR.inputs[0],CR.inputs[1]);
+  for(let i=1;i<gates.length;i++)v=gateOut(gates[i],v,CR.inputs[i+1]);
+  return v;}
+function crNewLevel(){
+ const n=CR.level<3?1:(CR.level<6?2:3);
+ CR.inputs=Array.from({length:n+1},()=>Math.random()<0.5?0:1);
+ CR.solution=Array.from({length:n},()=>GATE_TYPES[Math.floor(Math.random()*4)]);
+ CR.target=crEval(CR.solution);
+ CR.gates=Array.from({length:n},()=>'NAND');
+ if(crEval(CR.gates)===CR.target&&n===1)CR.gates[0]='AND';
+ crRender();
+}
+function crRender(){
+ $('crScore').textContent=CR.score;$('crLevel').textContent=CR.level;
+ $('crTime').textContent=Math.max(0,Math.ceil(CR.time));
+ const names=['A','B','C','D'];
+ let h='<p class="ctarget">'+G().crTarget+' <b>'+CR.target+'</b></p>';
+ h+='<div class="crow"><button type="button" class="cinput'+(CR.inputs[0]?' on':'')+'" disabled>'+names[0]+'='+CR.inputs[0]+'</button>'
+   +'<span class="cwire">▶</span>'
+   +'<button type="button" class="cgate" onclick="crCycle(0)">'+CR.gates[0]+'</button>'
+   +'<span class="cwire">◀</span>'
+   +'<button type="button" class="cinput'+(CR.inputs[1]?' on':'')+'" disabled>'+names[1]+'='+CR.inputs[1]+'</button></div>';
+ for(let i=1;i<CR.gates.length;i++){
+   h+='<div class="crow"><span class="cwire">▼</span></div>'
+     +'<div class="crow"><span class="cwire">prev ▶</span>'
+     +'<button type="button" class="cgate" onclick="crCycle('+i+')">'+CR.gates[i]+'</button>'
+     +'<span class="cwire">◀</span>'
+     +'<button type="button" class="cinput'+(CR.inputs[i+1]?' on':'')+'" disabled>'+names[i+1]+'='+CR.inputs[i+1]+'</button></div>';
+ }
+ h+='<div class="crow"><span class="cwire">▼</span></div>'
+   +'<div class="clamp" id="crLamp">?</div>';
+ $('crBoard').innerHTML=h;
+}
+function crCycle(i){if(!CR.on)return;
+ const idx=GATE_TYPES.indexOf(CR.gates[i]);
+ CR.gates[i]=GATE_TYPES[(idx+1)%4];crRender();}
+function crStart(){CR.on=true;CR.score=0;CR.level=1;CR.time=60;
+ $('crStatus').textContent='';$('crStartBtn').textContent=G().restart;
+ crNewLevel();clearInterval(CR.timer);
+ CR.timer=setInterval(()=>{if(!CR.on)return;CR.time-=0.25;
+   $('crTime').textContent=Math.max(0,Math.ceil(CR.time));
+   if(CR.time<=0)crEnd();},250);}
+function crEnd(){CR.on=false;clearInterval(CR.timer);CR.time=0;crRender();
+ $('crStatus').textContent=G().crOver(CR.score);}
+function crStop(){if(CR.on){CR.on=false;clearInterval(CR.timer);}}
+function crCheck(){if(!CR.on)return;
+ const out=crEval(CR.gates),lamp=$('crLamp');
+ if(lamp){lamp.textContent=out;lamp.classList.toggle('on',out===1);}
+ if(out===CR.target){
+   const pts=100+CR.level*20+Math.ceil(CR.time);
+   CR.score+=pts;CR.level++;CR.time=Math.min(90,CR.time+6);
+   $('crStatus').textContent=G().crGood(pts);
+   setTimeout(()=>{if(CR.on)crNewLevel();},650);
+ }else{CR.time-=5;$('crStatus').textContent=G().crBad;
+   if(CR.time<=0)crEnd();else crRender();}
+}
+function crHint(){if(!CR.on)return;
+ const wrong=CR.gates.findIndex((g,i)=>g!==CR.solution[i]);
+ if(wrong>=0){CR.gates[wrong]=CR.solution[wrong];CR.score=Math.max(0,CR.score-30);}
+ $('crStatus').textContent=G().crHint;crRender();}
+function crIdle(){CR.on=false;CR.score=0;CR.level=1;CR.time=60;
+ CR.inputs=[1,1];CR.gates=['NAND'];CR.solution=['NAND'];CR.target=0;
+ crRender();$('crStatus').textContent=G().crReady;
+ $('crStartBtn').textContent=G().start;}
+
+/* ============ 4) BEM Miner (tap mining + upgrades + prestige) ============ */
+const MINER={bal:0,lifetime:0,prestige:0,raf:0,on:false,floats:[],parts:[],pulse:0,t:0,
+ owned:{nand:0,latch:0,nft:0,rig:0}};
+const UPGRADES=[
+ {id:'nand',icon:'🔌',name:'NAND gate',desc:{en:'+1 $BEM per tap',bn:'প্রতি ট্যাপে +1 $BEM',zh:'每次点击 +1 $BEM'},base:15,grow:1.55},
+ {id:'latch',icon:'💾',name:'LATCH memory',desc:{en:'+2 $BEM / second',bn:'প্রতি সেকেন্ডে +2 $BEM',zh:'每秒 +2 $BEM'},base:60,grow:1.6},
+ {id:'nft',icon:'🖼️',name:'Circuit NFT miner',desc:{en:'+15 $BEM / second',bn:'প্রতি সেকেন্ডে +15 $BEM',zh:'每秒 +15 $BEM'},base:450,grow:1.65},
+ {id:'rig',icon:'🏭',name:'TapeOut rig',desc:{en:'+90 $BEM / second',bn:'প্রতি সেকেন্ডে +90 $BEM',zh:'每秒 +90 $BEM'},base:3000,grow:1.7}];
+function minerMult(){return 1+MINER.prestige*0.5;}
+function minerTapVal(){return (1+MINER.owned.nand)*minerMult();}
+function minerRate(){return (MINER.owned.latch*2+MINER.owned.nft*15+MINER.owned.rig*90)*minerMult();}
+function minerCost(u){return Math.ceil(u.base*Math.pow(u.grow,MINER.owned[u.id]));}
+function minerSave(){try{localStorage.setItem('rw-miner',JSON.stringify(
+ {bal:MINER.bal,lifetime:MINER.lifetime,prestige:MINER.prestige,owned:MINER.owned}));}catch(e){}}
+function minerLoad(){try{const s=JSON.parse(localStorage.getItem('rw-miner')||'null');
+ if(s){MINER.bal=s.bal||0;MINER.lifetime=s.lifetime||0;MINER.prestige=s.prestige||0;
+   Object.assign(MINER.owned,s.owned||{});}}catch(e){}}
+function fmtN(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.floor(n).toLocaleString('en-US');}
+function minerHud(){
+ $('minerBal').textContent=fmtN(MINER.bal);
+ $('minerTap').textContent=fmtN(minerTapVal());
+ $('minerRate').textContent=fmtN(minerRate());
+ $('minerUpgrades').innerHTML=UPGRADES.map(u=>{
+   const cost=minerCost(u);
+   return '<button type="button" class="upgrade" '+(MINER.bal<cost?'disabled':'')
+     +' onclick="minerBuy(\''+u.id+'\')"><b>'+u.icon+' '+u.name+' ×'+MINER.owned[u.id]+'</b>'
+     +'<small>'+(u.desc[LANG]||u.desc.en)+'</small>'
+     +'<span class="cost">'+fmtN(cost)+' $BEM</span></button>';}).join('');
+ const need=5000*(MINER.prestige+1);
+ $('minerPrestige').textContent=MINER.lifetime>=need
+   ?G().prestige(MINER.prestige+1,(minerMult()+0.5).toFixed(1))
+   :G().prestigeNeed(fmtN(need));
+}
+function minerBuy(id){const u=UPGRADES.find(x=>x.id===id),cost=minerCost(u);
+ if(MINER.bal<cost)return;MINER.bal-=cost;MINER.owned[id]++;
+ minerSave();minerHud();}
+function minerPrestige(){const need=5000*(MINER.prestige+1);
+ if(MINER.lifetime<need)return;
+ MINER.prestige++;MINER.bal=0;MINER.owned={nand:0,latch:0,nft:0,rig:0};
+ minerSave();minerHud();}
+function minerTap(x,y){
+ const v=minerTapVal();MINER.bal+=v;MINER.lifetime+=v;MINER.pulse=1;
+ MINER.floats.push({x:x,y:y,txt:'+'+fmtN(v),life:1});
+ for(let i=0;i<10;i++)MINER.parts.push({x:x,y:y,
+   vx:(Math.random()-0.5)*5,vy:-Math.random()*4-1,life:1});
+ minerSave();minerHud();
+}
+function drawMiner(c){
+ const W=360,H=330;MINER.t++;
+ const bg=c.createRadialGradient(180,150,20,180,165,260);
+ bg.addColorStop(0,'#1e2a4a');bg.addColorStop(1,'#070b16');
+ c.fillStyle=bg;c.fillRect(0,0,W,H);
+ /* circuit traces */
+ c.strokeStyle='rgba(56,189,248,.35)';c.lineWidth=2;
+ for(let i=0;i<8;i++){const a=i/8*Math.PI*2+MINER.t/240;
+   c.beginPath();c.moveTo(180+Math.cos(a)*86,158+Math.sin(a)*86);
+   c.lineTo(180+Math.cos(a)*150,158+Math.sin(a)*128);c.stroke();
+   c.fillStyle='#38bdf8';c.beginPath();
+   c.arc(180+Math.cos(a)*150,158+Math.sin(a)*128,3.5,0,7);c.fill();}
+ /* chip */
+ const sc=1+MINER.pulse*0.07+Math.sin(MINER.t/18)*0.012;
+ MINER.pulse*=0.88;
+ c.save();c.translate(180,158);c.scale(sc,sc);
+ c.strokeStyle='#f7c948';c.lineWidth=5;c.lineCap='round';
+ for(let i=-2;i<=2;i++){
+   c.beginPath();c.moveTo(i*30,-86);c.lineTo(i*30,-66);c.stroke();
+   c.beginPath();c.moveTo(i*30,66);c.lineTo(i*30,86);c.stroke();
+   c.beginPath();c.moveTo(-86,i*30);c.lineTo(-66,i*30);c.stroke();
+   c.beginPath();c.moveTo(66,i*30);c.lineTo(86,i*30);c.stroke();}
+ const cg=c.createLinearGradient(-66,-66,66,66);
+ cg.addColorStop(0,'#2b3a5f');cg.addColorStop(1,'#101a30');
+ c.fillStyle=cg;rr(c,-66,-66,132,132,20);c.fill();
+ c.strokeStyle='rgba(247,201,72,.8)';c.lineWidth=2.5;rr(c,-66,-66,132,132,20);c.stroke();
+ bowtie(c,0,-16,74,'#ffffff');
+ c.fillStyle='#f7c948';c.font='800 21px Sora,sans-serif';c.textAlign='center';
+ c.fillText('$BEM',0,38);
+ c.fillStyle='rgba(255,255,255,.75)';c.font='700 11px "JetBrains Mono",monospace';
+ c.fillText('PROOF OF DESIGN',0,56);
+ c.restore();
+ /* orbiting coins by rate */
+ const orbit=Math.min(10,Math.floor(minerRate()/8));
+ for(let i=0;i<orbit;i++){const a=MINER.t/34+i/orbit*Math.PI*2;
+   const ox=180+Math.cos(a)*118,oy=158+Math.sin(a)*104;
+   c.fillStyle='#f7c948';c.beginPath();c.arc(ox,oy,10,0,7);c.fill();
+   c.fillStyle='#92400e';c.font='800 7px Sora,sans-serif';c.textAlign='center';
+   c.fillText('BEM',ox,oy+2.5);}
+ /* particles + floats */
+ MINER.parts=MINER.parts.filter(p=>p.life>0);
+ for(const p of MINER.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=0.16;p.life-=0.03;
+   c.fillStyle='rgba(247,201,72,'+Math.max(0,p.life)+')';
+   c.beginPath();c.arc(p.x,p.y,3,0,7);c.fill();}
+ MINER.floats=MINER.floats.filter(f=>f.life>0);
+ c.font='800 19px Sora,sans-serif';c.textAlign='center';
+ for(const f of MINER.floats){f.y-=1.15;f.life-=0.022;
+   c.fillStyle='rgba(247,201,72,'+Math.max(0,f.life)+')';c.fillText(f.txt,f.x,f.y);}
+}
+let minerLast=0;
+function minerLoop(ts){
+ if(!MINER.on)return;
+ const dt=Math.min(0.1,(ts-minerLast)/1000||0);minerLast=ts;
+ if(minerRate()>0){const gain=minerRate()*dt;MINER.bal+=gain;MINER.lifetime+=gain;
+   if(MINER.t%30===0){minerSave();minerHud();}}
+ drawMiner($('minerCanvas').getContext('2d'));
+ MINER.raf=requestAnimationFrame(minerLoop);
+}
+function minerStart(){minerLoad();MINER.on=true;minerLast=performance.now();
+ $('minerStatus').textContent=G().minerReady;minerHud();
+ cancelAnimationFrame(MINER.raf);MINER.raf=requestAnimationFrame(minerLoop);}
+function minerStop(){MINER.on=false;cancelAnimationFrame(MINER.raf);minerSave();}
+(function(){const cv=$('minerCanvas');
+ cv.addEventListener('pointerdown',e=>{
+   const r=cv.getBoundingClientRect();
+   const x=(e.clientX-r.left)/r.width*360,y=(e.clientY-r.top)/r.height*330;
+   if(Math.hypot(x-180,y-158)<105)minerTap(x,y);});
+})();
+
+/* ============ Games glue: pause on leave, keyboard, language, deep links ============ */
+function stopAllGames(){runStop();fightStop();crStop();minerStop();}
+const _openTool=openTool;
+openTool=function(name){
+ stopAllGames();_openTool(name);
+ if(name==='run')runIdle();
+ else if(name==='fight')fightIdle();
+ else if(name==='circuitrush')crIdle();
+ else if(name==='miner')minerStart();
+};
+const _showView=showView;
+showView=function(name,keepTool){if(name!=='tools')stopAllGames();_showView(name,keepTool);};
+function gamesLang(){
+ if($('panel-run').classList.contains('active')&&!RUN.on)runIdle();
+ if($('panel-fight').classList.contains('active')&&!FIGHT.on)fightIdle();
+ if($('panel-circuitrush').classList.contains('active')&&!CR.on)crIdle();
+ if($('panel-miner').classList.contains('active'))minerHud();
+}
+const _applyLang=applyLang;
+applyLang=function(lang,save){_applyLang(lang,save);gamesLang();};
+document.addEventListener('keydown',e=>{
+ const active=document.querySelector('.panel.active');
+ if(!active)return;
+ if(active.id==='panel-run'&&RUN.on){
+   if(e.key==='ArrowLeft'){runMove(-1);e.preventDefault();}
+   else if(e.key==='ArrowRight'){runMove(1);e.preventDefault();}
+   else if(e.key==='ArrowUp'||e.key===' '){runJump();e.preventDefault();}
+ }else if(active.id==='panel-fight'&&FIGHT.on){
+   const k=e.key.toLowerCase();
+   if(k==='a'||e.key==='ArrowLeft'){FIGHT.keys.left=true;e.preventDefault();}
+   else if(k==='d'||e.key==='ArrowRight'){FIGHT.keys.right=true;e.preventDefault();}
+   else if(k==='w'||e.key==='ArrowUp')fightAct('jump');
+   else if(k==='j')fightAct('punch');
+   else if(k==='k')fightAct('kick');
+   else if(k==='l')fightAct('block');
+ }
+});
+document.addEventListener('keyup',e=>{
+ const k=e.key.toLowerCase();
+ if(k==='a'||e.key==='ArrowLeft')FIGHT.keys.left=false;
+ if(k==='d'||e.key==='ArrowRight')FIGHT.keys.right=false;
+});
+/* Deep links: #game-run / #game-fight / #game-circuitrush / #game-miner
+   open the game and start it (also used for previews/screenshots). */
+(function(){const h=(location.hash||'').replace('#','');
+ const map={'game-run':['run',runStart],'game-fight':['fight',fightStart],
+   'game-circuitrush':['circuitrush',crStart],'game-miner':['miner',null],
+   'games':['games',null]};
+ if(map[h]){openTool(map[h][0]);if(map[h][1])setTimeout(map[h][1],60);}
+})();
+window.Games={runStart:runStart,fightStart:fightStart,crStart:crStart,
+ minerTap:minerTap,stopAllGames:stopAllGames,RUN:RUN,FIGHT:FIGHT,CR:CR,MINER:MINER};
+</script>
+
 </body></html>
