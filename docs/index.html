@@ -658,11 +658,11 @@ button.action.ghostbtn:hover{border-color:var(--ta,#00e6a3);background:rgba(255,
 .ecox .xlogo{font-weight:900}
 .econote{color:var(--muted);font-size:.82rem}
 .peoplegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:.85rem}
-.person{border:1px solid var(--line);border-radius:18px;padding:1.05rem;background:linear-gradient(165deg,#131b31,#0b1120 78%);display:flex;gap:.9rem;align-items:flex-start}
+.person{border:1px solid var(--line);border-radius:18px;padding:1.05rem;background:linear-gradient(165deg,#131b31,#0b1120 78%);display:flex;gap:1rem;align-items:center}
 .person h4{margin:.1rem 0 .15rem;font-family:'Sora',sans-serif;font-size:1.02rem}
 .person p{margin:0 0 .5rem;color:var(--muted);font-size:.86rem;line-height:1.45}
-.avatar{flex:0 0 auto;width:64px;height:64px;border-radius:18px;overflow:hidden;border:1px solid var(--line)}
-.avatar svg{width:100%;height:100%;display:block}
+.avatar{flex:0 0 auto;width:88px;height:88px;border-radius:50%;overflow:hidden;border:2px solid rgba(0,230,163,.65);box-shadow:0 0 0 4px rgba(0,230,163,.12),0 10px 24px rgba(0,0,0,.45);background:#0b1120}
+.avatar img{width:100%;height:100%;display:block;object-fit:cover;object-position:center}
 .nlgrid{display:grid;grid-template-columns:1fr 1fr;gap:.85rem}
 .nlcard{border:1px solid var(--line);border-radius:18px;padding:1.1rem;background:linear-gradient(165deg,rgba(0,217,154,.08),rgba(56,189,248,.03))}
 .nlcard h4{margin:.2rem 0 .4rem;font-family:'Sora',sans-serif;font-size:1.15rem}
@@ -1878,7 +1878,7 @@ window.renderHub=function(){
     +(e[6]?'<a class="ecox" href="'+e[6]+'" target="_blank" rel="noopener">'+T.site+'</a>':'')
     +'</article>').join('')+'</div>'
   +'<h3 class="hubsec">'+T.people+'</h3><p class="hubsub">'+T.peopleSub+'</p>'
-  +'<div class="peoplegrid">'+PEOPLE.map(pp=>'<article class="person"><span class="avatar">'+hubAvatar(pp[2])+'</span><span><h4>'+pp[0]+'</h4><p>'+pp[3][LANG]+'</p>'
+  +'<div class="peoplegrid">'+PEOPLE.map(pp=>'<article class="person"><span class="avatar"><img src="assets/people/'+pp[1]+'.jpg" alt="'+pp[0]+' (@'+pp[1]+')" width="88" height="88" loading="lazy"></span><span><h4>'+pp[0]+'</h4><p>'+pp[3][LANG]+'</p>'
     +'<a class="ecox" href="https://x.com/'+pp[1]+'" target="_blank" rel="noopener"><span class="xlogo">𝕏</span> @'+pp[1]+' ↗</a></span></article>').join('')+'</div>'
   +'<h3 class="hubsec">'+T.faq+'</h3><div class="faq">'
   +HUB_FAQ.map(f=>'<details><summary>'+f[0][LANG]+'</summary><p>'+f[1][LANG]+'</p></details>').join('')+'</div>'
@@ -2379,6 +2379,24 @@ function bowtie(c,x,y,s,col){c.save();c.translate(x,y);c.scale(s/100,s/100);c.fi
    cat-ear MARS cap, small fangs, thick gold chain, black TapeOut tee.
    pose: {run:phase, punch:0..1, kick:0..1, block:bool, jump:0..1, hurt:bool}
    Drawn facing dir (1 right, -1 left), feet at (x,y), height ~120*s. */
+/* Real X profile pictures used as character heads in games */
+const PIC_RYAN=new Image();PIC_RYAN.src='assets/people/bitcoin2themars.jpg';
+const PIC_BLON=new Image();PIC_BLON.src='assets/people/Blonskr.jpg';
+function drawHeadPic(c,img,cx,cy,r,ring){
+ c.save();
+ c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=10;c.shadowOffsetY=3;
+ c.beginPath();c.arc(cx,cy,r,0,7);c.fillStyle='#0b1120';c.fill();
+ c.shadowBlur=0;c.shadowOffsetY=0;
+ if(img&&img.complete&&img.naturalWidth>0){
+   c.save();c.beginPath();c.arc(cx,cy,r,0,7);c.clip();
+   const iw=img.naturalWidth,ih=img.naturalHeight,side=Math.min(iw,ih);
+   c.drawImage(img,(iw-side)/2,0,side,side,cx-r,cy-r,r*2,r*2);
+   c.restore();
+ }
+ c.beginPath();c.arc(cx,cy,r,0,7);c.strokeStyle=ring;c.lineWidth=3;c.stroke();
+ c.beginPath();c.arc(cx,cy,r+3.5,0,7);c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1.2;c.stroke();
+ c.restore();
+}
 function drawRyan(c,x,y,s,dir,pose){
  pose=pose||{};const t=pose.run||0,sw=Math.sin(t)*16*s;
  c.save();c.translate(x,y);c.scale(dir*s,s);
@@ -2394,51 +2412,18 @@ function drawRyan(c,x,y,s,dir,pose){
  c.beginPath();c.ellipse(kick?54:-sw,-2,10,5,0,0,7);c.fill();
  c.beginPath();c.ellipse(sw,-2,10,5,0,0,7);c.fill();
  /* torso: black TapeOut tee */
- c.fillStyle='#111827';rr(c,-17,-92,34,50,10);c.fill();c.strokeStyle='rgba(255,255,255,.35)';c.lineWidth=1.6;rr(c,-17,-92,34,50,10);c.stroke();
- bowtie(c,0,-66,26,'#ffffff');
+ const tg=c.createLinearGradient(0,-92,0,-42);tg.addColorStop(0,'#7f1d1d');tg.addColorStop(1,'#450a0a');c.fillStyle=tg;rr(c,-17,-92,34,50,10);c.fill();c.strokeStyle='rgba(247,201,72,.65)';c.lineWidth=1.6;rr(c,-17,-92,34,50,10);c.stroke();
+ bowtie(c,0,-66,26,'#f7c948');
  /* arms (rainbow skin) */
  const grad=c.createLinearGradient(-20,-110,20,-40);
- grad.addColorStop(0,'#f472b6');grad.addColorStop(.35,'#fb923c');grad.addColorStop(.65,'#facc15');grad.addColorStop(1,'#38bdf8');
+ grad.addColorStop(0,'#991b1b');grad.addColorStop(.6,'#7f1d1d');grad.addColorStop(1,'#b45309');
  c.strokeStyle=grad;c.lineWidth=11;
  const punch=pose.punch||0;
  if(pose.block){c.beginPath();c.moveTo(10,-84);c.lineTo(24,-70);c.lineTo(24,-52);c.stroke();}
  else{c.beginPath();c.moveTo(12,-84);c.lineTo(12+punch*34,-76+punch*2-Math.sin(t)*4*(1-punch));c.stroke();
    if(punch>0.6){c.fillStyle=grad;c.beginPath();c.arc(50,-74,8,0,7);c.fill();}}
  c.beginPath();c.moveTo(-12,-84);c.lineTo(-16+Math.sin(t)*8,-58);c.stroke();
- /* thick gold chain */
- c.strokeStyle='#f7c948';c.lineWidth=5;
- c.beginPath();c.arc(0,-92,13,0.25*Math.PI,0.75*Math.PI);c.stroke();
- c.fillStyle='#f7c948';c.beginPath();c.arc(0,-79,4.5,0,7);c.fill();
- /* head: rainbow skin */
- const hg=c.createLinearGradient(-18,-138,18,-96);
- hg.addColorStop(0,'#f9a8d4');hg.addColorStop(.4,'#fde68a');hg.addColorStop(.75,'#86efac');hg.addColorStop(1,'#7dd3fc');
- c.fillStyle=hg;c.beginPath();c.arc(0,-114,19,0,7);c.fill();
- /* white hair sides + purple streak */
- c.fillStyle='#f8fafc';
- c.beginPath();c.arc(-16,-118,8,0,7);c.fill();
- c.beginPath();c.arc(16,-118,8,0,7);c.fill();
- c.strokeStyle='#a855f7';c.lineWidth=4;
- c.beginPath();c.moveTo(-18,-128);c.quadraticCurveTo(-22,-112,-17,-100);c.stroke();
- /* eyes + grin with fangs */
- c.fillStyle='#111827';
- c.beginPath();c.arc(-7,-116,2.4,0,7);c.fill();
- c.beginPath();c.arc(8,-116,2.4,0,7);c.fill();
- c.strokeStyle='#111827';c.lineWidth=2.4;
- c.beginPath();c.arc(1,-108,8,0.15*Math.PI,0.85*Math.PI);c.stroke();
- c.fillStyle='#ffffff';
- c.beginPath();c.moveTo(-5,-103);c.lineTo(-2,-103);c.lineTo(-3.5,-97);c.closePath();c.fill();
- c.beginPath();c.moveTo(5,-103);c.lineTo(8,-103);c.lineTo(6.5,-97);c.closePath();c.fill();
- /* black cat-ear cap with MARS */
- c.fillStyle='#0b0f1a';
- c.beginPath();c.moveTo(-19,-126);c.quadraticCurveTo(0,-146,19,-126);c.lineTo(19,-121);c.lineTo(-19,-121);c.closePath();c.fill();
- c.beginPath();c.moveTo(-17,-133);c.lineTo(-21,-148);c.lineTo(-8,-139);c.closePath();c.fill();
- c.beginPath();c.moveTo(17,-133);c.lineTo(21,-148);c.lineTo(8,-139);c.closePath();c.fill();
- c.fillStyle='#f472b6';
- c.beginPath();c.moveTo(-16,-136);c.lineTo(-18,-144);c.lineTo(-11,-138);c.closePath();c.fill();
- c.beginPath();c.moveTo(16,-136);c.lineTo(18,-144);c.lineTo(11,-138);c.closePath();c.fill();
- rr(c,8,-128,26,6,3);c.fillStyle='#0b0f1a';c.fill();
- c.fillStyle='#f7c948';c.font='800 9px Sora,sans-serif';c.textAlign='center';
- c.fillText('MARS',0,-124);
+ drawHeadPic(c,PIC_RYAN,0,-118,25,'#f7c948');
  c.restore();
 }
 /* Blonskr: hooded builder, bowtie logo, gold trim. Same pose system. */
@@ -2446,38 +2431,28 @@ function drawBlonskr(c,x,y,s,dir,pose){
  pose=pose||{};const t=pose.run||0,sw=Math.sin(t)*12*s;
  c.save();c.translate(x,y);c.scale(dir*s,s);
  if(pose.hurt)c.translate(-4,0);
- c.lineCap='round';c.strokeStyle='#134e4a';c.lineWidth=13;
+ c.lineCap='round';c.strokeStyle='#1e293b';c.lineWidth=13;
  const kick=pose.kick||0;
  c.beginPath();c.moveTo(0,-46);c.lineTo(kick?34:-sw*0.7,kick?-34:-22);c.lineTo(kick?52:-sw,kick?-30:0);c.stroke();
  c.beginPath();c.moveTo(0,-46);c.lineTo(sw*0.7,-22);c.lineTo(sw,0);c.stroke();
- c.fillStyle='#0f766e';
+ c.fillStyle='#f97316';
  c.beginPath();c.ellipse(kick?54:-sw,-2,10,5,0,0,7);c.fill();
  c.beginPath();c.ellipse(sw,-2,10,5,0,0,7);c.fill();
  /* hooded robe torso */
  const rg=c.createLinearGradient(0,-100,0,-40);
- rg.addColorStop(0,'#115e59');rg.addColorStop(1,'#042f2e');
+ rg.addColorStop(0,'#1e3a5f');rg.addColorStop(1,'#0b1e3a');
  c.fillStyle=rg;rr(c,-18,-94,36,52,12);c.fill();
- c.strokeStyle='#f7c948';c.lineWidth=3;
+ c.strokeStyle='#f97316';c.lineWidth=3;
  c.beginPath();c.moveTo(0,-94);c.lineTo(0,-44);c.stroke();
- bowtie(c,0,-68,24,'#f7c948');
+ bowtie(c,0,-68,24,'#fb923c');
  /* arms */
- c.strokeStyle='#0d9488';c.lineWidth=11;
+ c.strokeStyle='#1e40af';c.lineWidth=11;
  const punch=pose.punch||0;
  if(pose.block){c.beginPath();c.moveTo(10,-84);c.lineTo(24,-70);c.lineTo(24,-52);c.stroke();}
  else{c.beginPath();c.moveTo(12,-84);c.lineTo(12+punch*34,-76);c.stroke();
    if(punch>0.6){c.fillStyle='#fbbf24';c.beginPath();c.arc(50,-76,8,0,7);c.fill();}}
  c.beginPath();c.moveTo(-12,-84);c.lineTo(-16,-58);c.stroke();
- /* head in hood */
- c.fillStyle='#f2c79b';c.beginPath();c.arc(0,-114,17,0,7);c.fill();
- c.fillStyle='#0b3b38';
- c.beginPath();c.arc(0,-117,22,Math.PI*0.95,Math.PI*2.05);c.lineTo(19,-100);c.quadraticCurveTo(0,-112,-19,-100);c.closePath();c.fill();
- c.strokeStyle='#f7c948';c.lineWidth=3;
- c.beginPath();c.arc(0,-116,21,Math.PI*1.02,Math.PI*1.98);c.stroke();
- c.fillStyle='#111827';
- c.beginPath();c.arc(-6,-114,2.4,0,7);c.fill();
- c.beginPath();c.arc(7,-114,2.4,0,7);c.fill();
- c.strokeStyle='#111827';c.lineWidth=2.4;
- c.beginPath();c.arc(1,-106,7,0.2*Math.PI,0.8*Math.PI);c.stroke();
+ drawHeadPic(c,PIC_BLON,0,-118,25,'#38bdf8');
  c.restore();
 }
 
