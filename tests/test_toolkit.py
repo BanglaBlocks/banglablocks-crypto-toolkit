@@ -193,8 +193,13 @@ class V2Tests(unittest.TestCase):
                        "fetchLivePrices", "api.coingecko.com",
                        "api.dexscreener.com", "pickExchange",
                        "PancakeSwap", "MetaMask Swap", "Trust Wallet",
-                       "coinLogo", "priceEdited", "refreshPrice"):
+                       "coinLogo", "refreshPrice"):
             self.assertIn(marker, html)
+        # v3.0.1 price is read-only live-only, no manual mode
+        self.assertIn('id="convPrice" type="number" min="0" step="any" value="5" readonly', html)
+        self.assertNotIn("priceEdited", html)
+        self.assertNotIn("priceManual", html)
+        self.assertNotIn("MANUAL", html)
         # v2.7.0 History + v2.8.0 in-page video playback, pro games
         self.assertNotIn("04 / HISTORY", html)
         for marker in ('class="histhero"', 'id="histStats"',
