@@ -1,5 +1,19 @@
 # Changelog
 
+## 2.8.0
+
+- History videos fixed: the two posts that contain real video
+  (Vexora explainer, Blonskr TapeSwarm) now play in-page with a native
+  video player (direct MP4 + poster, credit/source kept); the two
+  text/image posts clearly open on X instead of a blank embed.
+- Ryan BEM Run pro upgrade: countdown, pause, slide-under signs,
+  dodge crates, combo multiplier, coin particles, parallax city,
+  speed lines, animated lean/bob, game-over panel with best score.
+- Ryan vs Blonskr pro upgrade: larger fighters, idle/walk/attack
+  animation, impact particles, screen shake, hit flash, combo
+  counter, TapeOut Blast special meter + projectile, AI difficulty
+  ramp, round intro, health-bar damage ghost, crowd + lantern arena.
+
 ## 2.7.0
 
 - TapeOut History page professionally redesigned: removed the
