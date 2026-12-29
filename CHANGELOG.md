@@ -1,5 +1,18 @@
 # Changelog
 
+## 2.5.0
+
+- Tools page fully redesigned: featured wide Scam-link checker card
+  with green/red lights, asymmetric numbered cards (01-06) with
+  per-tool accent colors, larger gradient icon tiles, dot patterns
+  and Syne display font for tool names. Icon + name only.
+- "Quiz game" tool renamed to "Games" (localized EN/বাংলা/中文) with
+  a new Games hub: Quiz game card plus three "Coming soon" slots so
+  more games can be added later. New gamepad icon.
+- TapeAI bubble is ~20% smaller and draggable anywhere on screen
+  (touch/mouse, Binance-style): snaps to the nearest edge, position
+  remembered in localStorage, tap opens chat, drag does not.
+
 ## 2.4.1
 
 - TapeOut Campaign button now uses the original TapeOut logo:
