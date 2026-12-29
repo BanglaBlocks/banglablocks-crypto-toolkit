@@ -1,5 +1,20 @@
 # Changelog
 
+## 3.2.3
+
+- Game lag fix + full-site QA: adaptive quality (frame-time
+  monitoring drops particles/shadowBlur/background detail on slow
+  phones, recovers when fast), cached static gradients, solid fills
+  instead of per-frame gradients, particle caps, HUD DOM writes only
+  on change, BEM Miner upgrade list rebuilt only when affordability
+  changes, canvas contexts cached, games auto-pause when the tab is
+  hidden and resume in place, countdown timer skips hidden tabs,
+  live-price fetch failure backoff (30s).
+- QA fixes: games-hub best scores now actually save for Fight,
+  Circuit Rush and Quiz; Miner best reads lifetime correctly;
+  remaining cartoon emoji in TapeAI answers, quiz, link checker and
+  campaign cards replaced with professional geometric marks.
+
 ## 3.2.2
 
 - Ecosystem project cards now use real X profile pictures
