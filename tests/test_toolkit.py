@@ -159,6 +159,9 @@ class V2Tests(unittest.TestCase):
                        'data-lang="zh"', 'function applyLang', "localStorage",
                        "navigator.language"):
             self.assertIn(marker, html)
+        # v2.5.3: campaigns eyebrow removed, polished cards
+        self.assertNotIn("03 / CAMPAIGNS", html)
+        self.assertIn("camphead", html)
         # v2.5.2: tool names clean Sora, no mid-word breaks
         self.assertNotIn("Syne", html)
         self.assertIn("word-break:normal;overflow-wrap:normal", html)
