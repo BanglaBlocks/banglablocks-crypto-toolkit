@@ -270,6 +270,27 @@ body[data-view="campaigns"] footer{display:none}
 .camp .src:hover{color:var(--accent)}
 .socialrow.bottom{margin:1.6rem 0 .4rem}
 @media(max-width:600px){.campgrid{grid-template-columns:1fr}.btn.campaign{padding:.75rem .95rem;font-size:.9rem}}
+/* v2.5.3 Campaigns professional polish */
+#view-campaigns .camphead{margin:1.5rem 0 .55rem}
+#view-campaigns .camphead h2{font-family:'Bricolage Grotesque','Noto Sans Bengali','Noto Sans SC',sans-serif;font-weight:800;font-size:clamp(2rem,1.55rem + 2.2vw,2.7rem);line-height:1.08;letter-spacing:-.025em}
+.campintro{color:var(--muted);max-width:58ch;font-size:1.02rem;line-height:1.65;margin:.2rem 0 1.15rem}
+.campfilters{gap:.55rem;margin:0 0 .5rem}
+.campfilters .chip{padding:.55rem 1.15rem;font-family:'Sora','Noto Sans Bengali','Noto Sans SC',sans-serif;font-size:.88rem;font-weight:700;letter-spacing:.01em}
+.campsec{font-family:'Sora','Noto Sans Bengali','Noto Sans SC',sans-serif;font-size:.92rem;font-weight:800;letter-spacing:.06em;color:var(--text);margin:2rem 0 1rem;gap:.85rem}
+.campsec:after{background:linear-gradient(90deg,var(--line),transparent)}
+.campgrid{gap:1.05rem}
+.camp{border-radius:22px;padding:1.45rem 1.5rem 1.35rem;gap:.65rem;box-shadow:0 18px 40px -24px rgba(0,0,0,.8);transition:transform .22s,border-color .22s,box-shadow .22s}
+.camp:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.22);box-shadow:0 26px 50px -24px rgba(0,0,0,.85)}
+.camp:before{height:4px}
+.camp h3{font-family:'Sora','Noto Sans Bengali','Noto Sans SC',sans-serif;font-weight:700;font-size:1.14rem;line-height:1.38;letter-spacing:-.012em;word-break:normal;overflow-wrap:normal}
+.camp .reward{font-size:1.28rem;line-height:1.3}
+.camp .meta{font-size:.92rem;line-height:1.65}
+.pill{font-family:'Sora','Noto Sans Bengali','Noto Sans SC',sans-serif;font-size:.72rem;font-weight:700;letter-spacing:.08em;padding:.38rem .8rem}
+.countdown{font-size:.95rem;border-radius:14px;padding:.65rem .9rem}
+.camp .src{font-family:'Sora','Noto Sans Bengali','Noto Sans SC',sans-serif;font-size:.92rem;padding:.65rem 1rem;border:1px solid rgba(56,189,248,.4);border-radius:999px;background:rgba(56,189,248,.08);width:fit-content;transition:background .2s,color .2s,border-color .2s}
+.camp .src:hover{background:rgba(56,189,248,.16);border-color:rgba(56,189,248,.7)}
+#campNote{color:var(--muted);line-height:1.6}
+@media(max-width:600px){#view-campaigns .camphead h2{font-size:2.05rem}.camp{padding:1.25rem 1.2rem 1.15rem}.camp h3{font-size:1.08rem}.camp .reward{font-size:1.2rem}.campintro{font-size:.98rem}}
 
 /* ===== v2.2.1 Tools view: card grid first, one tool at a time ===== */
 .toolsgrid{margin-top:1.1rem}
@@ -585,8 +606,8 @@ Verified protocol parameters, simplified for learning — not a price prediction
 
 <div class="view" id="view-campaigns">
 <button type="button" class="homebtn" onclick="showView('home')">← <span>Home</span></button>
-<div class="sechead"><span class="no">03 / CAMPAIGNS</span><h2>TapeOut Campaign</h2></div>
-<p style="color:var(--muted);max-width:62ch" id="campIntro">Every TapeOut ecosystem campaign in one place — live now, ongoing, and past. Rewards, deadlines and official source links.</p>
+<div class="sechead camphead"><h2>TapeOut Campaign</h2></div>
+<p class="campintro" id="campIntro">Every TapeOut ecosystem campaign in one place — live now, ongoing, and past. Rewards, deadlines and official source links.</p>
 <div class="campfilters" id="campFilters">
 <button class="chip on" data-cf="all" onclick="setCampFilter('all',this)">All</button>
 <button class="chip" data-cf="live" onclick="setCampFilter('live',this)">Live now</button>
