@@ -1,5 +1,14 @@
 # Changelog
 
+## 3.1.0
+
+- Coin converter now uses real official coin logos (color SVG icon
+  files in docs/assets/coins/ for BTC, ETH, BNB, SOL, XRP, DOGE,
+  ADA, TRX, LINK, USDT, USDC; TapeOut bowtie for BEM) in the coin
+  selector, live-price card and result, replacing hand-drawn
+  cartoon-style marks. Coin names added under symbols; exchange
+  emoji marks replaced with clean monograms.
+
 ## 3.0.1
 
 - Coin converter price is now read-only: only the live price
