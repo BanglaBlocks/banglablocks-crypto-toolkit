@@ -789,7 +789,7 @@ address yourself instead of following links from messages.</small></div>
 <div class="gamewrap"><canvas id="runCanvas" width="360" height="480" aria-label="Ryan BEM Run game"></canvas></div>
 <p class="gamestatus" id="runStatus" aria-live="polite"></p>
 <div class="gamebtns"><button type="button" onclick="runMove(-1)" aria-label="Left">◀</button><button type="button" onclick="runJump()">⬆ Jump</button><button type="button" onclick="runDuck()">⬇ Slide</button><button type="button" onclick="runMove(1)" aria-label="Right">▶</button></div>
-<div class="gamebtns"><button type="button" class="primary" id="runStartBtn" onclick="runStart()">▶ Start</button><button type="button" id="runPauseBtn" onclick="runPause()">⏸ Pause</button></div>
+<div class="gamebtns"><button type="button" class="primary" id="runStartBtn" onclick="runStart()">▶ Start</button><button type="button" id="runPauseBtn" onclick="runPause()">❚❚ Pause</button></div>
 <p class="gamehint">Swipe or ◀ ▶ change lane · swipe up / Jump over 止 barriers · swipe down / Slide under signs · dodge crates! Keyboard: arrows + space.</p>
 </div>
 </div>
@@ -994,8 +994,8 @@ const I18N={
 "Tap the circuit chip to mine $BEM. Buy NAND gates, LATCHes and Circuit NFT miners. Tape Out (prestige) resets your rig for a permanent +50% bonus.":["$BEM মাইন করতে সার্কিট চিপে ট্যাপ করো। NAND গেট, LATCH আর Circuit NFT মাইনার কেনো। Tape Out (prestige) করলে রিগ রিসেট হয়ে স্থায়ী +50% বোনাস পাবে।","点击电路芯片挖 $BEM。购买 NAND 门、LATCH 和 Circuit NFT 矿机。流片声望会重置设备，换取永久 +50% 加成。"],
 "Test yourself — 5 questions from the glossary.":["নিজেকে যাচাই করো — শব্দকোষ থেকে ৫টি প্রশ্ন।","测测自己 — 来自术语表的 5 道题。"],
 "Circuit simulator":["সার্কিট সিমুলেটর","电路模拟器"],"Play with NAND gates and a LATCH, TapeOut’s building blocks.":["NAND গেট আর LATCH নিয়ে খেলো — TapeOut-এর মূল ব্লক।","玩转 NAND 门和 LATCH，TapeOut 的基本积木。"],
-"📖 Glossary":["📖 শব্দকোষ","📖 术语表"],"🛡️ Scam checker":["🛡️ স্ক্যাম চেকার","🛡️ 诈骗检测器"],
-"🔗 Link checker":["🔗 লিংক চেকার","🔗 链接检测器"],"🧮 Converter":["🧮 কনভার্টার","🧮 换算器"],
+"Glossary":["শব্দকোষ","术语表"],"Scam checker":["স্ক্যাম চেকার","诈骗检测器"],
+"Link checker":["লিংক চেকার","链接检测器"],"Converter":["কনভার্টার","换算器"],
 "▣ Quiz":["▣ কুইজ","▣ 测验"],"N Circuit simulator":["N সার্কিট সিমুলেটর","N 电路模拟器"],
 "All 44":["সব ৪৪টি","全部 44"],"Basics":["বেসিক","基础"],"Safety":["নিরাপত্তা","安全"],
 "All 44 terms, searchable here. Also in the toolkit:":["সব ৪৪টি শব্দ এখানে খোঁজা যায়। টুলকিটেও আছে:","全部 44 个术语都可在此搜索。工具包中也有："],
@@ -1007,7 +1007,7 @@ const I18N={
 "Check this link":["এই লিংক যাচাই করো","检查这个链接"],"Try a fake one":["ভুয়া লিংক দিয়ে দেখো","试一个假链接"],"Try a real one":["আসল লিংক দিয়ে দেখো","试一个真链接"],
 "Your result will appear here automatically when you paste a link above.":["উপরে লিংক পেস্ট করলেই এখানে ফলাফল আসবে।","在上方粘贴链接后，这里会自动显示结果。"],
 "A clean result never means \"safe\". Safest habit: type the official address yourself instead of following links from messages.":["পরিষ্কার ফলাফল মানেই \"নিরাপদ\" নয়। সবচেয়ে নিরাপদ অভ্যাস: মেসেজের লিংকে না গিয়ে নিজে অফিসিয়াল ঠিকানা টাইপ করো।","结果干净并不等于“安全”。最安全的习惯：自己输入官方地址，而不是点击消息里的链接。"],
-"Coin converter 🧮":["কয়েন কনভার্টার 🧮","币种换算器 🧮"],
+"Coin converter":["কয়েন কনভার্টার","币种换算器"],
 
 "Amount (coin)":["পরিমাণ (কয়েন)","数量（币）"],"Price per coin (USDT)":["প্রতি কয়েনের দাম (USDT)","每币价格（USDT）"],
 "Fee % (optional)":["ফি % (ঐচ্ছিক)","手续费 %（可选）"],"Direction":["দিক","方向"],
@@ -1079,7 +1079,7 @@ en:{title:'Redwanul Crypto Beginner Toolkit — Crypto, explained simply',showin
 cats:{basics:'basics',safety:'safety',tapeout:'tapeout'},safe:'Safe',danger:'Danger',
 okT:n=>'✓ Looks OK — this '+n+' shows no warning signs',okS:'Green light! Risk score 0/100. Still no 100% guarantee — typing the official address yourself is safest.',
 warnT:'⚠ Be careful',warnS:s=>'Risk score '+s+'/100 — some warning signs found, see below. Do not connect your wallet.',
-badT:'🚨 DANGER — red light!',badS:(s,n)=>'Risk score '+s+'/100. Do not open this '+n+', do not connect your wallet, never type a password!',
+badT:'⚠ DANGER — red light!',badS:(s,n)=>'Risk score '+s+'/100. Do not open this '+n+', do not connect your wallet, never type a password!',
 offer:'offer',link:'link',scamEmpty:'Your result will appear here automatically when you paste an offer above.',
 linkEmpty:'Your result will appear here automatically when you paste a link above.',
 scamWarn:(names,s)=>'WARNING: '+names.join(', ')+' - risk score '+s+'/100. Do not send money or connect your wallet.',
@@ -1090,7 +1090,7 @@ linkTail:'Do not connect your wallet or type a password here. Verify the address
 linkClean:'No known warning signs in this address — risk score 0/100.\nThat is not a guarantee of safety. Type official addresses yourself.',
 convBad:'Enter valid numbers — amount 0 or more, price above 0.',coin:'coin',
 afterFee:(f,g,u)=>'After '+f+'% fee (before fee: '+g+' '+u+')',
-question:(i,n)=>'Question '+i+' / '+n,perfect:'🎉 Perfect score!',good:'👍 Good! Review the glossary a little more.',learn:'📖 Learn from the glossary tab and try again.',
+question:(i,n)=>'Question '+i+' / '+n,perfect:'★ Perfect score!',good:'✓ Good! Review the glossary a little more.',learn:'Learn from the glossary tab and try again.',
 emit:(y,d,h,m)=>'After ~'+y+' year(s): <span class="bignum">~'+d+' $BEM/day</span>\nHalvings so far: '+h+' · Approx. mined by then: ~'+m+' of 21,000,000 $BEM',
 latchForbidden:'SET and RESET both 1 is forbidden in a basic latch.',stored1:'Stored 1. Now press Hold — Q stays 1.',stored0:'Stored 0. Now press Hold — Q stays 0.',holding:'Holding: Q kept its previous bit. That is memory.',
 latchDefault:'SET stores 1, RESET stores 0, holding keeps the previous bit — that holding is the memory.',
@@ -1101,7 +1101,7 @@ bn:{title:'Redwanul Crypto Beginner Toolkit — ক্রিপ্টো, সহ
 cats:{basics:'বেসিক',safety:'নিরাপত্তা',tapeout:'TapeOut'},safe:'নিরাপদ',danger:'বিপদ',
 okT:n=>'✓ ঠিকঠাক মনে হচ্ছে — এই '+n+'-এ বিপদের চিহ্ন নেই',okS:'সবুজ বাতি! রিস্ক স্কোর 0/100। তবু ১০০% নিশ্চয়তা নেই — নিজে অফিসিয়াল ঠিকানা টাইপ করাই সবচেয়ে নিরাপদ।',
 warnT:'⚠ সাবধান',warnS:s=>'রিস্ক স্কোর '+s+'/100 — কিছু বিপদের চিহ্ন আছে, নিচে দেখো। Wallet কানেক্ট করো না।',
-badT:'🚨 বিপদ — লাল বাতি!',badS:(s,n)=>'রিস্ক স্কোর '+s+'/100। এই '+n+' খুলো না, wallet কানেক্ট করো না, কখনো পাসওয়ার্ড দিও না!',
+badT:'⚠ বিপদ — লাল বাতি!',badS:(s,n)=>'রিস্ক স্কোর '+s+'/100। এই '+n+' খুলো না, wallet কানেক্ট করো না, কখনো পাসওয়ার্ড দিও না!',
 offer:'অফার',link:'লিংক',scamEmpty:'উপরে অফার পেস্ট করলেই এখানে ফলাফল আসবে।',
 linkEmpty:'উপরে লিংক পেস্ট করলেই এখানে ফলাফল আসবে।',
 scamWarn:(names,s)=>'সতর্কতা: '+names.join(', ')+' - রিস্ক স্কোর '+s+'/100। টাকা পাঠিও না, wallet কানেক্ট করো না।',
@@ -1112,7 +1112,7 @@ linkTail:'এখানে wallet কানেক্ট করো না, পা�
 linkClean:'এই ঠিকানায় জানা বিপদের চিহ্ন নেই — রিস্ক স্কোর 0/100।\nএটা নিরাপত্তার নিশ্চয়তা নয়। অফিসিয়াল ঠিকানা নিজে টাইপ করো।',
 convBad:'সঠিক সংখ্যা দাও — পরিমাণ ০ বা বেশি, দাম ০-এর বেশি।',coin:'কয়েন',
 afterFee:(f,g,u)=>f+'% ফি বাদে (ফি ছাড়া: '+g+' '+u+')',
-question:(i,n)=>'প্রশ্ন '+i+' / '+n,perfect:'🎉 পুরো নম্বর!',good:'👍 ভালো! শব্দকোষটা আরেকটু দেখে নাও।',learn:'📖 শব্দকোষ ট্যাব থেকে শিখে আবার চেষ্টা করো।',
+question:(i,n)=>'প্রশ্ন '+i+' / '+n,perfect:'★ পুরো নম্বর!',good:'✓ ভালো! শব্দকোষটা আরেকটু দেখে নাও।',learn:'শব্দকোষ ট্যাব থেকে শিখে আবার চেষ্টা করো।',
 emit:(y,d,h,m)=>'প্রায় '+y+' বছর পর: <span class="bignum">~'+d+' $BEM/দিন</span>\nএখন পর্যন্ত হালভিং: '+h+' · ততদিনে আনুমানিক মাইন হবে: 21,000,000 $BEM-এর মধ্যে ~'+m,
 latchForbidden:'মৌলিক ল্যাচে SET আর RESET দুটোই 1 হওয়া নিষেধ।',stored1:'১ রাখা হলো। এবার Hold চাপো — Q ১-ই থাকবে।',stored0:'০ রাখা হলো। এবার Hold চাপো — Q ০-ই থাকবে।',holding:'ধরে রাখা হয়েছে: Q আগের বিটই রেখেছে। এটাই মেমরি।',
 latchDefault:'SET ১ রাখে, RESET ০ রাখে, Hold আগের বিট ধরে রাখে — এই ধরে রাখাটাই মেমরি।',
@@ -1123,7 +1123,7 @@ zh:{title:'Redwanul Crypto Beginner Toolkit — 用简单的话讲清加密',sho
 cats:{basics:'基础',safety:'安全',tapeout:'TapeOut'},safe:'安全',danger:'危险',
 okT:n=>'✓ 看起来没问题 — 这个'+n+'没有危险信号',okS:'绿灯！风险评分 0/100。仍不能保证绝对安全 — 自己输入官方地址最安全。',
 warnT:'⚠ 小心',warnS:s=>'风险评分 '+s+'/100 — 发现一些危险信号，见下方。请勿连接钱包。',
-badT:'🚨 危险 — 红灯！',badS:(s,n)=>'风险评分 '+s+'/100。不要打开这个'+n+'，不要连接钱包，绝不要输入密码！',
+badT:'⚠ 危险 — 红灯！',badS:(s,n)=>'风险评分 '+s+'/100。不要打开这个'+n+'，不要连接钱包，绝不要输入密码！',
 offer:'优惠',link:'链接',scamEmpty:'在上方粘贴优惠后，这里会自动显示结果。',
 linkEmpty:'在上方粘贴链接后，这里会自动显示结果。',
 scamWarn:(names,s)=>'警告：'+names.join('、')+' - 风险评分 '+s+'/100。不要汇款，不要连接钱包。',
@@ -1134,7 +1134,7 @@ linkTail:'不要在此连接钱包或输入密码。逐字核实地址。',
 linkClean:'此地址未发现已知危险信号 — 风险评分 0/100。\n这并不保证安全。请自己输入官方地址。',
 convBad:'请输入有效数字 — 数量为 0 或更多，价格大于 0。',coin:'币',
 afterFee:(f,g,u)=>'扣除 '+f+'% 手续费后（扣费前：'+g+' '+u+'）',
-question:(i,n)=>'第 '+i+' / '+n+' 题',perfect:'🎉 满分！',good:'👍 不错！再复习一下术语表。',learn:'📖 去术语表学一学，再试一次。',
+question:(i,n)=>'第 '+i+' / '+n+' 题',perfect:'★ 满分！',good:'✓ 不错！再复习一下术语表。',learn:'去术语表学一学，再试一次。',
 emit:(y,d,h,m)=>'约 '+y+' 年后：<span class="bignum">~'+d+' $BEM/天</span>\n已减半次数：'+h+' · 届时大约已挖出：21,000,000 $BEM 中的 ~'+m,
 latchForbidden:'基本锁存器禁止 SET 和 RESET 同时为 1。',stored1:'已存入 1。现在按保持 — Q 仍为 1。',stored0:'已存入 0。现在按保持 — Q 仍为 0。',holding:'保持中：Q 保留了之前的比特。这就是记忆。',
 latchDefault:'SET 存入 1，RESET 存入 0，保持则保留之前的比特 — 这种保留就是记忆。',
@@ -1241,7 +1241,7 @@ function setStatus(id,score,noun,meterId){
   el.innerHTML=
     '<div class="lights">'+
       '<div class="light green'+(cls==='good'?' lit':'')+'"><div class="bulb">✓</div>'+S().safe+'</div>'+
-      '<div class="light red'+(cls!=='good'?' lit':'')+'"><div class="bulb">🚨</div>'+S().danger+'</div>'+
+      '<div class="light red'+(cls!=='good'?' lit':'')+'"><div class="bulb">⚠</div>'+S().danger+'</div>'+
     '</div>'+
     '<div style="flex:1 1 180px"><div class="statustitle">'+title+'</div><div class="statussub">'+sub+'</div></div>'+
     '<div class="bigpct">'+pctLabel+'</div>';
@@ -1389,6 +1389,8 @@ function startQuiz(){
 function showQuizQ(){
   const box=document.getElementById('quizBox');
   if(quizIdx>=quizQs.length){
+    try{if(quizRight>+(localStorage.getItem('rw-quiz-best')||0))
+      localStorage.setItem('rw-quiz-best',quizRight);}catch(e){}
     box.innerHTML='<p class="bignum">'+quizRight+' / '+quizQs.length+'</p>';
     document.getElementById('quizScore').textContent=
       quizRight===quizQs.length?S().perfect:quizRight>=3?S().good:S().learn;
@@ -1588,7 +1590,7 @@ function campCard(c){
   const t=CAMP_T[LANG];
   let h='<article class="camp st-'+c.st+'"><span class="pill '+c.st+'"><span class="dot"></span>'+t[c.st]+'</span>'
     +'<h3>'+c.n+'</h3><div class="reward">'+c.r+'</div>'
-    +'<div class="meta">🗓 '+c.w+'<br>'+t.by+' <b>'+c.o+'</b></div>';
+    +'<div class="meta">'+c.w+'<br>'+t.by+' <b>'+c.o+'</b></div>';
   if(c.d)h+='<div class="countdown'+(c.st==='ending'?' ending':'')+'" data-deadline="'+c.d+'">…</div>';
   h+='<a class="src" href="'+c.u+'" target="_blank" rel="noopener">'+t.src+' ↗</a></article>';
   return h;
@@ -1612,6 +1614,7 @@ function setCampFilter(f,btn){
   renderCampaigns();
 }
 function tickCountdowns(){
+  if(document.hidden)return;
   const t=CAMP_T[LANG],now=Date.now();
   document.querySelectorAll('.countdown[data-deadline]').forEach(el=>{
     let ms=new Date(el.dataset.deadline).getTime()-now;
@@ -2052,6 +2055,7 @@ function pickCoin(sym){window.curCoin=sym;
 async function fetchLivePrices(force){
   if(window.liveLoading)return;
   if(!force&&window.liveOk&&Date.now()-window.liveAt<60000){applyLivePrice();return;}
+  if(!force&&window.liveFailAt&&Date.now()-window.liveFailAt<30000)return;
   window.liveLoading=true;renderLiveStat();
   const ids=COINS.filter(c=>c.cg).map(c=>c.cg).join(',');
   const cgUrl='https://api.coingecko.com/api/v3/simple/price?ids='+ids+'&vs_currencies=usd&include_24hr_change=true';
@@ -2069,7 +2073,8 @@ async function fetchLivePrices(force){
     if(pairs.length){window.livePrices.BEM=parseFloat(pairs[0].priceUsd);
       window.liveChange.BEM=pairs[0].priceChange?pairs[0].priceChange.h24:null;ok=true;}}
   window.liveLoading=false;
-  if(ok){window.liveOk=true;window.liveAt=Date.now();}else{window.liveOk=false;}
+  if(ok){window.liveOk=true;window.liveAt=Date.now();window.liveFailAt=0;}
+  else{window.liveOk=false;window.liveFailAt=Date.now();}
   applyLivePrice();
 }
 function swapConv(){const d=document.getElementById('convDir');
@@ -2085,7 +2090,7 @@ function renderAz(){
 function setLetter(L){window.curLetter=L;renderAz();filterTerms();}
 /* Games best scores */
 function renderBest(){
-  let miner=0;try{const m=JSON.parse(localStorage.getItem('rw-miner')||'null');if(m)miner=Math.floor(m.life||m.bal||0);}catch(e){}
+  let miner=0;try{const m=JSON.parse(localStorage.getItem('rw-miner')||'null');if(m)miner=Math.floor(m.lifetime||m.bal||0);}catch(e){}
   const vals={run:+(localStorage.getItem('rw-run-best')||0),fight:+(localStorage.getItem('rw-fight-best')||0),
     circuitrush:+(localStorage.getItem('rw-cr-best')||0),miner:miner,quiz:+(localStorage.getItem('rw-quiz-best')||0)};
   document.querySelectorAll('[data-best]').forEach(el=>{
@@ -2158,45 +2163,45 @@ const TAPEAI_KB=[
     bn:'TapeGit Holiday Giveaway: 405 BEM পুল, প্রতি selected project 2 BEM। Deadline 24 জানুয়ারি 2027 (UTC+8)।\nযোগ দিতে: 1) GitHub open-source project পুরোপুরি tapegit.com-এ publish করো 2) @TapeOutCF-এর original campaign post-এর নিচে GitHub link + TapeGit link + ছোট intro দিয়ে reply দাও 3) Post like + repost করো, @TapeOutCF আর @Blonskr-কে follow করো।\nReward first come, first served — শেষ দিনের অপেক্ষা করো না!',
     zh:'TapeGit 节日赠礼：405 BEM 奖池，每个入选项目 2 BEM。截止日期 2027 年 1 月 24 日（UTC+8）。\n参与方式：1) 在 tapegit.com 完整发布你的 GitHub 开源项目 2) 在 @TapeOutCF 原活动帖下回复 GitHub 链接 + TapeGit 链接 + 简短介绍 3) 点赞 + 转发帖子，并关注 @TapeOutCF 和 @Blonskr。\n奖励先到先得，核实后发放 — 不要等到最后一天！'}},
 {p:88,k:['builder camp','grant','10000','10,000'],
- a:{en:'🏕️ TapeOut Builder Camp Season 01: 10,000 USDT developer grant pool. Applications close Jan 11, 2027. Organized by TapeOut Community Foundation × SIMAN LABS × TapeUP. See the Campaigns page on this site for the source link.',
-    bn:'🏕️ TapeOut Builder Camp Season 01: 10,000 USDT developer grant পুল। আবেদন শেষ 11 জানুয়ারি 2027। আয়োজক TapeOut Community Foundation × SIMAN LABS × TapeUP। Source link এই site-এর Campaigns page-এ আছে।',
-    zh:'🏕️ TapeOut Builder Camp 第一季：10,000 USDT 开发者资助奖池。申请于 2027 年 1 月 11 日截止。由 TapeOut Community Foundation × SIMAN LABS × TapeUP 主办。来源链接见本站活动页。'}},
+ a:{en:'TapeOut Builder Camp Season 01: 10,000 USDT developer grant pool. Applications close Jan 11, 2027. Organized by TapeOut Community Foundation × SIMAN LABS × TapeUP. See the Campaigns page on this site for the source link.',
+    bn:'TapeOut Builder Camp Season 01: 10,000 USDT developer grant পুল। আবেদন শেষ 11 জানুয়ারি 2027। আয়োজক TapeOut Community Foundation × SIMAN LABS × TapeUP। Source link এই site-এর Campaigns page-এ আছে।',
+    zh:'TapeOut Builder Camp 第一季：10,000 USDT 开发者资助奖池。申请于 2027 年 1 月 11 日截止。由 TapeOut Community Foundation × SIMAN LABS × TapeUP 主办。来源链接见本站活动页。'}},
 {p:86,k:['tapeai program','skill','bot creator','50000','50,000','tai'],
- a:{en:'🤖 TapeAI × SIMAN LABS Skill × Bot Creator Program: 50,000 TAI prize pool, ending Dec 31, 2026 at 08:00 (UTC+8) — ending soon! Source: https://tapeai.store',
-    bn:'🤖 TapeAI × SIMAN LABS Skill × Bot Creator Program: 50,000 TAI prize পুল, শেষ 31 ডিসেম্বর 2026 সকাল 08:00 (UTC+8) — শীঘ্রই শেষ হচ্ছে! Source: https://tapeai.store',
-    zh:'🤖 TapeAI × SIMAN LABS Skill × Bot 创作者计划：50,000 TAI 奖池，2026 年 12 月 31 日 08:00（UTC+8）截止 — 即将结束！来源：https://tapeai.store'}},
+ a:{en:'TapeAI × SIMAN LABS Skill × Bot Creator Program: 50,000 TAI prize pool, ending Dec 31, 2026 at 08:00 (UTC+8) — ending soon! Source: https://tapeai.store',
+    bn:'TapeAI × SIMAN LABS Skill × Bot Creator Program: 50,000 TAI prize পুল, শেষ 31 ডিসেম্বর 2026 সকাল 08:00 (UTC+8) — শীঘ্রই শেষ হচ্ছে! Source: https://tapeai.store',
+    zh:'TapeAI × SIMAN LABS Skill × Bot 创作者计划：50,000 TAI 奖池，2026 年 12 月 31 日 08:00（UTC+8）截止 — 即将结束！来源：https://tapeai.store'}},
 {p:84,k:['campaign','reward','ক্যাম্পেইন','রিওয়ার্ড','活动','奖励'],
  a:{en:'Live campaigns now:\n• TapeGit Holiday Giveaway — 405 BEM, 2 per project, deadline Jan 24, 2027\n• Builder Camp Season 01 — 10,000 USDT grants, closes Jan 11, 2027\n• TapeAI Skill × Bot Program — 50,000 TAI, ends Dec 31, 2026\nTap "TapeOut Campaign" on the home page to see all 18 campaigns with countdowns.',
     bn:'এখন live campaign:\n• TapeGit Holiday Giveaway — 405 BEM, প্রতি project 2, deadline 24 জানুয়ারি 2027\n• Builder Camp Season 01 — 10,000 USDT grant, শেষ 11 জানুয়ারি 2027\n• TapeAI Skill × Bot Program — 50,000 TAI, শেষ 31 ডিসেম্বর 2026\nসব 18টা campaign countdown সহ দেখতে home page-এর "TapeOut Campaign" button-এ tap করো।',
     zh:'当前进行中的活动：\n• TapeGit 节日赠礼 — 405 BEM，每项目 2 BEM，截止 2027 年 1 月 24 日\n• Builder Camp 第一季 — 10,000 USDT 资助，2027 年 1 月 11 日截止\n• TapeAI Skill × Bot 计划 — 50,000 TAI，2026 年 12 月 31 日结束\n点击首页的“TapeOut Campaign”按钮查看全部 18 个活动和倒计时。'}},
 {p:82,k:['link checker','scam link','check a link','check link','fake link','লিংক','链接','诈骗链接'],
- a:{en:'🔗 Use the Scam-link checker in Tools: paste the link (do not open it!) and it checks the address offline — lookalike brand domains, hidden destinations, lure words. Green light = no warning signs, red light = danger. It never visits the link. Safest habit: type official addresses yourself.',
-    bn:'🔗 Tools-এর Scam-link checker ব্যবহার করো: link paste করো (খুলো না!) — এটা offline-এ ঠিকানা যাচাই করে: ভুয়া brand domain, লুকানো গন্তব্য, লোভের শব্দ। সবুজ বাতি = বিপদের চিহ্ন নেই, লাল বাতি = বিপদ। এটা কখনো link-এ যায় না। সবচেয়ে নিরাপদ: অফিসিয়াল ঠিকানা নিজে type করো।',
-    zh:'🔗 使用工具里的诈骗链接检测器：粘贴链接（不要打开！），它会离线检查地址 — 仿冒品牌域名、隐藏目的地、诱饵词。绿灯 = 无危险信号，红灯 = 危险。它绝不会访问该链接。最安全的习惯：自己输入官方地址。'}},
+ a:{en:'Use the Scam-link checker in Tools: paste the link (do not open it!) and it checks the address offline — lookalike brand domains, hidden destinations, lure words. Green light = no warning signs, red light = danger. It never visits the link. Safest habit: type official addresses yourself.',
+    bn:'Tools-এর Scam-link checker ব্যবহার করো: link paste করো (খুলো না!) — এটা offline-এ ঠিকানা যাচাই করে: ভুয়া brand domain, লুকানো গন্তব্য, লোভের শব্দ। সবুজ বাতি = বিপদের চিহ্ন নেই, লাল বাতি = বিপদ। এটা কখনো link-এ যায় না। সবচেয়ে নিরাপদ: অফিসিয়াল ঠিকানা নিজে type করো।',
+    zh:'使用工具里的诈骗链接检测器：粘贴链接（不要打开！），它会离线检查地址 — 仿冒品牌域名、隐藏目的地、诱饵词。绿灯 = 无危险信号，红灯 = 危险。它绝不会访问该链接。最安全的习惯：自己输入官方地址。'}},
 {p:80,k:['scam','offer','guaranteed','double','স্ক্যাম','অফার','诈骗','优惠'],
- a:{en:'🛡️ Scam red flags: guaranteed profit, "send 10 get 100 back", urgency ("only today!"), asking for seed phrase, fake support DMs. Paste any offer into the Scam checker in Tools to see its risk score. A clean result is never a guarantee of safety.',
-    bn:'🛡️ Scam-এর চিহ্ন: নিশ্চিত লাভ, "10 পাঠাও 100 ফেরত পাও", তাড়াহুড়া ("শুধু আজকেই!"), seed phrase চাওয়া, ভুয়া support DM। যেকোনো offer Tools-এর Scam checker-এ paste করে risk score দেখো। পরিষ্কার ফলাফল মানেই নিরাপদ নয়।',
-    zh:'🛡️ 诈骗信号：保证收益、“发 10 返 100”、催促（“仅限今天！”）、索要助记词、假客服私信。把任何优惠粘贴到工具的诈骗检测器里查看风险评分。结果干净也不等于安全。'}},
+ a:{en:'Scam red flags: guaranteed profit, "send 10 get 100 back", urgency ("only today!"), asking for seed phrase, fake support DMs. Paste any offer into the Scam checker in Tools to see its risk score. A clean result is never a guarantee of safety.',
+    bn:'Scam-এর চিহ্ন: নিশ্চিত লাভ, "10 পাঠাও 100 ফেরত পাও", তাড়াহুড়া ("শুধু আজকেই!"), seed phrase চাওয়া, ভুয়া support DM। যেকোনো offer Tools-এর Scam checker-এ paste করে risk score দেখো। পরিষ্কার ফলাফল মানেই নিরাপদ নয়।',
+    zh:'诈骗信号：保证收益、“发 10 返 100”、催促（“仅限今天！”）、索要助记词、假客服私信。把任何优惠粘贴到工具的诈骗检测器里查看风险评分。结果干净也不等于安全。'}},
 {p:78,k:['converter','convert','usdt','কনভার্টার','换算'],
- a:{en:'🧮 The Coin converter in Tools fills the live price automatically (CoinGecko; $BEM via DexScreener), has 12 coins, and compares exchange/wallet fees (Binance, OKX, MEXC, PancakeSwap…) so you see who is cheapest. Fees shown are approximate — always confirm on the official site.',
-    bn:'🧮 Tools-এর Coin converter লাইভ দাম নিজে নিজে বসিয়ে দেয় (CoinGecko; $BEM DexScreener থেকে), ১২টা coin আছে, আর exchange/wallet-এর ফি তুলনা করে দেখায় কে সবচেয়ে কম। ফি আনুমানিক — অফিসিয়াল সাইটে নিশ্চিত হও।',
-    zh:'🧮 工具里的币种换算器离线工作：输入数量、每币 USDT 价格和可选手续费 %。它从不抓取或编造实时价格 — 务必在可信交易所查看真实价格。'}},
+ a:{en:'The Coin converter in Tools fills the live price automatically (CoinGecko; $BEM via DexScreener), has 12 coins, and compares exchange/wallet fees (Binance, OKX, MEXC, PancakeSwap…) so you see who is cheapest. Fees shown are approximate — always confirm on the official site.',
+    bn:'Tools-এর Coin converter লাইভ দাম নিজে নিজে বসিয়ে দেয় (CoinGecko; $BEM DexScreener থেকে), ১২টা coin আছে, আর exchange/wallet-এর ফি তুলনা করে দেখায় কে সবচেয়ে কম। ফি আনুমানিক — অফিসিয়াল সাইটে নিশ্চিত হও।',
+    zh:'工具里的币种换算器离线工作：输入数量、每币 USDT 价格和可选手续费 %。它从不抓取或编造实时价格 — 务必在可信交易所查看真实价格。'}},
 {p:76,k:['wallet','ওয়ালেট','钱包'],
- a:{en:'👛 A wallet stores your keys and lets you hold and send crypto. Your seed phrase IS the wallet — anyone with it can take everything. Never share it, and double-check addresses before sending.',
-    bn:'👛 Wallet তোমার key রাখে, crypto ধরে রাখা আর পাঠানো যায়। Seed phrase-ই আসল wallet — যার কাছে আছে সে সব নিতে পারে। কখনো share করো না, পাঠানোর আগে ঠিকানা যাচাই করো।',
-    zh:'👛 钱包保存你的密钥，让你持有和发送加密资产。助记词就是钱包本身 — 谁拿到它，谁就能拿走一切。绝不要分享，发送前务必核对地址。'}},
+ a:{en:'A wallet stores your keys and lets you hold and send crypto. Your seed phrase IS the wallet — anyone with it can take everything. Never share it, and double-check addresses before sending.',
+    bn:'Wallet তোমার key রাখে, crypto ধরে রাখা আর পাঠানো যায়। Seed phrase-ই আসল wallet — যার কাছে আছে সে সব নিতে পারে। কখনো share করো না, পাঠানোর আগে ঠিকানা যাচাই করো।',
+    zh:'钱包保存你的密钥，让你持有和发送加密资产。助记词就是钱包本身 — 谁拿到它，谁就能拿走一切。绝不要分享，发送前务必核对地址。'}},
 {p:74,k:['blockchain','ব্লকচেইন','区块链'],
- a:{en:'⛓️ A blockchain is a public record book shared and verified by many computers. Once written, records are very hard to change — that is why TapeOut circuits taped out on-chain become permanent assets.',
-    bn:'⛓️ Blockchain হলো সবার জন্য খোলা হিসাবের খাতা, অনেক computer মিলে যাচাই করে। একবার লেখা হলে বদলানো খুব কঠিন — তাই TapeOut circuit on-chain-এ tape out হলে তা স্থায়ী সম্পদ হয়।',
-    zh:'⛓️ 区块链是由许多计算机共同维护和验证的公开账本。一旦写入就很难更改 — 所以 TapeOut 电路在链上流片后会成为永久资产。'}},
+ a:{en:'A blockchain is a public record book shared and verified by many computers. Once written, records are very hard to change — that is why TapeOut circuits taped out on-chain become permanent assets.',
+    bn:'Blockchain হলো সবার জন্য খোলা হিসাবের খাতা, অনেক computer মিলে যাচাই করে। একবার লেখা হলে বদলানো খুব কঠিন — তাই TapeOut circuit on-chain-এ tape out হলে তা স্থায়ী সম্পদ হয়।',
+    zh:'区块链是由许多计算机共同维护和验证的公开账本。一旦写入就很难更改 — 所以 TapeOut 电路在链上流片后会成为永久资产。'}},
 {p:72,k:['mine','mining','how to tape','tape out steps','মাইন','挖矿','如何挖'],
  a:{en:' Mining on TapeOut = designing. Steps: 1) Design — arrange NAND + LATCH blocks on the canvas 2) Build — simulate and test the logic 3) Tape out — finalize, components are burned 4) Circuit NFT — your circuit is minted on-chain 5) Mine $BEM — it earns under Proof of Design. Try the circuit simulator in Tools first!',
     bn:' TapeOut-এ mining মানে design করা। ধাপ: 1) Design — canvas-এ NAND + LATCH সাজাও 2) Build — simulate করে logic পরীক্ষা করো 3) Tape out — চূড়ান্ত করো, component burn হয় 4) Circuit NFT — circuit on-chain-এ mint হয় 5) Mine $BEM — Proof of Design-এ আয় করে। আগে Tools-এর circuit simulator চেষ্টা করো!',
     zh:' 在 TapeOut 挖矿就是设计。步骤：1) 设计 — 在画布上排列 NAND + LATCH 2) 构建 — 模拟并测试逻辑 3) 流片 — 定版，组件被销毁 4) Circuit NFT — 电路在链上铸造 5) 挖 $BEM — 通过设计证明获得收益。先试试工具里的电路模拟器！'}},
 {p:70,k:['proof of design','pod','প্রুফ অব ডিজাইন','设计证明'],
- a:{en:'🎨 Proof of Design (PoD): instead of burning electricity like Bitcoin mining, you prove you designed a working circuit. The taped-out circuit NFT becomes the miner and earns $BEM. Design is asset!',
-    bn:'🎨 Proof of Design (PoD): Bitcoin mining-এর মতো বিদ্যুৎ পোড়ানোর বদলে তুমি প্রমাণ করো তুমি কাজের circuit design করেছ। Tape out করা Circuit NFT-ই miner হয়, $BEM আয় করে। Design is asset!',
-    zh:'🎨 设计证明（PoD）：不像比特币挖矿那样消耗电力，你证明自己设计出了能工作的电路。流片后的 Circuit NFT 成为矿机，赚取 $BEM。设计即资产！'}},
+ a:{en:'Proof of Design (PoD): instead of burning electricity like Bitcoin mining, you prove you designed a working circuit. The taped-out circuit NFT becomes the miner and earns $BEM. Design is asset!',
+    bn:'Proof of Design (PoD): Bitcoin mining-এর মতো বিদ্যুৎ পোড়ানোর বদলে তুমি প্রমাণ করো তুমি কাজের circuit design করেছ। Tape out করা Circuit NFT-ই miner হয়, $BEM আয় করে। Design is asset!',
+    zh:'设计证明（PoD）：不像比特币挖矿那样消耗电力，你证明自己设计出了能工作的电路。流片后的 Circuit NFT 成为矿机，赚取 $BEM。设计即资产！'}},
 {p:68,k:['bem','token','supply','halving','emission','টোকেন','代币'],
  a:{en:'$BEM is TapeOut\'s reward token on BNB Chain. Hard cap 21,000,000. Initial emission ~7,200/day, halving roughly every 4 years. The contract is sealed (no owner). You earn it by designing circuits — Proof of Design, not hashpower.',
     bn:'$BEM হলো BNB Chain-এ TapeOut-এর reward token। Hard cap 21,000,000। শুরুর emission দিনে ~7,200, প্রায় 4 বছরে halving। Contract sealed (কোনো owner নেই)। Circuit design করেই এটা আয় হয় — Proof of Design, hashpower নয়।',
@@ -2206,29 +2211,29 @@ const TAPEAI_KB=[
     bn:'N TapeOut circuit দুটি block দিয়ে তৈরি: NAND (চিন্তা — দুই input-ই 1 হলেই output 0) আর LATCH (মনে রাখা — 1 bit ধরে রাখে)। শুধু NAND দিয়েই সব gate বানানো যায়: NOT, AND, OR, XOR। TapeOut page-এর Gate builder চেষ্টা করো!',
     zh:'N TapeOut 电路由两种模块构成：NAND（思考 — 两个输入都是 1 时输出才为 0）和 LATCH（记忆 — 保存 1 比特）。只用 NAND 就能搭出所有门：NOT、AND、OR、XOR。试试 TapeOut 页面的逻辑门搭建器！'}},
 {p:64,k:['history','story','started','when','ইতিহাস','গল্প','历史','故事'],
- a:{en:'📜 TapeOut story: Aug 15, 2026 — Blonskr builds Behemoth, a 4-bit on-chain CPU. Then the TapeOut protocol and $BEM launch (Aug 21). Oct–Dec: X Layer × TapeOut Accelerate hackathon (100,000 USDT). Dec 2026: TapeGit, TapeAI, Fab X arrive; holiday giveaway pool grows to 405 BEM. Full timeline: tap "TapeOut History" on the home page.',
-    bn:'📜 TapeOut-এর গল্প: 15 আগস্ট 2026 — Blonskr বানায় Behemoth, 4-bit on-chain CPU। তারপর TapeOut protocol আর $BEM launch (21 আগস্ট)। অক্টোবর–ডিসেম্বর: X Layer × TapeOut Accelerate hackathon (100,000 USDT)। ডিসেম্বর 2026: TapeGit, TapeAI, Fab X আসে; holiday giveaway পুল বেড়ে 405 BEM। পুরো timeline: home page-এর "TapeOut History" button-এ tap করো।',
-    zh:'📜 TapeOut 的故事：2026 年 8 月 15 日 — Blonskr 做出 4 位链上 CPU Behemoth。随后 TapeOut 协议和 $BEM 上线（8 月 21 日）。10–12 月：X Layer × TapeOut Accelerate 黑客松（100,000 USDT）。2026 年 12 月：TapeGit、TapeAI、Fab X 到来；节日赠礼奖池增至 405 BEM。完整时间线：点击首页的“TapeOut History”按钮。'}},
+ a:{en:'TapeOut story: Aug 15, 2026 — Blonskr builds Behemoth, a 4-bit on-chain CPU. Then the TapeOut protocol and $BEM launch (Aug 21). Oct–Dec: X Layer × TapeOut Accelerate hackathon (100,000 USDT). Dec 2026: TapeGit, TapeAI, Fab X arrive; holiday giveaway pool grows to 405 BEM. Full timeline: tap "TapeOut History" on the home page.',
+    bn:'TapeOut-এর গল্প: 15 আগস্ট 2026 — Blonskr বানায় Behemoth, 4-bit on-chain CPU। তারপর TapeOut protocol আর $BEM launch (21 আগস্ট)। অক্টোবর–ডিসেম্বর: X Layer × TapeOut Accelerate hackathon (100,000 USDT)। ডিসেম্বর 2026: TapeGit, TapeAI, Fab X আসে; holiday giveaway পুল বেড়ে 405 BEM। পুরো timeline: home page-এর "TapeOut History" button-এ tap করো।',
+    zh:'TapeOut 的故事：2026 年 8 月 15 日 — Blonskr 做出 4 位链上 CPU Behemoth。随后 TapeOut 协议和 $BEM 上线（8 月 21 日）。10–12 月：X Layer × TapeOut Accelerate 黑客松（100,000 USDT）。2026 年 12 月：TapeGit、TapeAI、Fab X 到来；节日赠礼奖池增至 405 BEM。完整时间线：点击首页的“TapeOut History”按钮。'}},
 {p:62,k:['blonskr','founder','who made','প্রতিষ্ঠাতা','创始人'],
- a:{en:'👨‍💻 Blonskr is TapeOut\'s young founder — a school-age coder who built Behemoth (4-bit on-chain CPU) and then the TapeOut protocol in Aug 2026. Follow @Blonskr on X; official site: https://tapeout.net',
-    bn:'👨‍💻 Blonskr হলো TapeOut-এর তরুণ প্রতিষ্ঠাতা — স্কুল-বয়সী coder, 2026-এর আগস্টে Behemoth (4-bit on-chain CPU) আর তারপর TapeOut protocol বানায়। X-এ @Blonskr follow করো; official site: https://tapeout.net',
-    zh:'👨‍💻 Blonskr 是 TapeOut 的年轻创始人 — 一名学生程序员，2026 年 8 月先做出 Behemoth（4 位链上 CPU），随后创立 TapeOut 协议。在 X 上关注 @Blonskr；官网：https://tapeout.net'}},
+ a:{en:'Blonskr is TapeOut\'s young founder — a school-age coder who built Behemoth (4-bit on-chain CPU) and then the TapeOut protocol in Aug 2026. Follow @Blonskr on X; official site: https://tapeout.net',
+    bn:'Blonskr হলো TapeOut-এর তরুণ প্রতিষ্ঠাতা — স্কুল-বয়সী coder, 2026-এর আগস্টে Behemoth (4-bit on-chain CPU) আর তারপর TapeOut protocol বানায়। X-এ @Blonskr follow করো; official site: https://tapeout.net',
+    zh:'Blonskr 是 TapeOut 的年轻创始人 — 一名学生程序员，2026 年 8 月先做出 Behemoth（4 位链上 CPU），随后创立 TapeOut 协议。在 X 上关注 @Blonskr；官网：https://tapeout.net'}},
 {p:60,k:['redwanul','telegram','contact','social','যোগাযোগ','联系'],
- a:{en:'🙋 This toolkit is built by Redwanul.\nX: https://x.com/RedwanulWeb3\nTelegram: https://t.me/redwanul777',
-    bn:'🙋 এই toolkit তৈরি করেছেন Redwanul।\nX: https://x.com/RedwanulWeb3\nTelegram: https://t.me/redwanul777',
-    zh:'🙋 本工具包由 Redwanul 制作。\nX: https://x.com/RedwanulWeb3\nTelegram: https://t.me/redwanul777'}},
+ a:{en:'This toolkit is built by Redwanul.\nX: https://x.com/RedwanulWeb3\nTelegram: https://t.me/redwanul777',
+    bn:'এই toolkit তৈরি করেছেন Redwanul।\nX: https://x.com/RedwanulWeb3\nTelegram: https://t.me/redwanul777',
+    zh:'本工具包由 Redwanul 制作。\nX: https://x.com/RedwanulWeb3\nTelegram: https://t.me/redwanul777'}},
 {p:58,k:['glossary','word','meaning','শব্দকোষ','术语'],
- a:{en:'📖 The Glossary in Tools explains 44 crypto words simply — searchable, in English, Bangla and Chinese. Try searching "nand", "seed" or "bem".',
-    bn:'📖 Tools-এর Glossary-তে 44টি crypto শব্দ সহজভাবে বোঝানো আছে — খোঁজা যায়, English, বাংলা আর Chinese-এ। "nand", "seed" বা "bem" লিখে খুঁজে দেখো।',
-    zh:'📖 工具里的术语表用简单的话讲解 44 个加密术语 — 可搜索，有英文、孟加拉文和中文。试着搜索“nand”“seed”或“bem”。'}},
+ a:{en:'The Glossary in Tools explains 44 crypto words simply — searchable, in English, Bangla and Chinese. Try searching "nand", "seed" or "bem".',
+    bn:'Tools-এর Glossary-তে 44টি crypto শব্দ সহজভাবে বোঝানো আছে — খোঁজা যায়, English, বাংলা আর Chinese-এ। "nand", "seed" বা "bem" লিখে খুঁজে দেখো।',
+    zh:'工具里的术语表用简单的话讲解 44 个加密术语 — 可搜索，有英文、孟加拉文和中文。试着搜索“nand”“seed”或“bem”。'}},
 {p:50,k:['tapeout','টেপআউট'],
  a:{en:'⬢ TapeOut is an on-chain circuit design protocol. You do not buy a mining machine — you design one from NAND (thinking) and LATCH (remembering) blocks. Taping out burns the components and mints a Circuit NFT that mines $BEM under Proof of Design. Official site: https://tapeout.net',
     bn:'⬢ TapeOut হলো on-chain circuit design protocol। তুমি mining machine কেনো না — NAND (চিন্তা) আর LATCH (মনে রাখা) block দিয়ে নিজে design করো। Tape out করলে component burn হয়ে Circuit NFT তৈরি হয়, সেটা Proof of Design-এ $BEM mine করে। Official site: https://tapeout.net',
     zh:'⬢ TapeOut 是链上电路设计协议。你不买矿机 — 你用 NAND（思考）和 LATCH（记忆）模块亲自设计。流片会销毁组件并铸造 Circuit NFT，它通过设计证明挖 $BEM。官网：https://tapeout.net'}},
 {p:40,k:['hello','hi','hey','হ্যালো','সালাম','你好'],
- a:{en:'Hello! 👋 Ask me about TapeOut, $BEM, campaigns, or scam safety.',
-    bn:'হ্যালো! 👋 TapeOut, $BEM, campaign বা scam safety নিয়ে জিজ্ঞেস করো।',
-    zh:'你好！👋 可以问我 TapeOut、$BEM、活动或防诈骗。'}},
+ a:{en:'Hello! Ask me about TapeOut, $BEM, campaigns, or scam safety.',
+    bn:'হ্যালো! TapeOut, $BEM, campaign বা scam safety নিয়ে জিজ্ঞেস করো।',
+    zh:'你好！可以问我 TapeOut、$BEM、活动或防诈骗。'}},
 {p:38,k:['thank','ধন্যবাদ','谢谢'],
  a:{en:'You are welcome! Design is asset. ⬢',bn:'স্বাগতম! Design is asset. ⬢',zh:'不客气！设计即资产。⬢'}}];
 function tapeAiAnswer(q){
@@ -2351,25 +2356,46 @@ en:{start:'▶ Start',restart:'↻ Play again',score:'Score',coins:'$BEM coins',
  runReady:'Tap Start — Ryan runs, you steer!',runOver:(s,c)=>'Crash! Score '+s+' · '+c+' $BEM collected.',
  fightReady:'Tap Start — you are Ryan. Beat Blonskr!',fightWin:'Ryan wins the match!',fightLose:'Blonskr wins the match. Try again!',
  roundWin:n=>'Ryan takes round '+n+'!',roundLose:n=>'Blonskr takes round '+n+'!',fight:'FIGHT!',
- crReady:'Tap Start, then set the gates to hit the target output.',crTarget:'Target output Y =',crGood:p=>'✅ Taped out! +'+p+' points',crBad:'❌ Wrong output — minus 5 seconds!',crOver:s=>'⏰ Time up! Final score '+s,crHint:'Hint: one gate is now correct.',
+ crReady:'Tap Start, then set the gates to hit the target output.',crTarget:'Target output Y =',crGood:p=>'✓ Taped out! +'+p+' points',crBad:'✕ Wrong output — minus 5 seconds!',crOver:s=>'◷ Time up! Final score '+s,crHint:'Hint: one gate is now correct.',
  minerReady:'Tap the chip to mine $BEM!',prestige:(n,m)=>'⚡ Tape Out prestige ('+n+') · bonus ×'+m,prestigeNeed:n=>'⚡ Tape Out prestige needs '+n+' lifetime $BEM',
- perTap:'Per tap',perSec:'Per second',owned:'owned',level:'Level',time:'Time',pause:'⏸ Pause',resume:'▶ Resume',combo:'COMBO',go:'GO!',roundTxt:n=>'ROUND '+n,blast:'⚡ TAPEOUT BLAST!'},
+ perTap:'Per tap',perSec:'Per second',owned:'owned',level:'Level',time:'Time',pause:'❚❚ Pause',resume:'▶ Resume',combo:'COMBO',go:'GO!',roundTxt:n=>'ROUND '+n,blast:'⚡ TAPEOUT BLAST!'},
 bn:{start:'▶ শুরু করো',restart:'↻ আবার খেলো',score:'স্কোর',coins:'$BEM কয়েন',best:'সেরা',round:'রাউন্ড',
  runReady:'Start চাপো — Ryan দৌড়াবে, তুমি চালাবে!',runOver:(s,c)=>'ধাক্কা! স্কোর '+s+' · '+c+' $BEM সংগ্রহ।',
  fightReady:'Start চাপো — তুমি Ryan। Blonskr-কে হারাও!',fightWin:'Ryan ম্যাচ জিতেছে!',fightLose:'Blonskr ম্যাচ জিতেছে। আবার চেষ্টা করো!',
  roundWin:n=>'Ryan রাউন্ড '+n+' জিতেছে!',roundLose:n=>'Blonskr রাউন্ড '+n+' জিতেছে!',fight:'লড়াই শুরু!',
- crReady:'Start চাপো, তারপর গেট সাজিয়ে target output মেলাও।',crTarget:'Target output Y =',crGood:p=>'✅ Tape out হয়েছে! +'+p+' পয়েন্ট',crBad:'❌ ভুল output — ৫ সেকেন্ড কাটা!',crOver:s=>'⏰ সময় শেষ! চূড়ান্ত স্কোর '+s,crHint:'Hint: একটি গেট এখন ঠিক আছে।',
+ crReady:'Start চাপো, তারপর গেট সাজিয়ে target output মেলাও।',crTarget:'Target output Y =',crGood:p=>'✓ Tape out হয়েছে! +'+p+' পয়েন্ট',crBad:'✕ ভুল output — ৫ সেকেন্ড কাটা!',crOver:s=>'◷ সময় শেষ! চূড়ান্ত স্কোর '+s,crHint:'Hint: একটি গেট এখন ঠিক আছে।',
  minerReady:'$BEM মাইন করতে চিপে ট্যাপ করো!',prestige:(n,m)=>'⚡ Tape Out prestige ('+n+') · বোনাস ×'+m,prestigeNeed:n=>'⚡ Tape Out prestige-এর জন্য মোট '+n+' $BEM লাগবে',
- perTap:'প্রতি ট্যাপে',perSec:'প্রতি সেকেন্ডে',owned:'আছে',level:'লেভেল',time:'সময়',pause:'⏸ থামাও',resume:'▶ চালাও',combo:'কম্বো',go:'যাও!',roundTxt:n=>'রাউন্ড '+n,blast:'⚡ TAPEOUT BLAST!'},
+ perTap:'প্রতি ট্যাপে',perSec:'প্রতি সেকেন্ডে',owned:'আছে',level:'লেভেল',time:'সময়',pause:'❚❚ থামাও',resume:'▶ চালাও',combo:'কম্বো',go:'যাও!',roundTxt:n=>'রাউন্ড '+n,blast:'⚡ TAPEOUT BLAST!'},
 zh:{start:'▶ 开始',restart:'↻ 再来一局',score:'分数',coins:'$BEM 金币',best:'最佳',round:'回合',
  runReady:'点开始 — Ryan 奔跑，你来操控！',runOver:(s,c)=>'撞上了！分数 '+s+' · 收集了 '+c+' $BEM。',
  fightReady:'点开始 — 你是 Ryan，打败 Blonskr！',fightWin:'Ryan 赢得了比赛！',fightLose:'Blonskr 赢了，再试一次！',
  roundWin:n=>'Ryan 赢下第 '+n+' 回合！',roundLose:n=>'Blonskr 赢下第 '+n+' 回合！',fight:'开打！',
- crReady:'点开始，然后设置逻辑门让输出等于目标。',crTarget:'目标输出 Y =',crGood:p=>'✅ 流片成功！+'+p+' 分',crBad:'❌ 输出错误 — 扣 5 秒！',crOver:s=>'⏰ 时间到！最终分数 '+s,crHint:'提示：已有一个门设置正确。',
+ crReady:'点开始，然后设置逻辑门让输出等于目标。',crTarget:'目标输出 Y =',crGood:p=>'✓ 流片成功！+'+p+' 分',crBad:'✕ 输出错误 — 扣 5 秒！',crOver:s=>'◷ 时间到！最终分数 '+s,crHint:'提示：已有一个门设置正确。',
  minerReady:'点击芯片挖 $BEM！',prestige:(n,m)=>'⚡ 流片声望 ('+n+') · 加成 ×'+m,prestigeNeed:n=>'⚡ 流片声望需要累计 '+n+' $BEM',
- perTap:'每次点击',perSec:'每秒',owned:'已拥有',level:'关卡',time:'时间',pause:'⏸ 暂停',resume:'▶ 继续',combo:'连击',go:'出发!',roundTxt:n=>'第 '+n+' 回合',blast:'⚡ TAPEOUT BLAST!'}};
+ perTap:'每次点击',perSec:'每秒',owned:'已拥有',level:'关卡',time:'时间',pause:'❚❚ 暂停',resume:'▶ 继续',combo:'连击',go:'出发!',roundTxt:n=>'第 '+n+' 回合',blast:'⚡ TAPEOUT BLAST!'}};
 function G(){return GL[LANG]||GL.en;}
 function $(id){return document.getElementById(id);}
+/* Adaptive quality: GQ=1 full effects, GQ=0.5 on slow phones (fewer
+   particles, no shadowBlur glow, fewer background details). Frame time
+   is measured in each game loop; quality drops if frames stay slow and
+   recovers when they are fast again. Canvas backing stores are fixed
+   (360px wide) so devicePixelRatio never inflates fill cost. */
+let GQ=1,_perfLast=0,_perfAvg=16,_perfCool=0;
+function perfTick(ts){
+  if(!ts)return;
+  if(_perfLast){const dt=ts-_perfLast;
+    if(dt>0&&dt<250)_perfAvg=_perfAvg*0.92+dt*0.08;}
+  _perfLast=ts;
+  if(--_perfCool>0)return;
+  if(GQ===1&&_perfAvg>26){GQ=0.5;_perfCool=240;}
+  else if(GQ<1&&_perfAvg<15){GQ=1;_perfCool=240;}
+}
+function sh(c,blur){c.shadowBlur=GQ<1?0:blur;}
+const _ctxCache={};
+function gctx(id){return _ctxCache[id]||(_ctxCache[id]=$(id).getContext('2d'));}
+/* Cached static gradients (created once, not per frame) */
+const _gradCache={};
+function grad(key,make){return _gradCache[key]||(_gradCache[key]=make());}
 function rr(c,x,y,w,h,r){c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath();}
 function bowtie(c,x,y,s,col){c.save();c.translate(x,y);c.scale(s/100,s/100);c.fillStyle=col;
  c.beginPath();c.moveTo(-42,-36);c.lineTo(0,-8);c.lineTo(0,8);c.lineTo(-42,36);c.closePath();c.fill();
@@ -2384,9 +2410,9 @@ const PIC_RYAN=new Image();PIC_RYAN.src='assets/people/bitcoin2themars.jpg';
 const PIC_BLON=new Image();PIC_BLON.src='assets/people/Blonskr.jpg';
 function drawHeadPic(c,img,cx,cy,r,ring){
  c.save();
- c.shadowColor='rgba(0,0,0,.55)';c.shadowBlur=10;c.shadowOffsetY=3;
+ c.shadowColor='rgba(0,0,0,.55)';sh(c,10);c.shadowOffsetY=3;
  c.beginPath();c.arc(cx,cy,r,0,7);c.fillStyle='#0b1120';c.fill();
- c.shadowBlur=0;c.shadowOffsetY=0;
+ sh(c,0);c.shadowOffsetY=0;
  if(img&&img.complete&&img.naturalWidth>0){
    c.save();c.beginPath();c.arc(cx,cy,r,0,7);c.clip();
    const iw=img.naturalWidth,ih=img.naturalHeight,side=Math.min(iw,ih);
@@ -2412,11 +2438,10 @@ function drawRyan(c,x,y,s,dir,pose){
  c.beginPath();c.ellipse(kick?54:-sw,-2,10,5,0,0,7);c.fill();
  c.beginPath();c.ellipse(sw,-2,10,5,0,0,7);c.fill();
  /* torso: black TapeOut tee */
- const tg=c.createLinearGradient(0,-92,0,-42);tg.addColorStop(0,'#7f1d1d');tg.addColorStop(1,'#450a0a');c.fillStyle=tg;rr(c,-17,-92,34,50,10);c.fill();c.strokeStyle='rgba(247,201,72,.65)';c.lineWidth=1.6;rr(c,-17,-92,34,50,10);c.stroke();
+ c.fillStyle='#651414';rr(c,-17,-92,34,50,10);c.fill();c.strokeStyle='rgba(247,201,72,.65)';c.lineWidth=1.6;rr(c,-17,-92,34,50,10);c.stroke();
  bowtie(c,0,-66,26,'#f7c948');
  /* arms (rainbow skin) */
- const grad=c.createLinearGradient(-20,-110,20,-40);
- grad.addColorStop(0,'#991b1b');grad.addColorStop(.6,'#7f1d1d');grad.addColorStop(1,'#b45309');
+ const grad='#8a1c1c';
  c.strokeStyle=grad;c.lineWidth=11;
  const punch=pose.punch||0;
  if(pose.block){c.beginPath();c.moveTo(10,-84);c.lineTo(24,-70);c.lineTo(24,-52);c.stroke();}
@@ -2439,9 +2464,7 @@ function drawBlonskr(c,x,y,s,dir,pose){
  c.beginPath();c.ellipse(kick?54:-sw,-2,10,5,0,0,7);c.fill();
  c.beginPath();c.ellipse(sw,-2,10,5,0,0,7);c.fill();
  /* hooded robe torso */
- const rg=c.createLinearGradient(0,-100,0,-40);
- rg.addColorStop(0,'#1e3a5f');rg.addColorStop(1,'#0b1e3a');
- c.fillStyle=rg;rr(c,-18,-94,36,52,12);c.fill();
+ c.fillStyle='#16304f';rr(c,-18,-94,36,52,12);c.fill();
  c.strokeStyle='#f97316';c.lineWidth=3;
  c.beginPath();c.moveTo(0,-94);c.lineTo(0,-44);c.stroke();
  bowtie(c,0,-68,24,'#fb923c');
@@ -2460,7 +2483,10 @@ function drawBlonskr(c,x,y,s,dir,pose){
 const RUN={on:false,raf:0,lane:1,x:180,jump:0,jv:0,duck:0,dist:0,score:0,coins:0,combo:0,mult:1,
  speed:5,obs:[],parts:[],floats:[],spawn:0,t:0,over:false,count:0,paused:false,lean:0,shake:0};
 function runBest(){try{return +localStorage.getItem('rw-run-best')||0;}catch(e){return 0;}}
-function runHud(){$('runScore').textContent=Math.floor(RUN.score);
+let _runHudKey='';
+function runHud(){const key=Math.floor(RUN.score)+'|'+RUN.coins;
+ if(key===_runHudKey)return;_runHudKey=key;
+ $('runScore').textContent=Math.floor(RUN.score);
  $('runCoins').textContent=RUN.coins;$('runBest').textContent=runBest();}
 function runStart(){RUN.on=true;RUN.over=false;RUN.paused=false;RUN.lane=1;RUN.x=180;RUN.jump=0;RUN.jv=0;RUN.duck=0;
  RUN.dist=0;RUN.score=0;RUN.coins=0;RUN.combo=0;RUN.mult=1;RUN.speed=5;RUN.spawn=110;RUN.count=150;RUN.parts=[];RUN.floats=[];
@@ -2473,16 +2499,21 @@ function runJump(){if(RUN.on&&!RUN.paused&&RUN.count<=0&&RUN.jump<=0){RUN.jv=13.
 function runDuck(){if(RUN.on&&!RUN.paused&&RUN.count<=0){RUN.duck=26;if(RUN.jump>0)RUN.jv=Math.min(RUN.jv,-9);}}
 function runPause(){if(!RUN.on)return;RUN.paused=!RUN.paused;
  $('runPauseBtn').textContent=RUN.paused?G().resume:G().pause;
- if(RUN.paused)drawRun($('runCanvas').getContext('2d'),360,480);
+ if(RUN.paused)drawRun(gctx('runCanvas'),360,480);
  else{cancelAnimationFrame(RUN.raf);runLoop();}}
 function runStop(){RUN.on=false;RUN.paused=false;cancelAnimationFrame(RUN.raf);}
-function runBurst(x,y,col,n){for(let i=0;i<(n||14);i++)RUN.parts.push({x:x,y:y,
- vx:(Math.random()-0.5)*7,vy:-Math.random()*6-1,life:26+Math.random()*18,col:col,r:2+Math.random()*3});}
-function runLoop(){
+function runBurst(x,y,col,n){n=Math.round((n||14)*GQ);
+ for(let i=0;i<n;i++)RUN.parts.push({x:x,y:y,
+ vx:(Math.random()-0.5)*7,vy:-Math.random()*6-1,life:26+Math.random()*18,col:col,r:2+Math.random()*3});
+ if(RUN.parts.length>90)RUN.parts.splice(0,RUN.parts.length-90);}
+const RUN_LANES=[86,180,274];
+const RUN_SIGNS=['茶','酒','店','龙','市','麺','福','夜','币','跑'];
+function runLoop(ts){
  if(!RUN.on||RUN.paused)return;
- const c=$('runCanvas').getContext('2d'),W=360,H=480;
+ perfTick(ts);
+ const c=gctx('runCanvas'),W=360,H=480;
  RUN.t++;
- const laneX=[86,180,274];
+ const laneX=RUN_LANES;
  if(RUN.count>0){RUN.count--;drawRun(c,W,H);runHud();RUN.raf=requestAnimationFrame(runLoop);return;}
  RUN.dist+=RUN.speed*0.16;RUN.score+=RUN.speed*0.16*RUN.mult;
  RUN.speed=Math.min(12,5+RUN.dist/240);
@@ -2498,7 +2529,7 @@ function runLoop(){
      RUN.obs.push({lane:lane,z:0,kind:kind,hit:false});
      if(Math.random()<0.4)RUN.obs.push({lane:(lane+1+Math.floor(Math.random()*2))%3,z:-30,kind:'coin',hit:false});}}
  for(const o of RUN.obs)o.z+=RUN.speed*2.15;
- RUN.obs=RUN.obs.filter(o=>o.z<570);
+ if(RUN.obs.length&&RUN.obs[RUN.obs.length-1].z>=570)RUN.obs=RUN.obs.filter(o=>o.z<570);
  for(const o of RUN.obs){
    if(o.hit||o.z<448||o.z>516)continue;
    if(Math.abs(laneX[o.lane]-RUN.x)>46)continue;
@@ -2514,8 +2545,8 @@ function runLoop(){
        $('runStatus').textContent=G().runOver(sc,RUN.coins);runHud();drawRun(c,W,H);return;}
      o.hit=true;RUN.score+=25*RUN.mult;}
  }
- RUN.parts=RUN.parts.filter(pt=>pt.life>0);
- for(const pt of RUN.parts){pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=0.35;pt.life--;}
+ for(let i=RUN.parts.length-1;i>=0;i--){const pt=RUN.parts[i];
+   pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=0.35;if(--pt.life<=0)RUN.parts.splice(i,1);}
  RUN.floats=RUN.floats.filter(f=>f.life>0);
  for(const f of RUN.floats){f.y-=1.1;f.life--;}
  drawRun(c,W,H);runHud();
@@ -2525,15 +2556,15 @@ function drawRun(c,W,H){
  c.save();
  if(RUN.shake>0){c.translate((Math.random()-0.5)*RUN.shake,(Math.random()-0.5)*RUN.shake);RUN.shake--;}
  const horizon=296;
- const sky=c.createLinearGradient(0,0,0,H);
- sky.addColorStop(0,'#17123d');sky.addColorStop(.4,'#6d2447');sky.addColorStop(.6,'#e8833a');sky.addColorStop(.615,'#141021');sky.addColorStop(1,'#070b18');
- c.fillStyle=sky;c.fillRect(-16,-16,W+32,H+32);
+ c.fillStyle=grad('runSky',()=>{const g=gctx('runCanvas').createLinearGradient(0,0,0,480);
+   g.addColorStop(0,'#17123d');g.addColorStop(.4,'#6d2447');g.addColorStop(.6,'#e8833a');
+   g.addColorStop(.615,'#141021');g.addColorStop(1,'#070b18');return g;});c.fillRect(-16,-16,W+32,H+32);
  /* stars + moon */
  c.fillStyle='rgba(255,255,255,.75)';
- for(let i=0;i<36;i++){const sx=(i*97)%W,sy=(i*53)%170;if((i+Math.floor(RUN.t/30))%5)c.fillRect(sx,sy,1.6,1.6);}
- const mg=c.createRadialGradient(292,80,6,292,80,58);
- mg.addColorStop(0,'rgba(253,230,138,.95)');mg.addColorStop(.45,'rgba(253,230,138,.35)');mg.addColorStop(1,'rgba(253,230,138,0)');
- c.fillStyle=mg;c.beginPath();c.arc(292,80,58,0,7);c.fill();
+ for(let i=0;i<(GQ<1?16:36);i++){const sx=(i*97)%W,sy=(i*53)%170;if((i+Math.floor(RUN.t/30))%5)c.fillRect(sx,sy,1.6,1.6);}
+ c.fillStyle=grad('runMoon',()=>{const g=gctx('runCanvas').createRadialGradient(292,80,6,292,80,58);
+   g.addColorStop(0,'rgba(253,230,138,.95)');g.addColorStop(.45,'rgba(253,230,138,.35)');
+   g.addColorStop(1,'rgba(253,230,138,0)');return g;});c.beginPath();c.arc(292,80,58,0,7);c.fill();
  c.fillStyle='#fde68a';c.beginPath();c.arc(292,80,25,0,7);c.fill();
  /* far skyline parallax (slow) */
  c.fillStyle='#20173a';
@@ -2551,13 +2582,12 @@ function drawRun(c,W,H){
    c.beginPath();c.moveTo(px-w/2-9,y);c.quadraticCurveTo(px,y-17,px+w/2+9,y);c.lineTo(px+w/2-6,y+6);c.lineTo(px-w/2+6,y+6);c.closePath();c.fill();
    c.fillRect(px-w/2+8,y+6,w-16,27);}}
  /* road perspective */
- const road=c.createLinearGradient(0,horizon,0,H);
- road.addColorStop(0,'#2b3350');road.addColorStop(1,'#11182e');
- c.fillStyle=road;c.beginPath();c.moveTo(126,horizon);c.lineTo(234,horizon);c.lineTo(362,H);c.lineTo(-2,H);c.closePath();c.fill();
+ c.fillStyle=grad('runRoad',()=>{const g=gctx('runCanvas').createLinearGradient(0,296,0,480);
+   g.addColorStop(0,'#2b3350');g.addColorStop(1,'#11182e');return g;});c.beginPath();c.moveTo(126,horizon);c.lineTo(234,horizon);c.lineTo(362,H);c.lineTo(-2,H);c.closePath();c.fill();
  /* glowing road edges */
- c.strokeStyle='rgba(0,230,163,.8)';c.lineWidth=3;c.shadowColor='#00e6a3';c.shadowBlur=8;
+ c.strokeStyle='rgba(0,230,163,.8)';c.lineWidth=3;c.shadowColor='#00e6a3';sh(c,8);
  c.beginPath();c.moveTo(126,horizon);c.lineTo(-2,H);c.moveTo(234,horizon);c.lineTo(362,H);c.stroke();
- c.shadowBlur=0;
+ sh(c,0);
  /* lane lines + moving dashes */
  c.strokeStyle='rgba(247,201,72,.55)';c.lineWidth=2.5;
  for(const lx of[0.333,0.666]){c.beginPath();c.moveTo(126+108*lx,horizon);c.lineTo(-2+364*lx,H);c.stroke();}
@@ -2566,14 +2596,11 @@ function drawRun(c,W,H){
    for(const lx of[0.166,0.5,0.833]){const x=126+108*lx+( -2+364*lx-(126+108*lx))*p;
      c.fillRect(x-w/2,y,w,4+p*15);}}
  /* side buildings + lanterns + neon signs (fast parallax) */
- const signs=['茶','酒','店','龙','市','麺','福','夜','币','跑'];
- for(let side=0;side<2;side++)for(let i=0;i<5;i++){
+ for(let side=0;side<2;side++)for(let i=0;i<(GQ<1?3:5);i++){
    const z=((i*152+RUN.dist*8)%760),p=z/760;
    const y=horizon+p*p*(H-horizon),sc=0.22+p*1.6;
    const bx=side?W-6-60*sc:6,bw=60*sc,bh=126*sc;
-   const bg=c.createLinearGradient(bx,y-bh,bx,y);
-   bg.addColorStop(0,side?'#3a2a58':'#463064');bg.addColorStop(1,'#1a1230');
-   c.fillStyle=bg;c.fillRect(bx,y-bh,bw,bh);
+   c.fillStyle=side?'#2c2145':'#352650';c.fillRect(bx,y-bh,bw,bh);
    c.fillStyle='#8c1d2f';c.beginPath();
    c.moveTo(bx-9*sc,y-bh);c.quadraticCurveTo(bx+bw/2,y-bh-24*sc,bx+bw+9*sc,y-bh);
    c.lineTo(bx+bw-4*sc,y-bh+8*sc);c.lineTo(bx+4*sc,y-bh+8*sc);c.closePath();c.fill();
@@ -2581,35 +2608,35 @@ function drawRun(c,W,H){
    for(let r2=0;r2<3;r2++)for(let col=0;col<2;col++)
      if((i+r2+col+side)%2===0)c.fillRect(bx+9*sc+col*27*sc,y-bh+17*sc+r2*31*sc,13*sc,17*sc);
    const sx=side?bx-17*sc:bx+bw+2*sc;
-   c.shadowColor=side?'#22d3ee':'#f472b6';c.shadowBlur=12*sc;
+   c.shadowColor=side?'#22d3ee':'#f472b6';sh(c,12*sc);
    c.fillStyle=side?'#0e7490':'#be185d';rr(c,sx,y-bh+8*sc,16*sc,48*sc,4*sc);c.fill();
-   c.shadowBlur=0;c.fillStyle='#fff';c.font='800 '+Math.max(7,14*sc)+'px "Noto Sans SC",sans-serif';c.textAlign='center';
-   c.fillText(signs[(i+side*4)%signs.length],sx+8*sc,y-bh+28*sc);
-   c.fillText(signs[(i+side*4+3)%signs.length],sx+8*sc,y-bh+48*sc);
+   sh(c,0);c.fillStyle='#fff';c.font='800 '+Math.max(7,14*sc)+'px "Noto Sans SC",sans-serif';c.textAlign='center';
+   c.fillText(RUN_SIGNS[(i+side*4)%RUN_SIGNS.length],sx+8*sc,y-bh+28*sc);
+   c.fillText(RUN_SIGNS[(i+side*4+3)%RUN_SIGNS.length],sx+8*sc,y-bh+48*sc);
    const lx2=side?bx-28*sc:bx+bw+28*sc,ly=y-bh+34*sc+Math.sin(RUN.t/8+i*1.7)*2.5;
    c.strokeStyle='rgba(255,255,255,.5)';c.lineWidth=1;
    c.beginPath();c.moveTo(lx2,ly-18*sc);c.lineTo(lx2,ly-9*sc);c.stroke();
-   const lg=c.createRadialGradient(lx2,ly,1,lx2,ly,16*sc);
-   lg.addColorStop(0,'rgba(254,240,138,.95)');lg.addColorStop(.5,'rgba(239,68,68,.85)');lg.addColorStop(1,'rgba(239,68,68,0)');
-   c.fillStyle=lg;c.beginPath();c.ellipse(lx2,ly,11*sc,13*sc,0,0,7);c.fill();
+   c.fillStyle='rgba(239,68,68,.28)';c.beginPath();c.ellipse(lx2,ly,16*sc,18*sc,0,0,7);c.fill();
+   c.fillStyle='#dc2626';c.beginPath();c.ellipse(lx2,ly,11*sc,13*sc,0,0,7);c.fill();
+   c.fillStyle='rgba(254,240,138,.9)';c.beginPath();c.ellipse(lx2,ly,5*sc,7*sc,0,0,7);c.fill();
  }
  /* speed lines */
- if(RUN.on&&RUN.speed>8.5){c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=2;
+ if(GQ===1&&RUN.on&&RUN.speed>8.5){c.strokeStyle='rgba(255,255,255,.28)';c.lineWidth=2;
    for(let i=0;i<10;i++){const sx2=(i*73+RUN.t*23)%W,sy2=(i*97+RUN.t*31)%H;
      c.beginPath();c.moveTo(sx2,sy2);c.lineTo(sx2+(sx2<W/2?-14:14),sy2+44);c.stroke();}}
  /* obstacles + coins far to near */
- const laneX=[86,180,274];
- const sorted=[...RUN.obs].sort((a,b)=>a.z-b.z);
- for(const o of sorted){
+ const laneX=RUN_LANES;
+ RUN.obs.sort((a,b)=>a.z-b.z);
+ for(const o of RUN.obs){
    if(o.hit||o.z<-60)continue;
    const p=Math.max(0,o.z)/540,y=horizon+p*p*(H-horizon)+8,sc=0.22+p*1.35;
    const x=180+(laneX[o.lane]-180)*p;
    c.fillStyle='rgba(0,0,0,.4)';c.beginPath();c.ellipse(x,y+2,30*sc,6*sc,0,0,7);c.fill();
    if(o.kind==='coin'){
      const spin=Math.abs(Math.cos(RUN.t/7+o.z/46)),bob=Math.sin(RUN.t/6+o.z/40)*3*sc;
-     c.shadowColor='#f7c948';c.shadowBlur=14*sc;
+     c.shadowColor='#f7c948';sh(c,14*sc);
      c.fillStyle='#f7c948';c.beginPath();c.ellipse(x,y-36*sc+bob,Math.max(3,16*sc*spin),16*sc,0,0,7);c.fill();
-     c.shadowBlur=0;c.strokeStyle='#b45309';c.lineWidth=2.5*sc;c.stroke();
+     sh(c,0);c.strokeStyle='#b45309';c.lineWidth=2.5*sc;c.stroke();
      if(spin>0.45){c.fillStyle='#92400e';c.font='800 '+Math.max(6,10*sc)+'px Sora,sans-serif';c.textAlign='center';
        c.fillText('BEM',x,y-32*sc+bob);}
    }else if(o.kind==='barrier'){
@@ -2624,17 +2651,15 @@ function drawRun(c,W,H){
    }else if(o.kind==='sign'){
      c.strokeStyle='#475569';c.lineWidth=5*sc;
      c.beginPath();c.moveTo(x-38*sc,y);c.lineTo(x-38*sc,y-118*sc);c.moveTo(x+38*sc,y);c.lineTo(x+38*sc,y-118*sc);c.stroke();
-     c.shadowColor='#f472b6';c.shadowBlur=14*sc;
-     c.fillStyle='#831843';rr(c,x-42*sc,y-122*sc,84*sc,44*sc,8*sc);c.fill();c.shadowBlur=0;
+     c.shadowColor='#f472b6';sh(c,14*sc);
+     c.fillStyle='#831843';rr(c,x-42*sc,y-122*sc,84*sc,44*sc,8*sc);c.fill();sh(c,0);
      c.strokeStyle='#f472b6';c.lineWidth=2.5*sc;rr(c,x-42*sc,y-122*sc,84*sc,44*sc,8*sc);c.stroke();
      c.fillStyle='#fff';c.font='800 '+Math.max(8,20*sc)+'px "Noto Sans SC",sans-serif';c.textAlign='center';
      c.fillText('低头!',x,y-92*sc);
      c.fillStyle='#fbbf24';c.font='800 '+Math.max(7,13*sc)+'px Sora,sans-serif';
      c.fillText('▼ SLIDE ▼',x,y-68*sc);
    }else{ /* crate: must change lane */
-     const cg=c.createLinearGradient(x,y-104*sc,x,y);
-     cg.addColorStop(0,'#92600f');cg.addColorStop(1,'#5b3a08');
-     c.fillStyle=cg;rr(c,x-38*sc,y-104*sc,76*sc,104*sc,6*sc);c.fill();
+     c.fillStyle='#7a5010';rr(c,x-38*sc,y-104*sc,76*sc,104*sc,6*sc);c.fill();
      c.strokeStyle='#3f2703';c.lineWidth=3*sc;rr(c,x-38*sc,y-104*sc,76*sc,104*sc,6*sc);c.stroke();
      c.beginPath();c.moveTo(x-38*sc,y-104*sc);c.lineTo(x+38*sc,y);c.moveTo(x+38*sc,y-104*sc);c.lineTo(x-38*sc,y);c.stroke();
      bowtie(c,x,y-52*sc,44*sc,'rgba(247,201,72,.9)');
@@ -2675,7 +2700,7 @@ function drawRun(c,W,H){
    c.fillText('Ryan BEM Run',W/2,196);}
  if(RUN.paused){c.fillStyle='rgba(5,8,18,.55)';c.fillRect(0,0,W,H);
    c.fillStyle='#fff';c.font='800 34px Sora,sans-serif';c.textAlign='center';
-   c.fillText('⏸',W/2,238);}
+   c.fillText('❚❚',W/2,238);}
  if(!RUN.on&&!RUN.over){c.fillStyle='rgba(5,8,18,.45)';c.fillRect(0,0,W,H);
    c.fillStyle='#fff';c.font='800 27px Sora,sans-serif';c.textAlign='center';c.fillText('Ryan BEM Run',W/2,204);
    c.font='700 14px Sora,sans-serif';c.fillText('Collect $BEM · jump 止 · slide 低头 · dodge crates',W/2,234);}
@@ -2696,7 +2721,7 @@ function drawRun(c,W,H){
 function runIdle(){RUN.on=false;RUN.over=false;RUN.paused=false;RUN.count=0;RUN.combo=0;RUN.score=0;
  RUN.obs=[{lane:0,z:200,coin:true,kind:'coin'},{lane:2,z:330,coin:true,kind:'coin'},{lane:1,z:110,kind:'barrier'}];
  RUN.x=180;RUN.jump=0;RUN.duck=0;RUN.dist=0;RUN.coins=0;RUN.t=10;RUN.parts=[];RUN.floats=[];
- drawRun($('runCanvas').getContext('2d'),360,480);
+ drawRun(gctx('runCanvas'),360,480);
  $('runStatus').textContent=G().runReady;$('runStartBtn').textContent=G().start;
  $('runPauseBtn').textContent=G().pause;runHud();}
 (function(){const cv=$('runCanvas');let sx=0,sy=0;
@@ -2712,7 +2737,10 @@ const FIGHT={on:false,raf:0,t:0,round:1,wins:[0,0],banner:'',bannerT:0,keys:{},
  p:null,a:null,parts:[],floats:[],shake:0,comboP:0,comboA:0,comboT:0,blast:null,roundT:0};
 function fighter(x,dir){return{x:x,y:0,vy:0,hp:100,ghost:100,dir:dir,act:'idle',actT:0,cool:0,
  hurt:0,block:false,meter:0,walk:0,moving:false,flash:0};}
+let _fightHudKey='';
 function fightHud(){if(!FIGHT.p)return;
+ const key=Math.ceil(FIGHT.p.hp)+'|'+Math.ceil(FIGHT.a.hp)+'|'+FIGHT.round+'|'+(FIGHT.p.meter>=100?1:0);
+ if(key===_fightHudKey)return;_fightHudKey=key;
  $('fightHpP').textContent=Math.max(0,Math.ceil(FIGHT.p.hp));
  $('fightHpA').textContent=Math.max(0,Math.ceil(FIGHT.a.hp));
  $('fightRound').textContent=FIGHT.round;
@@ -2734,8 +2762,10 @@ function fightAct(act){const p=FIGHT.p;if(!FIGHT.on||!p||p.actT>0||FIGHT.bannerT
    FIGHT.blast={x:p.x+p.dir*40,y:196,dir:p.dir,from:'p',life:70};
    FIGHT.banner=G().blast;FIGHT.bannerT=42;FIGHT.shake=6;}
  else{p.act=act;p.actT=act==='punch'?13:17;p.didHit=false;}}
-function fightBurst(x,y,col,n,pow){for(let i=0;i<(n||16);i++)FIGHT.parts.push({x:x,y:y,
- vx:(Math.random()-0.5)*(pow||9),vy:-Math.random()*7,life:22+Math.random()*20,col:col,r:2+Math.random()*3.5});}
+function fightBurst(x,y,col,n,pow){n=Math.round((n||16)*GQ);
+ for(let i=0;i<n;i++)FIGHT.parts.push({x:x,y:y,
+ vx:(Math.random()-0.5)*(pow||9),vy:-Math.random()*7,life:22+Math.random()*20,col:col,r:2+Math.random()*3.5});
+ if(FIGHT.parts.length>110)FIGHT.parts.splice(0,FIGHT.parts.length-110);}
 function fightDamage(att,def,dmg,isPlayer){
  const blocked=def.block&&def.y<=0;
  const dealt=blocked?Math.ceil(dmg*0.15):dmg;
@@ -2783,9 +2813,10 @@ function fightStep(f){
  if(f.ghost>f.hp)f.ghost=Math.max(f.hp,f.ghost-0.35);
  if(f.vy!==0||f.y>0){f.y+=f.vy;f.vy-=0.8;if(f.y<=0){f.y=0;f.vy=0;}}
 }
-function fightLoop(){
+function fightLoop(ts){
  if(!FIGHT.on)return;
- const c=$('fightCanvas').getContext('2d');FIGHT.t++;
+ perfTick(ts);
+ const c=gctx('fightCanvas');FIGHT.t++;
  const p=FIGHT.p,a=FIGHT.a;
  if(FIGHT.bannerT>0){FIGHT.bannerT--;
    if(FIGHT.bannerT===35&&FIGHT.banner.indexOf('BLAST')<0)FIGHT.banner=G().fight;}
@@ -2820,14 +2851,16 @@ function fightLoop(){
      fightBurst((playerWon?a:p).x,190,'#f7c948',42,13);
      if(FIGHT.wins[0]>=2||FIGHT.wins[1]>=2){
        FIGHT.on=false;
+       if(playerWon){try{const b=+(localStorage.getItem('rw-fight-best')||0);
+         localStorage.setItem('rw-fight-best',b+1);}catch(e){}}
        $('fightStatus').textContent=playerWon?G().fightWin:G().fightLose;
        FIGHT.banner=playerWon?'RYAN':'BLONSKR';FIGHT.bannerT=999;
        drawFight(c);fightHud();return;}
      $('fightStatus').textContent=playerWon?G().roundWin(FIGHT.round):G().roundLose(FIGHT.round);
      FIGHT.round++;fightRound();}
  }
- FIGHT.parts=FIGHT.parts.filter(pt=>pt.life>0);
- for(const pt of FIGHT.parts){pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=0.38;pt.life--;}
+ for(let i=FIGHT.parts.length-1;i>=0;i--){const pt=FIGHT.parts[i];
+   pt.x+=pt.vx;pt.y+=pt.vy;pt.vy+=0.38;if(--pt.life<=0)FIGHT.parts.splice(i,1);}
  FIGHT.floats=FIGHT.floats.filter(f=>f.life>0);
  for(const f of FIGHT.floats){f.y-=1.15;f.life--;}
  drawFight(c);fightHud();
@@ -2845,12 +2878,12 @@ function drawFight(c){
  const W=360,H=320,ground=288;
  c.save();
  if(FIGHT.shake>0){c.translate((Math.random()-0.5)*FIGHT.shake,(Math.random()-0.5)*FIGHT.shake);FIGHT.shake--;}
- const sky=c.createLinearGradient(0,0,0,H);
- sky.addColorStop(0,'#241b5e');sky.addColorStop(.5,'#8e2a4e');sky.addColorStop(.76,'#e8833a');sky.addColorStop(.77,'#1c1430');sky.addColorStop(1,'#070b18');
- c.fillStyle=sky;c.fillRect(-16,-16,W+32,H+32);
- const mg=c.createRadialGradient(180,116,8,180,116,86);
- mg.addColorStop(0,'rgba(254,243,199,.95)');mg.addColorStop(.4,'rgba(254,243,199,.3)');mg.addColorStop(1,'rgba(254,243,199,0)');
- c.fillStyle=mg;c.beginPath();c.arc(180,116,86,0,7);c.fill();
+ c.fillStyle=grad('fightSky',()=>{const g=gctx('fightCanvas').createLinearGradient(0,0,0,320);
+   g.addColorStop(0,'#241b5e');g.addColorStop(.5,'#8e2a4e');g.addColorStop(.76,'#e8833a');
+   g.addColorStop(.77,'#1c1430');g.addColorStop(1,'#070b18');return g;});c.fillRect(-16,-16,W+32,H+32);
+ c.fillStyle=grad('fightMoon',()=>{const g=gctx('fightCanvas').createRadialGradient(180,116,8,180,116,86);
+   g.addColorStop(0,'rgba(254,243,199,.95)');g.addColorStop(.4,'rgba(254,243,199,.3)');
+   g.addColorStop(1,'rgba(254,243,199,0)');return g;});c.beginPath();c.arc(180,116,86,0,7);c.fill();
  c.fillStyle='#fef3c7';c.beginPath();c.arc(180,116,33,0,7);c.fill();
  /* parallax rooftops (two layers) */
  c.fillStyle='#2b1d4d';
@@ -2869,7 +2902,7 @@ function drawFight(c){
    c.fillStyle='#180f2e';}
  /* crowd silhouettes */
  c.fillStyle='rgba(5,4,14,.85)';
- for(let i=0;i<18;i++){const cx=8+i*20,cy=ground-4-Math.abs(Math.sin(FIGHT.t/7+i*1.3))*5;
+ for(let i=0;i<(GQ<1?10:18);i++){const cx=8+i*(GQ<1?36:20),cy=ground-4-Math.abs(Math.sin(FIGHT.t/7+i*1.3))*5;
    c.beginPath();c.arc(cx,cy-12,7,0,7);c.fill();c.fillRect(cx-8,cy-6,16,12);}
  /* swaying lantern strings */
  for(const[ly0,sag]of[[40,42],[66,30]]){
@@ -2877,17 +2910,17 @@ function drawFight(c){
    c.beginPath();c.moveTo(0,ly0);c.quadraticCurveTo(180,ly0+sag,360,ly0-4);c.stroke();
    for(let i=0;i<7;i++){const lx=26+i*52+Math.sin(FIGHT.t/16+i)*2.5,
        ly=ly0+Math.sin(i/6*Math.PI)*sag*0.55+8;
-     const lg=c.createRadialGradient(lx,ly,1,lx,ly,17);
-     lg.addColorStop(0,'rgba(254,240,138,.95)');
-     lg.addColorStop(.55,i%2?'rgba(239,68,68,.9)':'rgba(245,158,11,.9)');
-     lg.addColorStop(1,'rgba(239,68,68,0)');
-     c.fillStyle=lg;c.beginPath();c.ellipse(lx,ly,11,13,0,0,7);c.fill();}}
+     c.fillStyle=i%2?'rgba(239,68,68,.25)':'rgba(245,158,11,.25)';
+     c.beginPath();c.ellipse(lx,ly,16,18,0,0,7);c.fill();
+     c.fillStyle=i%2?'#dc2626':'#d97706';
+     c.beginPath();c.ellipse(lx,ly,11,13,0,0,7);c.fill();
+     c.fillStyle='rgba(254,240,138,.9)';
+     c.beginPath();c.ellipse(lx,ly,5,7,0,0,7);c.fill();}}
  /* arena floor */
- const fl=c.createLinearGradient(0,ground,0,H);
- fl.addColorStop(0,'#33235c');fl.addColorStop(1,'#120b26');
- c.fillStyle=fl;c.fillRect(0,ground,W,H-ground);
- c.strokeStyle='rgba(247,201,72,.65)';c.lineWidth=2;c.shadowColor='#f7c948';c.shadowBlur=6;
- c.beginPath();c.moveTo(0,ground);c.lineTo(W,ground);c.stroke();c.shadowBlur=0;
+ c.fillStyle=grad('fightFloor',()=>{const g=gctx('fightCanvas').createLinearGradient(0,288,0,320);
+   g.addColorStop(0,'#33235c');g.addColorStop(1,'#120b26');return g;});c.fillRect(0,ground,W,H-ground);
+ c.strokeStyle='rgba(247,201,72,.65)';c.lineWidth=2;c.shadowColor='#f7c948';sh(c,6);
+ c.beginPath();c.moveTo(0,ground);c.lineTo(W,ground);c.stroke();sh(c,0);
  bowtie(c,180,ground+18,48,'rgba(255,255,255,.17)');
  const p=FIGHT.p||fighter(88,1),a=FIGHT.a||fighter(272,-1);
  for(const f of[p,a]){c.fillStyle='rgba(0,0,0,.5)';
@@ -2951,7 +2984,7 @@ function drawFight(c){
 function fightIdle(){FIGHT.on=false;FIGHT.wins=[0,0];FIGHT.round=1;FIGHT.bannerT=0;
  FIGHT.parts=[];FIGHT.floats=[];FIGHT.blast=null;FIGHT.comboP=0;FIGHT.comboA=0;
  FIGHT.p=fighter(88,1);FIGHT.a=fighter(272,-1);
- drawFight($('fightCanvas').getContext('2d'));
+ drawFight(gctx('fightCanvas'));
  $('fightStatus').textContent=G().fightReady;$('fightStartBtn').textContent=G().start;fightHud();}
 (function(){
  function hold(id,key){const el=$(id);if(!el)return;
@@ -3009,7 +3042,10 @@ function crStart(){CR.on=true;CR.score=0;CR.level=1;CR.time=60;
  CR.timer=setInterval(()=>{if(!CR.on)return;CR.time-=0.25;
    $('crTime').textContent=Math.max(0,Math.ceil(CR.time));
    if(CR.time<=0)crEnd();},250);}
-function crEnd(){CR.on=false;clearInterval(CR.timer);CR.time=0;crRender();
+function crEnd(){CR.on=false;clearInterval(CR.timer);CR.time=0;
+ try{if(CR.score>+(localStorage.getItem('rw-cr-best')||0))
+   localStorage.setItem('rw-cr-best',CR.score);}catch(e){}
+ crRender();
  $('crStatus').textContent=G().crOver(CR.score);}
 function crStop(){if(CR.on){CR.on=false;clearInterval(CR.timer);}}
 function crCheck(){if(!CR.on)return;
@@ -3050,16 +3086,23 @@ function minerLoad(){try{const s=JSON.parse(localStorage.getItem('rw-miner')||'n
  if(s){MINER.bal=s.bal||0;MINER.lifetime=s.lifetime||0;MINER.prestige=s.prestige||0;
    Object.assign(MINER.owned,s.owned||{});}}catch(e){}}
 function fmtN(n){return n>=1e6?(n/1e6).toFixed(2)+'M':n>=1e4?(n/1e3).toFixed(1)+'K':Math.floor(n).toLocaleString('en-US');}
+let _minerHudKey='';
 function minerHud(){
  $('minerBal').textContent=fmtN(MINER.bal);
  $('minerTap').textContent=fmtN(minerTapVal());
  $('minerRate').textContent=fmtN(minerRate());
+ const key=LANG+'|'+UPGRADES.map(u=>MINER.owned[u.id]+':'+(MINER.bal>=minerCost(u)?1:0)).join(',');
+ if(key===_minerHudKey){minerPrestigeLabel();return;}
+ _minerHudKey=key;
  $('minerUpgrades').innerHTML=UPGRADES.map(u=>{
    const cost=minerCost(u);
    return '<button type="button" class="upgrade" '+(MINER.bal<cost?'disabled':'')
      +' onclick="minerBuy(\''+u.id+'\')"><b>'+u.icon+' '+u.name+' ×'+MINER.owned[u.id]+'</b>'
      +'<small>'+(u.desc[LANG]||u.desc.en)+'</small>'
      +'<span class="cost">'+fmtN(cost)+' $BEM</span></button>';}).join('');
+ minerPrestigeLabel();
+}
+function minerPrestigeLabel(){
  const need=5000*(MINER.prestige+1);
  $('minerPrestige').textContent=MINER.lifetime>=need
    ?G().prestige(MINER.prestige+1,(minerMult()+0.5).toFixed(1))
@@ -3075,15 +3118,14 @@ function minerPrestige(){const need=5000*(MINER.prestige+1);
 function minerTap(x,y){
  const v=minerTapVal();MINER.bal+=v;MINER.lifetime+=v;MINER.pulse=1;
  MINER.floats.push({x:x,y:y,txt:'+'+fmtN(v),life:1});
- for(let i=0;i<10;i++)MINER.parts.push({x:x,y:y,
+ for(let i=0;i<Math.round(10*GQ);i++)MINER.parts.push({x:x,y:y,
    vx:(Math.random()-0.5)*5,vy:-Math.random()*4-1,life:1});
  minerSave();minerHud();
 }
 function drawMiner(c){
  const W=360,H=330;MINER.t++;
- const bg=c.createRadialGradient(180,150,20,180,165,260);
- bg.addColorStop(0,'#1e2a4a');bg.addColorStop(1,'#070b16');
- c.fillStyle=bg;c.fillRect(0,0,W,H);
+ c.fillStyle=grad('minerBg',()=>{const g=gctx('minerCanvas').createRadialGradient(180,150,20,180,165,260);
+   g.addColorStop(0,'#1e2a4a');g.addColorStop(1,'#070b16');return g;});c.fillRect(0,0,W,H);
  /* circuit traces */
  c.strokeStyle='rgba(56,189,248,.35)';c.lineWidth=2;
  for(let i=0;i<8;i++){const a=i/8*Math.PI*2+MINER.t/240;
@@ -3101,9 +3143,7 @@ function drawMiner(c){
    c.beginPath();c.moveTo(i*30,66);c.lineTo(i*30,86);c.stroke();
    c.beginPath();c.moveTo(-86,i*30);c.lineTo(-66,i*30);c.stroke();
    c.beginPath();c.moveTo(66,i*30);c.lineTo(86,i*30);c.stroke();}
- const cg=c.createLinearGradient(-66,-66,66,66);
- cg.addColorStop(0,'#2b3a5f');cg.addColorStop(1,'#101a30');
- c.fillStyle=cg;rr(c,-66,-66,132,132,20);c.fill();
+ c.fillStyle='#1c2947';rr(c,-66,-66,132,132,20);c.fill();
  c.strokeStyle='rgba(247,201,72,.8)';c.lineWidth=2.5;rr(c,-66,-66,132,132,20);c.stroke();
  bowtie(c,0,-16,74,'#ffffff');
  c.fillStyle='#f7c948';c.font='800 21px Sora,sans-serif';c.textAlign='center';
@@ -3119,8 +3159,9 @@ function drawMiner(c){
    c.fillStyle='#92400e';c.font='800 7px Sora,sans-serif';c.textAlign='center';
    c.fillText('BEM',ox,oy+2.5);}
  /* particles + floats */
- MINER.parts=MINER.parts.filter(p=>p.life>0);
- for(const p of MINER.parts){p.x+=p.vx;p.y+=p.vy;p.vy+=0.16;p.life-=0.03;
+ for(let i=MINER.parts.length-1;i>=0;i--){const p=MINER.parts[i];
+   p.x+=p.vx;p.y+=p.vy;p.vy+=0.16;p.life-=0.03;
+   if(p.life<=0){MINER.parts.splice(i,1);continue;}
    c.fillStyle='rgba(247,201,72,'+Math.max(0,p.life)+')';
    c.beginPath();c.arc(p.x,p.y,3,0,7);c.fill();}
  MINER.floats=MINER.floats.filter(f=>f.life>0);
@@ -3131,10 +3172,11 @@ function drawMiner(c){
 let minerLast=0;
 function minerLoop(ts){
  if(!MINER.on)return;
+ perfTick(ts);
  const dt=Math.min(0.1,(ts-minerLast)/1000||0);minerLast=ts;
  if(minerRate()>0){const gain=minerRate()*dt;MINER.bal+=gain;MINER.lifetime+=gain;
    if(MINER.t%30===0){minerSave();minerHud();}}
- drawMiner($('minerCanvas').getContext('2d'));
+ drawMiner(gctx('minerCanvas'));
  MINER.raf=requestAnimationFrame(minerLoop);
 }
 function minerStart(){minerLoad();MINER.on=true;minerLast=performance.now();
@@ -3150,6 +3192,28 @@ function minerStop(){MINER.on=false;cancelAnimationFrame(MINER.raf);minerSave();
 
 /* ============ Games glue: pause on leave, keyboard, language, deep links ============ */
 function stopAllGames(){runStop();fightStop();crStop();minerStop();}
+/* Tab hidden / phone locked: freeze game loops so they do not burn
+   battery or jump ahead; resume exactly where they were. */
+let _suspended=null;
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){
+    _suspended={run:RUN.on&&!RUN.paused,fight:FIGHT.on,miner:MINER.on,cr:CR.on};
+    if(_suspended.run)runPause();
+    if(FIGHT.on)cancelAnimationFrame(FIGHT.raf);
+    if(MINER.on)cancelAnimationFrame(MINER.raf);
+    if(CR.on)clearInterval(CR.timer);
+  }else if(_suspended){
+    const s=_suspended;_suspended=null;_perfLast=0;
+    if(s.run&&RUN.on&&RUN.paused)runPause();
+    if(s.fight&&FIGHT.on){cancelAnimationFrame(FIGHT.raf);FIGHT.raf=requestAnimationFrame(fightLoop);}
+    if(s.miner&&MINER.on){minerLast=performance.now();
+      cancelAnimationFrame(MINER.raf);MINER.raf=requestAnimationFrame(minerLoop);}
+    if(s.cr&&CR.on){clearInterval(CR.timer);
+      CR.timer=setInterval(()=>{if(!CR.on)return;CR.time-=0.25;
+        $('crTime').textContent=Math.max(0,Math.ceil(CR.time));
+        if(CR.time<=0)crEnd();},250);}
+  }
+});
 const _openTool=openTool;
 openTool=function(name){
  stopAllGames();_openTool(name);
