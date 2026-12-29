@@ -1,5 +1,24 @@
 # Changelog
 
+## 2.9.0
+
+- Professional upgrade of every tool interior: new gradient logo
+  headers with subtitles for Scam-link checker, Coin converter,
+  Glossary, Scam checker, Games and Circuit simulator.
+- Link checker: reason cards with points, example chips, clear
+  button and recent-checks history. Converter: coin selector pills
+  (USDT/BTC/ETH/BNB/BEM), swap button, quick amounts, approximate
+  example rates. Glossary: A-Z jump bar and difficulty tags.
+  Scam checker: tappable red-flag checklist, risk gauge, reason
+  cards and safety tips. Games hub: artwork scenes and best-score
+  pills. Circuit simulator: animated signal diagram, pro input
+  buttons, styled truth table and an in-panel NAND gate builder.
+- History: the two non-playing "Watch on X" cards were replaced
+  with real videos hosted on the site — TAPELIQUID how-to by
+  @AB_geniuss at the TAPELIQUID entry and TapeFly by
+  @fruitfly_world at the TapeFly entry. All 4 history videos now
+  play in-page (local MP4 + poster, creator credit and source).
+
 ## 2.8.2
 
 - History videos are now hosted on the site itself
