@@ -1,5 +1,29 @@
 # Changelog
 
+## 2.6.0
+
+- Games hub now has five playable games (no more "Coming soon" slots),
+  all original canvas/JS inside the site — no external games or embeds.
+  Mobile touch + keyboard, EN/বাংলা/中文 labels, score, game over /
+  restart, Back to Games, and games pause when you leave the panel.
+- Ryan BEM Run: Temple Run-style endless runner through a Chinese city
+  street (lanterns, pagoda roofs, neon signs) — Ryan (rainbow skin,
+  white hair with purple streaks, black cat-ear MARS cap, fangs, gold
+  chain, TapeOut tee) changes lanes and jumps, collects gold $BEM
+  coins and dodges barriers as speed rises. Best score saved.
+- Ryan vs Blonskr: 1 vs 1 fighting game — health bars, punch / kick /
+  block / jump, simple AI opponent (hooded builder with bowtie logo),
+  best-of-three rounds and a winner screen.
+- Circuit Rush: timed NAND puzzle — cycle gate types (NAND/AND/OR/XOR)
+  so the output matches the target; levels add gates, hints cost points,
+  a wrong tape-out costs 5 seconds.
+- BEM Miner: tap the circuit chip to mine $BEM, buy NAND / LATCH /
+  Circuit NFT miner / TapeOut rig upgrades, orbiting coins show your
+  rate, and Tape Out prestige resets the rig for a permanent +50%
+  bonus. Progress saved in localStorage.
+- Deep links #game-run, #game-fight, #game-circuitrush, #game-miner
+  open and start each game directly.
+
 ## 2.5.3
 
 - Campaigns page: removed the "03 / CAMPAIGNS" eyebrow; professional
