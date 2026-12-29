@@ -240,6 +240,13 @@ class V2Tests(unittest.TestCase):
             self.assertIn(marker, html)
         for emo in ("📖","🛡","🔗","🧮","🚨","🎉","🗓","🤖","👛","🎨","📜","✅","❌","⏰","⏸"):
             self.assertNotIn(emo, html)
+        # v3.2.4 deep fight/run lag fix: pre-rendered arena + sprites
+        for marker in ("fightBg()", "headSprite", "fightUpdate",
+                       "runBg()", "skyStrip()", "buildingSprite",
+                       "obstacleSprite", "blastSprite", "barGrad",
+                       "FIGHT.parts.length>40"):
+            self.assertIn(marker, html)
+        self.assertNotIn("sh(c,1", html)
         # v2.7.0 History + v2.8.0 in-page video playback, pro games
         self.assertNotIn("04 / HISTORY", html)
         for marker in ('class="histhero"', 'id="histStats"',
