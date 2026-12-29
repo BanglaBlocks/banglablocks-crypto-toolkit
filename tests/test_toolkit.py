@@ -218,6 +218,13 @@ class V2Tests(unittest.TestCase):
                        "bitcoin2themars", "FelixWu88888", "Kevin_ZX0",
                        "hubPrice", "HUB_FAQ"):
             self.assertIn(marker, html)
+        # v3.2.1 real X profile pictures in people cards + games
+        for marker in ("assets/people/", "PIC_RYAN", "PIC_BLON",
+                       "drawHeadPic", "object-fit:cover"):
+            self.assertIn(marker, html)
+        for handle in ("Blonskr","bitcoin2themars","BruceBlue",
+                       "FelixWu88888","Kevin_ZX0","RedwanulWeb3"):
+            self.assertTrue((DOCS / "assets" / "people" / (handle + ".jpg")).exists(), handle)
         # v2.7.0 History + v2.8.0 in-page video playback, pro games
         self.assertNotIn("04 / HISTORY", html)
         for marker in ('class="histhero"', 'id="histStats"',
