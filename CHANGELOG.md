@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.4.1
+
+- TapeOut Campaign button now uses the original TapeOut logo:
+  white rounded square with the black bowtie mark (same as the
+  affiliation badge), replacing the navy-on-cream variant.
+
 ## 2.4.0
 
 - TapeAI floating agent widget on every view: gold bubble with the
