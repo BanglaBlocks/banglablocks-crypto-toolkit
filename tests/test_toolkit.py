@@ -159,6 +159,11 @@ class V2Tests(unittest.TestCase):
                        'data-lang="zh"', 'function applyLang', "localStorage",
                        "navigator.language"):
             self.assertIn(marker, html)
+        # v2.5.0: Tools redesign, Games hub, draggable smaller TapeAI
+        for marker in ('class="toolsboard"', "toolcard featured",
+                       'id="panel-games"', "Coming soon", "Syne",
+                       "rw-tapeai-pos", "pointerdown", "Games"):
+            self.assertIn(marker, html)
         # v2.4.0: TapeAI floating agent widget, offline brain
         for marker in ('id="tapeaiFab"', 'id="tapeaiPanel"', "tapeAiAnswer",
                        "TapeAI Agent", "Jan 24, 2027", "405 BEM"):
