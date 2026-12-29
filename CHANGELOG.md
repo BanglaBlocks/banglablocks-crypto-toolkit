@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.5.1
+
+- TapeOut Campaign button now uses the other official TapeOut logo:
+  navy bowtie mark (#192b53) on a cream rounded square (#f4f3ef),
+  the tapeout.net version. The TapeOut button keeps the white/black
+  affiliation badge.
+
 ## 2.5.0
 
 - Tools page fully redesigned: featured wide Scam-link checker card
