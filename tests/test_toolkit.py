@@ -10,6 +10,8 @@ from redwanul_toolkit.glossary import TERMS, categories, search
 from redwanul_toolkit.scam import check_offer
 from redwanul_toolkit.tapeout import daily_emission_after_years, emission_schedule
 
+DOCS = pathlib.Path(__file__).resolve().parent.parent / "docs"
+
 
 class ConverterTests(unittest.TestCase):
     def test_basic_conversion(self):
@@ -200,6 +202,12 @@ class V2Tests(unittest.TestCase):
         self.assertNotIn("priceEdited", html)
         self.assertNotIn("priceManual", html)
         self.assertNotIn("MANUAL", html)
+        # v3.1.0 real coin logo files
+        for marker in ("assets/coins/", 'class="cimg"', 'class="cname"'):
+            self.assertIn(marker, html)
+        for coin in ("btc","eth","bnb","sol","xrp","doge","ada","trx",
+                     "link","usdt","usdc","bem"):
+            self.assertTrue((DOCS / "assets" / "coins" / (coin + ".svg")).exists(), coin)
         # v2.7.0 History + v2.8.0 in-page video playback, pro games
         self.assertNotIn("04 / HISTORY", html)
         for marker in ('class="histhero"', 'id="histStats"',
